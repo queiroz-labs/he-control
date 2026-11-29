@@ -183,6 +183,7 @@ export const interpretar = {
   /** [tecla 16][profundidade 16, passos de 0,005 mm][bit 15 = acionada | leitura bruta do sensor] */
   profundidade: (r) => { const d = dadosDe(r); const s = ler16(d, 4); return { tecla: ler16(d, 0), passos: ler16(d, 2), acionada: (s & 0x8000) !== 0, sensor: s & 0x7fff }; },
   bateria: (r) => r[7],                                     // % (ex.: 0x5c = 92)
+  carregando: (r) => (r[8] & 0x10) !== 0,                   // 2º byte: 0x10 carregando, 0x00 não
   luz: (r) => { const d = dadosDe(r); return { efeito: d[0], modoCor: d[1], r: d[2], g: d[3], b: d[4], brilho: d[5], velocidade: d[6] }; },
   atuacao: (r) => { const d = dadosDe(r); return { tecla: ler16(d, 0), passos: ler16(d, 2) }; },
   rapid: (r) => { const d = dadosDe(r); return { tecla: ler16(d, 0), ligado: d[2] === 1, pressionar: ler16(d, 3), soltar: ler16(d, 5) }; },

@@ -98,3 +98,9 @@ test('lista de permitidos: macro e DKS fora do capturado continuam bloqueados', 
   assert.throws(() => K.gravarTecla(0, G, [0x03, 2, 5, 0]), /permitidos/);          // "até outra tecla" não leva contagem
   assert.throws(() => K.gravarDks(G, [200, 600, 600, 200], Array(4).fill({ codigo: [0, 0, 0, 0x1e], marcas: [0x06, 0, 0, 0] })), /permitidos/);
 });
+
+test('bateria: porcentagem e estado de carga (respostas vistas no teclado)', () => {
+  const r = (pct, flag) => { const m = new Uint8Array(64); m.set([0x09, 0x87, 0, 0, 1, 0, 2, pct, flag]); return m; };
+  assert.deepEqual([K.interpretar.bateria(r(0x58, 0x10)), K.interpretar.carregando(r(0x58, 0x10))], [88, true]);
+  assert.deepEqual([K.interpretar.bateria(r(0x3b, 0x00)), K.interpretar.carregando(r(0x3b, 0x00))], [59, false]);
+});

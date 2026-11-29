@@ -185,7 +185,7 @@ Perfil a bordo: gravar `10 00 00` + índice (0 = perfil 1); ler `90 00 00` → �
 ## 5. Comandos só de leitura (vistos ao abrir o site)
 | Leitura | Resposta | Significado |
 |---|---|---|
-| `87 00 00 01` | `02 5c` | **bateria** = 0x5c = 92% [OK] |
+| `87 00 00 01` | `02 5c` | **bateria** = 0x5c = 92% [OK]; 2º byte: `10` carregando, `00` não |
 | `82 02 00 01` | `02 04 01` | **firmware** 0x0104 = v1.04. Só vimos a resposta: o pedido foi capturado pela metade. **Fora do app.** |
 | `82 00/01/03/04/06/08/09/0c/0e/0f` | vários | informações do aparelho [?] |
 | `84 11/13/15/17/18/19/1d/1e/20` | 1 a 2 bytes | Base Functions [?] (ex.: `84 13` → `00 b4`) |

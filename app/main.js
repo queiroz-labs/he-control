@@ -88,6 +88,7 @@ function registrarIPC() {
     for (let i = 0; i < 3; i++) if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0);
     return false;
   };
+  ipcMain.handle('bandeja:status', (_e, texto) => bandeja?.setToolTip(texto ? `HE Control\n${String(texto).slice(0, 80)}` : 'HE Control'));
   ipcMain.handle('app:versao', () => app.getVersion());
   ipcMain.handle('atualizacao:verificar', () => new Promise((ok, erro) => {
     const req = https.get({

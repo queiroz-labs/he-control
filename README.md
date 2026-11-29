@@ -28,6 +28,7 @@ Alguns teclados magnéticos (Hall Effect) só podem ser configurados por um site
 - **Remapeamento** nas camadas padrão, Fn e Fn1: teclas comuns, multimídia, mouse, atalhos do Windows, combinações e funções de iluminação.
 - **Teclas avançadas:** SOCD (4 modos), DKS (incluindo disparo contínuo), MPT, MT, TGL e FIM.
 - **Macros:** várias macros, com modificadores, atraso por ação e três modos de repetição.
+- **Bateria:** porcentagem e estado de carga atualizados sozinhos, também visíveis ao passar o mouse no ícone da bandeja.
 - **Funções básicas:** modo Mac, bloqueio da tecla Win, calibração adaptativa, baixo consumo, hibernação e taxa de retorno de 125 a 8000 Hz.
 - **Perfis:** os 3 perfis da memória do teclado e perfis ilimitados salvos no computador, que guardam teclado, Mural, macros e equalizador.
 

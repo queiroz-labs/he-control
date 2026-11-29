@@ -111,16 +111,58 @@ async function conectar() {
   const lista = await navigator.hid.requestDevice({ filters: [{ vendorId: K.VID, productId: K.PID, usagePage: K.USAGE_PAGE, usage: K.USAGE }] });
   const dev = lista.find((d) => d.collections.some((c) => c.usagePage === K.USAGE_PAGE));
   if (!dev) throw new Error('Teclado não encontrado. O receptor está no USB?');
+  await abrirTeclado(dev);
+  avisar('Teclado conectado. Clique em "Ler configuração do teclado".');
+}
+async function abrirTeclado(dev) {
+  if (estado.tr && estado.dev === dev) return;
+  estado.tr?.fechar();
   if (!dev.opened) await dev.open();
   estado.dev = dev;
   estado.tr = new Transporte(dev, { aoRegistrar: registrarFiltrado, aoMensagemEspontanea: aoProfundidade });
   $('#estado').textContent = 'K767-WL-M conectado'; $('#estado').className = 'ponto on';
   $('#btn-ler').disabled = false; $('#btn-conectar').textContent = 'Reconectar';
-  avisar('Teclado conectado. Clique em "Ler configuração do teclado".');
+  iniciarBateria();
 }
+/** Conecta sozinho ao receptor, se estiver no USB (ao abrir o app ou ao plugar). Não grava nada. */
+async function conectarSozinho() {
+  const lista = await navigator.hid?.getDevices() ?? [];
+  const dev = lista.find((d) => d.vendorId === K.VID && d.productId === K.PID && d.collections.some((c) => c.usagePage === K.USAGE_PAGE));
+  if (dev) await abrirTeclado(dev);
+}
+navigator.hid?.addEventListener('connect', () => tarefa(conectarSozinho));
+
+// ---------------- Bateria (lida sozinha a cada 30 s) ----------------
+const BATERIA_INTERVALO_MS = 30000;
+const bateria = { timer: null, lendo: false, falhas: 0 };
+function mostrarBateria(texto) {
+  $('#bateria').textContent = texto;
+  S.bandejaStatus(texto);
+}
+function receberBateria(resp) {
+  bateria.falhas = 0;
+  const carregando = K.interpretar.carregando(resp);
+  mostrarBateria(`Bateria: ${K.interpretar.bateria(resp)}%` + (carregando ? ' ⚡ carregando' : ''));
+}
+async function lerBateriaAgora() {
+  // durante o Feedback visual o teclado manda dados sem parar: a leitura espera
+  if (!estado.tr || bateria.lendo || fb.ativo) return;
+  bateria.lendo = true;
+  try { receberBateria(await enviar(K.lerBateria())); }
+  catch (e) {
+    // teclado desligado ou dormindo: sem aviso na tela, só marca depois de 2 falhas seguidas
+    if (++bateria.falhas >= 2) mostrarBateria('Bateria: sem resposta do teclado');
+  } finally { bateria.lendo = false; }
+}
+function iniciarBateria() {
+  clearInterval(bateria.timer); bateria.falhas = 0;
+  bateria.timer = setInterval(lerBateriaAgora, BATERIA_INTERVALO_MS);
+  lerBateriaAgora();
+}
+function pararBateria() { clearInterval(bateria.timer); bateria.timer = null; mostrarBateria(''); }
 navigator.hid?.addEventListener('disconnect', (ev) => {
   if (ev.device === estado.dev) {
-    estado.tr?.fechar(); estado.dev = estado.tr = null;
+    estado.tr?.fechar(); estado.dev = estado.tr = null; pararBateria();
     $('#estado').textContent = 'Teclado desconectado'; $('#estado').className = 'ponto off'; $('#btn-ler').disabled = true;
   }
 });
@@ -132,8 +174,7 @@ function progresso(feito, total, texto) {
 }
 
 async function lerTudo() {
-  const bat = K.interpretar.bateria(await enviar(K.lerBateria()));
-  $('#bateria').textContent = `Bateria: ${bat}%`;
+  receberBateria(await enviar(K.lerBateria()));
   estado.luz = K.interpretar.luz(await enviar(K.lerLuz()));
   mostrarLuz();
   const total = TECLAS.length * 3; let n = 0;
@@ -972,4 +1013,5 @@ async function configurarJanelaConfig() {
   mostrarLuz(); desenharTeclado(); mostrarMacro(); mostrarFuncoes(); listarPerfis(); desenharGrafico(); montarFaixas();
   atualizarHeadset().catch((e) => console.error(e));
   configurarJanelaConfig().catch((e) => console.error(e));
+  tarefa(conectarSozinho);
 })();
