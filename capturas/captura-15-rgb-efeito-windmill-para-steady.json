@@ -1,0 +1,372 @@
+[
+ {
+  "hora": "2026-11-28T20:06:47.693Z",
+  "ms": 129012,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "MARCA",
+  "dispositivo": "?",
+  "reportId": "",
+  "bytes": "",
+  "extra": "15 rgb efeito spinning windmill para steady"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.753Z",
+  "ms": 129072,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 0e 09 04 02 00 01 00 01 01 00 00 00 00 00 00 0c"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.756Z",
+  "ms": 129076,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 00 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.756Z",
+  "ms": 129076,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.759Z",
+  "ms": 129078,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 80 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.759Z",
+  "ms": 129078,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.762Z",
+  "ms": 129081,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.762Z",
+  "ms": 129081,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.765Z",
+  "ms": 129084,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.765Z",
+  "ms": 129084,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 08 00 00 00 00 00 00 00 ed 65 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.779Z",
+  "ms": 129098,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.784Z",
+  "ms": 129103,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 0e 04 02 00 01 00 01 01 00 00 00 00 00 00 00 03"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.784Z",
+  "ms": 129103,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 00 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.787Z",
+  "ms": 129106,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.787Z",
+  "ms": 129106,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 80 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.790Z",
+  "ms": 129109,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.790Z",
+  "ms": 129109,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.793Z",
+  "ms": 129112,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.793Z",
+  "ms": 129112,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.796Z",
+  "ms": 129115,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 07 00 00 00 00 00 00 ed 64 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.796Z",
+  "ms": 129115,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.798Z",
+  "ms": 129117,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 8e 09 84 01 00 01 00 00 00 00 00 00 00 00 00 89"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.801Z",
+  "ms": 129120,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 80 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.801Z",
+  "ms": 129120,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.804Z",
+  "ms": 129123,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.804Z",
+  "ms": 129123,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.807Z",
+  "ms": 129126,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.807Z",
+  "ms": 129126,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.810Z",
+  "ms": 129129,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 00 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.810Z",
+  "ms": 129129,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 88 00 00 00 00 00 00 00 70 e8 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.813Z",
+  "ms": 129132,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 80 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.817Z",
+  "ms": 129136,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 8e 84 01 00 01 00 07 01 07 ff 00 00 0c 01 00 9b"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.817Z",
+  "ms": 129136,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 80 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.820Z",
+  "ms": 129139,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.820Z",
+  "ms": 129139,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.823Z",
+  "ms": 129142,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.823Z",
+  "ms": 129142,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.826Z",
+  "ms": 129145,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.826Z",
+  "ms": 129145,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 00 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.829Z",
+  "ms": 129148,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 87 00 00 00 00 00 00 55 cc 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:47.829Z",
+  "ms": 129148,
+  "marca": "15 rgb efeito spinning windmill para steady",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 80 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ }
+]

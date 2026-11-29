@@ -1,0 +1,372 @@
+[
+ {
+  "hora": "2026-11-28T20:06:58.541Z",
+  "ms": 139861,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "MARCA",
+  "dispositivo": "?",
+  "reportId": "",
+  "bytes": "",
+  "extra": "16 rgb random color ligado para desligado (steady)"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.607Z",
+  "ms": 139927,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 0e 09 04 01 00 01 00 07 01 00 ff 00 00 0c 01 1d"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.611Z",
+  "ms": 139931,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 00 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.611Z",
+  "ms": 139931,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 02 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.614Z",
+  "ms": 139934,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 02 80 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.614Z",
+  "ms": 139934,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.617Z",
+  "ms": 139937,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 00 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.617Z",
+  "ms": 139937,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 84 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.620Z",
+  "ms": 139940,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 84 80 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.620Z",
+  "ms": 139940,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 08 00 00 00 00 00 00 00 dc 54 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.636Z",
+  "ms": 139956,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.640Z",
+  "ms": 139960,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 0e 04 01 00 01 00 07 01 00 ff 00 00 0c 01 00 14"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.640Z",
+  "ms": 139960,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 00 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.643Z",
+  "ms": 139963,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 02 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.643Z",
+  "ms": 139963,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 02 80 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.646Z",
+  "ms": 139966,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.646Z",
+  "ms": 139966,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 00 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.649Z",
+  "ms": 139969,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 84 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.649Z",
+  "ms": 139969,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 84 80 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.652Z",
+  "ms": 139972,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 07 00 00 00 00 00 00 dc 53 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.652Z",
+  "ms": 139972,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.654Z",
+  "ms": 139974,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 8e 09 84 01 00 01 00 00 00 00 00 00 00 00 00 89"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.657Z",
+  "ms": 139977,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 80 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.657Z",
+  "ms": 139977,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.661Z",
+  "ms": 139981,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 00 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.661Z",
+  "ms": 139981,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.664Z",
+  "ms": 139983,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 80 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.664Z",
+  "ms": 139984,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.667Z",
+  "ms": 139987,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 00 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.667Z",
+  "ms": 139987,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 88 00 00 00 00 00 00 00 70 e8 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.670Z",
+  "ms": 139990,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 80 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.674Z",
+  "ms": 139994,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 8e 84 01 00 01 00 07 01 00 ff 00 00 0c 01 00 94"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.674Z",
+  "ms": 139994,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 80 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.677Z",
+  "ms": 139997,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.677Z",
+  "ms": 139997,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 00 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.680Z",
+  "ms": 140000,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.680Z",
+  "ms": 140000,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 80 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.683Z",
+  "ms": 140003,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.683Z",
+  "ms": 140003,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 00 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.686Z",
+  "ms": 140006,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 87 00 00 00 00 00 00 5c d3 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:58.686Z",
+  "ms": 140006,
+  "marca": "16 rgb random color ligado para desligado (steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 80 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ }
+]

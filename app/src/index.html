@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' app:; style-src 'self' app: 'unsafe-inline'; img-src 'self' app: data:">
+  <title>HE Control</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <div class="marca"><img src="icone.png" alt="" class="logo">HE <b>Control</b></div>
+    <nav class="abas" id="abas">
+      <button data-aba="teclado" class="ativa">Teclado</button>
+      <button data-aba="headset">Headset</button>
+    </nav>
+    <div class="perfis">
+      <select id="perfil-lista" title="Perfis salvos"><option value="">— perfis —</option></select>
+      <button id="perfil-aplicar" class="sec">Aplicar</button>
+      <button id="perfil-salvar" class="sec">Salvar atual…</button>
+      <button id="perfil-apagar" class="sec perigo" title="Apagar perfil">✕</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="aba-teclado" class="aba">
+      <div class="barra-estado">
+        <span id="estado" class="ponto off">Teclado desconectado</span>
+        <span id="bateria"></span>
+        <span class="espaco"></span>
+        <button id="btn-ler" class="sec" disabled>Ler configuração do teclado</button>
+        <button id="btn-conectar">Conectar teclado</button>
+      </div>
+      <div id="progresso" class="progresso" hidden><div></div><span></span></div>
+
+      <div id="teclado" class="teclado"></div>
+      <div class="selecao">
+        <span id="sel-info">Nenhuma tecla selecionada</span>
+        <button class="link" data-sel="todas">Todas</button>
+        <button class="link" data-sel="wasd">WASD</button>
+        <button class="link" data-sel="setas">Setas</button>
+        <button class="link" data-sel="nenhuma">Limpar</button>
+        <span class="espaco"></span>
+        <label class="mostrar">Mostrar no teclado:
+          <select id="mostrar"><option value="atuacao">Atuação (mm)</option><option value="rapid">Rapid Trigger</option><option value="tecla">Função da tecla</option><option value="zona">Zona morta</option><option value="cor">Cor (Modo personalizado)</option></select>
+        </label>
+      </div>
+
+      <nav class="sub" id="sub">
+        <button data-sub="luz" class="ativa">Iluminação</button>
+        <button data-sub="mag">Atuação e Rapid Trigger</button>
+        <button data-sub="remap">Remapear</button>
+        <button data-sub="socd">Teclas avançadas</button>
+        <button data-sub="macro">Macro</button>
+        <button data-sub="feedback">Feedback visual</button>
+        <button data-sub="mural">Mural</button>
+        <button data-sub="funcoes">Funções básicas</button>
+      </nav>
+
+      <div class="painel" id="p-luz">
+        <label>Efeito <select id="luz-efeito"></select></label>
+        <label><input type="checkbox" id="luz-aleatoria"> Cor aleatória</label>
+        <label>Cor <input type="color" id="luz-cor" value="#ff0000"></label>
+        <label>Brilho <input type="range" id="luz-brilho" min="0" max="20" step="1"><output id="luz-brilho-v"></output></label>
+        <label>Velocidade <input type="range" id="luz-vel" min="1" max="4" step="1"><output id="luz-vel-v"></output></label>
+        <button id="luz-aplicar">Aplicar iluminação</button>
+        <fieldset id="cores-box"><legend>Cores por tecla (Modo personalizado)</legend>
+          <label>Cor <input type="color" id="cores-cor" value="#ff0000"></label>
+          <button id="cores-pintar">Pintar as teclas selecionadas</button>
+          <button id="cores-apagar" class="sec">Apagar a cor das selecionadas</button>
+          <button id="cores-limpar" class="sec perigo">Limpar todas</button>
+          <span class="nota">Usadas pelo efeito "Modo personalizado". Para conferir, escolha "Cor (Modo personalizado)" em "Mostrar no teclado".</span>
+        </fieldset>
+        <p class="nota">Cada efeito guarda sua própria cor, brilho e velocidade. Para luzes no ritmo da música, use o Mural no modo Música.</p>
+      </div>
+
+      <div class="painel" id="p-mag" hidden>
+        <fieldset><legend>Ponto de acionamento</legend>
+          <label>Distância <input type="number" id="mag-atuacao" min="0.1" max="3.5" step="0.005" value="1"> mm</label>
+          <button id="mag-aplicar-atuacao">Aplicar às teclas selecionadas</button>
+        </fieldset>
+        <fieldset><legend>Rapid Trigger</legend>
+          <label><input type="checkbox" id="rt-ligado"> Ligado</label>
+          <label>Pressionar <input type="number" id="rt-press" min="0.005" max="3.5" step="0.005" value="0.005"> mm</label>
+          <label>Soltar <input type="number" id="rt-solta" min="0.005" max="3.5" step="0.005" value="0.005"> mm</label>
+          <button id="rt-aplicar">Aplicar às teclas selecionadas</button>
+        </fieldset>
+        <fieldset><legend>Zona morta</legend>
+          <label><input type="checkbox" id="zm-ligado"> Ligada</label>
+          <label title="Reduz toques acidentais">Superior <input type="number" id="zm-sup" min="0" max="0.5" step="0.005" value="0.13"> mm</label>
+          <label title="Reduz toques perdidos">Inferior <input type="number" id="zm-inf" min="0" max="0.5" step="0.005" value="0.125"> mm</label>
+          <button id="zm-aplicar">Aplicar às teclas selecionadas</button>
+        </fieldset>
+      </div>
+
+      <div class="painel" id="p-remap" hidden>
+        <label>Camada
+          <select id="remap-camada"><option value="0">Padrão</option><option value="1">Fn (segurando Fn)</option><option value="2">Fn1</option></select></label>
+        <label>Nova função para a tecla selecionada
+          <select id="remap-alvo"></select></label>
+        <button id="remap-aplicar">Aplicar</button>
+        <button id="remap-restaurar" class="sec">Restaurar padrão</button>
+        <span id="remap-atual" class="nota"></span>
+        <fieldset class="combo"><legend>Combinação (modificadores + até 2 teclas)</legend>
+          <label><input type="checkbox" data-mod="1"> Ctrl</label><label><input type="checkbox" data-mod="2"> Shift</label>
+          <label><input type="checkbox" data-mod="4"> Alt</label><label><input type="checkbox" data-mod="8"> Win</label>
+          <label>1ª tecla <select id="combo-k1"></select></label>
+          <label>2ª tecla <select id="combo-k2"></select></label>
+          <button id="combo-aplicar" class="sec">Aplicar combinação</button>
+        </fieldset>
+        <p class="nota">Selecione uma tecla. "Restaurar padrão" volta a tecla ao padrão de fábrica na camada escolhida. A camada Fn1 só fica ativa se alguma tecla receber a função "Fn1".</p>
+      </div>
+
+      <div class="painel" id="p-socd" hidden>
+        <label>Tipo <select id="av-tipo">
+          <option value="socd">SOCD / Snap Tap (2 teclas)</option>
+          <option value="mpt">MPT: 3 funções em 3 profundidades</option>
+          <option value="dks">DKS: até 4 funções ao apertar/soltar</option>
+          <option value="mt">MT: tocar faz uma coisa, segurar outra</option>
+          <option value="tgl">TGL: um toque liga/desliga o disparo contínuo</option>
+          <option value="fim">FIM: aciona outra tecla ao soltar</option>
+        </select></label>
+        <div id="av-campos" class="av-campos"></div>
+        <button id="av-criar">Criar na tecla selecionada</button>
+        <h4>Teclas avançadas gravadas no teclado</h4>
+        <div id="socd-lista" class="lista"></div>
+      </div>
+
+      <div class="painel" id="p-macro" hidden>
+        <div class="macro-col">
+          <h4>Macros do app</h4>
+          <div id="macro-lista" class="lista"></div>
+          <button id="macro-nova" class="sec">+ Nova macro</button>
+          <button id="macro-salvar-teclado">Gravar todas no teclado</button>
+          <span id="macro-espaco" class="nota"></span>
+        </div>
+        <div class="macro-col largo">
+          <h4>Editar</h4>
+          <label>Nome <input type="text" id="macro-nome" maxlength="32" value="macro"></label>
+          <label>Atraso padrão <input type="number" id="macro-atraso" min="1" max="5000" value="20"> ms</label>
+          <button id="macro-gravar" class="sec">● Gravar teclas</button>
+          <button id="macro-limpar" class="sec">Limpar ações</button>
+          <button id="macro-apagar" class="sec perigo">Apagar esta macro</button>
+          <div id="macro-acoes" class="lista acoes"></div>
+          <p class="nota">Clique no tempo de uma ação para mudar o atraso dela. Ctrl, Shift, Alt e Win também são gravados.</p>
+          <h4>Ligar à tecla selecionada</h4>
+          <label>Repetição <select id="macro-modo"><option value="1">Repetir N vezes</option><option value="4">Repetir enquanto segura a tecla</option><option value="2">Repetir até apertar outra tecla</option></select></label>
+          <label>Vezes <input type="number" id="macro-vezes" min="1" max="255" value="1"></label>
+          <button id="macro-ligar">Ligar</button>
+        </div>
+        <p class="nota">As macros ficam salvas no computador. "Gravar todas no teclado" substitui todas as macros da memória do teclado. Ao apagar uma macro, as teclas ligadas a ela voltam ao padrão.</p>
+      </div>
+
+      <div class="painel" id="p-feedback" hidden>
+        <button id="fb-botao">Iniciar monitoramento</button>
+        <div class="fb-info">
+          <div><span>Tecla</span><b id="fb-tecla">—</b></div>
+          <div><span>Profundidade</span><b id="fb-prof">0,000 mm</b></div>
+          <div><span>Pico</span><b id="fb-pico">0,000 mm</b> <button class="link" id="fb-zerar">zerar</button></div>
+          <div><span>Estado</span><b id="fb-estado">solta</b></div>
+          <div><span>Sensor (AD)</span><b id="fb-sensor">—</b></div>
+        </div>
+        <canvas id="fb-grafico" width="1100" height="220"></canvas>
+        <p class="nota">Pressione qualquer tecla. O desenho mostra a profundidade de cada tecla e o gráfico, os últimos 6 segundos da última tecla usada. A linha tracejada marca o ponto de acionamento.</p>
+      </div>
+
+      <div class="painel" id="p-mural" hidden>
+        <label>Pincel <input type="color" id="mural-cor" value="#ff0000"></label>
+        <button id="mural-preencher" class="sec">Preencher todas</button>
+        <button id="mural-limpar" class="sec">Limpar (preto)</button>
+        <label>Modo
+          <select id="mural-modo">
+            <option value="pintura">Pintura (cores fixas)</option>
+            <option value="arcoiris">Arco-íris em movimento</option>
+            <option value="respiracao">Respiração da cor do pincel</option>
+            <optgroup label="Música (som do PC)">
+              <option value="musica-espectro">Música: espectro (barras de frequência)</option>
+              <option value="musica-pulso">Música: pulso no grave (cor do pincel)</option>
+              <option value="musica-ondas">Música: arco-íris que respira com o som</option>
+            </optgroup>
+          </select></label>
+        <label>Sensibilidade <input type="range" id="musica-sens" min="0.5" max="3" step="0.1" value="1.3"></label>
+        <label>Quadros por segundo <select id="mural-fps"><option value="8">8</option><option value="12">12</option></select></label>
+        <button id="mural-transmitir">Transmitir ao vivo</button>
+        <span id="musica-nivel" class="nota"></span>
+        <p class="nota">Clique ou arraste sobre as teclas para pintar. Durante a transmissão o teclado exibe o Mural em tempo real; ao parar, volta ao efeito salvo. Os modos de Música reagem ao som que está tocando no computador.</p>
+      </div>
+
+      <div class="painel" id="p-funcoes" hidden>
+        <label title="As teclas passam a usar nomes do macOS (Command, Option)."><input type="checkbox" data-funcao="modoMac"> Modo Mac</label>
+        <label title="A tecla Windows fica desativada (evita apertar sem querer em jogos)."><input type="checkbox" data-funcao="bloqueioWin"> Bloquear tecla Win</label>
+        <label title="Calibra o curso das teclas automaticamente."><input type="checkbox" data-funcao="calibAdaptativa"> Calibração adaptativa</label>
+        <label><input type="checkbox" data-funcao="otimCombo"> Otimização de combinações</label>
+        <label title="Vale quando as luzes estão apagadas."><input type="checkbox" data-funcao="baixoConsumo"> Modo de baixo consumo</label>
+        <label>Hibernação <input type="number" id="fn-hibernacao" min="0" max="65535" step="1"> segundos</label>
+        <label>Taxa de retorno <select id="fn-polling"></select></label>
+        <button id="fn-aplicar">Aplicar funções básicas</button>
+        <label>Perfil guardado no teclado <select id="fn-perfil"><option value="0">Perfil 1</option><option value="1">Perfil 2</option><option value="2">Perfil 3</option></select></label>
+        <button id="fn-perfil-trocar" class="sec">Trocar de perfil</button>
+        <p class="nota">Hibernação: 0 desativa. Valores abaixo de 30 segundos não são aceitos, porque fazem o teclado dormir quase imediatamente. Cada perfil do teclado guarda iluminação, teclas e funções próprias.</p>
+      </div>
+
+      <details class="registro"><summary>Registro de comunicação</summary><pre id="log"></pre></details>
+    </section>
+
+    <section id="aba-headset" class="aba" hidden>
+      <div class="barra-estado">
+        <span id="hs-estado" class="ponto off">Procurando o headset…</span>
+        <span class="espaco"></span>
+        <button id="hs-atualizar" class="sec">Atualizar</button>
+      </div>
+
+      <div class="hs-grade">
+        <div class="painel coluna">
+          <h3>Fone (saída)</h3>
+          <label>Volume <input type="range" id="hs-vol-saida" min="0" max="100"><output id="hs-vol-saida-v"></output></label>
+          <label><input type="checkbox" id="hs-mudo-saida"> Mudo</label>
+          <h3>Microfone</h3>
+          <label>Volume <input type="range" id="hs-vol-mic" min="0" max="100"><output id="hs-vol-mic-v"></output></label>
+          <label><input type="checkbox" id="hs-mudo-mic"> Mudo</label>
+          <div class="botoes-esq">
+            <button class="sec" id="hs-abrir-som">Som do Windows…</button>
+            <button class="sec" id="hs-abrir-espacial">Som espacial (Windows Sonic)…</button>
+          </div>
+          <p class="nota">Som espacial 7.1: em "Som espacial", escolha <b>Windows Sonic para fones de ouvido</b> no fone "USB Audio Device". Retorno do microfone: em "Som do Windows" › Gravação › Microfone › Escutar.</p>
+        </div>
+
+        <div class="painel coluna">
+          <h3>Equalizador (10 faixas)</h3>
+          <div id="apo-aviso" class="nota"></div>
+          <div class="eq-topo">
+            <label><input type="checkbox" id="eq-ligado" checked> Ligado</label>
+            <label>Predefinição <select id="eq-predef"></select></label>
+            <button id="eq-aplicar">Aplicar ao headset</button>
+          </div>
+          <div id="eq-faixas" class="eq-faixas"></div>
+          <p class="nota">−12 a +12 dB por faixa. O app reduz o volume geral do equalizador automaticamente para não distorcer. Aplica só ao fone "USB Audio Device". Fica salvo nos perfis.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="confirmar">
+    <h3>Confirmar envio ao teclado</h3>
+    <p id="conf-desc"></p>
+    <pre id="conf-bytes"></pre>
+    <p class="nota">Esta confirmação aparece só na primeira vez que cada tipo de comando é usado.</p>
+    <div class="botoes"><button id="conf-nao" class="sec">Cancelar</button><button id="conf-sim">Enviar</button></div>
+  </dialog>
+  <dialog id="pergunta">
+    <p id="perg-texto"></p>
+    <input id="perg-valor" type="text">
+    <div class="botoes"><button id="perg-nao" class="sec">Cancelar</button><button id="perg-sim">OK</button></div>
+  </dialog>
+  <div id="aviso" class="aviso" hidden></div>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

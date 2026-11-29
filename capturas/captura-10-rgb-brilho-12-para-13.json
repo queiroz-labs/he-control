@@ -1,0 +1,372 @@
+[
+ {
+  "hora": "2026-11-28T20:06:09.622Z",
+  "ms": 90942,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "MARCA",
+  "dispositivo": "?",
+  "reportId": "",
+  "bytes": "",
+  "extra": "10 rgb brilho 12 para 13"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.628Z",
+  "ms": 90948,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 0e 09 04 01 00 01 00 07 0f 07 ff 00 00 0d 01 33"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.632Z",
+  "ms": 90952,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 00 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.632Z",
+  "ms": 90952,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.636Z",
+  "ms": 90956,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 80 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.636Z",
+  "ms": 90956,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.640Z",
+  "ms": 90960,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.640Z",
+  "ms": 90960,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.644Z",
+  "ms": 90964,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.644Z",
+  "ms": 90964,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 08 00 00 00 00 00 00 00 c6 3e 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.661Z",
+  "ms": 90981,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.666Z",
+  "ms": 90986,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 0e 04 01 00 01 00 07 0f 07 ff 00 00 0d 01 00 2a"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.666Z",
+  "ms": 90986,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 00 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.670Z",
+  "ms": 90990,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.670Z",
+  "ms": 90990,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 80 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.674Z",
+  "ms": 90994,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.674Z",
+  "ms": 90994,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.679Z",
+  "ms": 90998,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.679Z",
+  "ms": 90998,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.682Z",
+  "ms": 91001,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 07 00 00 00 00 00 00 c6 3d 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.682Z",
+  "ms": 91002,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.684Z",
+  "ms": 91004,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 8e 09 84 01 00 01 00 00 00 00 00 00 00 00 00 89"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.688Z",
+  "ms": 91008,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 80 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.688Z",
+  "ms": 91008,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.693Z",
+  "ms": 91013,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.693Z",
+  "ms": 91013,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.697Z",
+  "ms": 91017,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.697Z",
+  "ms": 91017,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.701Z",
+  "ms": 91021,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 00 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.701Z",
+  "ms": 91021,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 88 00 00 00 00 00 00 00 70 e8 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.705Z",
+  "ms": 91025,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 80 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.710Z",
+  "ms": 91030,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 8e 84 01 00 01 00 07 0f 07 ff 00 00 0d 01 00 aa"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.710Z",
+  "ms": 91030,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 80 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.714Z",
+  "ms": 91034,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.714Z",
+  "ms": 91034,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.718Z",
+  "ms": 91038,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.718Z",
+  "ms": 91038,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.722Z",
+  "ms": 91042,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.722Z",
+  "ms": 91042,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 00 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.726Z",
+  "ms": 91046,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 87 00 00 00 00 00 00 46 bd 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:06:09.726Z",
+  "ms": 91046,
+  "marca": "10 rgb brilho 12 para 13",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 80 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ }
+]

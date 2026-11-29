@@ -1,0 +1,372 @@
+[
+ {
+  "hora": "2026-11-28T20:07:55.593Z",
+  "ms": 196913,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "MARCA",
+  "dispositivo": "?",
+  "reportId": "",
+  "bytes": "",
+  "extra": "24 atuacao tecla A 1.000 para 0.995"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.597Z",
+  "ms": 196917,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 0e 09 13 00 00 01 00 05 00 2b 00 c7 00 00 00 0e"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.605Z",
+  "ms": 196925,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 00 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.605Z",
+  "ms": 196925,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 02 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.608Z",
+  "ms": 196928,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 02 80 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.608Z",
+  "ms": 196928,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.612Z",
+  "ms": 196931,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 00 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.612Z",
+  "ms": 196931,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 84 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.615Z",
+  "ms": 196935,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 84 80 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.615Z",
+  "ms": 196935,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 08 00 00 00 00 00 00 00 eb 63 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.630Z",
+  "ms": 196950,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.635Z",
+  "ms": 196955,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 0e 13 00 00 01 00 05 00 2b 00 c7 00 00 00 00 05"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.635Z",
+  "ms": 196955,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 00 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.639Z",
+  "ms": 196959,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 02 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.639Z",
+  "ms": 196959,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 02 80 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.642Z",
+  "ms": 196962,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.642Z",
+  "ms": 196962,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 00 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.645Z",
+  "ms": 196965,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 84 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.645Z",
+  "ms": 196965,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 84 80 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.648Z",
+  "ms": 196968,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 07 00 00 00 00 00 00 eb 62 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.648Z",
+  "ms": 196968,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.650Z",
+  "ms": 196970,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 8e 09 93 00 00 01 00 02 00 2b 00 00 00 00 00 c4"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.653Z",
+  "ms": 196973,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 80 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.653Z",
+  "ms": 196973,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.656Z",
+  "ms": 196976,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 00 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.656Z",
+  "ms": 196976,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.659Z",
+  "ms": 196979,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 80 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.659Z",
+  "ms": 196979,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.663Z",
+  "ms": 196983,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 00 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.663Z",
+  "ms": 196983,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 88 00 00 00 00 00 00 00 35 ad 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.666Z",
+  "ms": 196986,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 80 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.671Z",
+  "ms": 196991,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 8e 93 00 00 01 00 05 00 2b 00 c7 00 00 00 00 85"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.671Z",
+  "ms": 196991,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 80 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.674Z",
+  "ms": 196994,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.674Z",
+  "ms": 196994,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 00 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.677Z",
+  "ms": 196997,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.677Z",
+  "ms": 196997,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 80 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.680Z",
+  "ms": 197000,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.680Z",
+  "ms": 197000,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 00 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.683Z",
+  "ms": 197003,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 87 00 00 00 00 00 00 6b e2 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:55.683Z",
+  "ms": 197003,
+  "marca": "24 atuacao tecla A 1.000 para 0.995",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 80 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ }
+]

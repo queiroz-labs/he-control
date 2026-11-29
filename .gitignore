@@ -1,0 +1,16 @@
+# Dependências e builds
+node_modules/
+app/dist/
+
+# Arquivos pessoais do desenvolvimento (não publicar)
+backup-configuracoes/
+prompt-software-redragon.md
+REGRAS.md
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python
+__pycache__/

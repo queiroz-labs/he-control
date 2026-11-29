@@ -1,0 +1,372 @@
+[
+ {
+  "hora": "2026-11-28T20:08:32.769Z",
+  "ms": 234088,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "MARCA",
+  "dispositivo": "?",
+  "reportId": "",
+  "bytes": "",
+  "extra": "34 rapid trigger A soltar 0.01 para 0.02"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.773Z",
+  "ms": 234093,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 0e 09 19 00 00 01 00 08 00 2b 01 00 03 00 03 d7"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.780Z",
+  "ms": 234099,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 00 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.780Z",
+  "ms": 234100,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.783Z",
+  "ms": 234103,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 80 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.783Z",
+  "ms": 234103,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.786Z",
+  "ms": 234105,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 00 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.786Z",
+  "ms": 234105,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.789Z",
+  "ms": 234108,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 80 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.789Z",
+  "ms": 234109,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 08 00 00 00 00 00 00 00 a2 9a 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.804Z",
+  "ms": 234123,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 00 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.809Z",
+  "ms": 234128,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 0e 19 00 00 01 00 08 00 2b 01 00 03 00 03 00 ce"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.809Z",
+  "ms": 234129,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 00 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.812Z",
+  "ms": 234131,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.812Z",
+  "ms": 234132,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 80 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.815Z",
+  "ms": 234134,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.815Z",
+  "ms": 234135,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 00 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.818Z",
+  "ms": 234137,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.818Z",
+  "ms": 234138,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 80 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.822Z",
+  "ms": 234142,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 07 00 00 00 00 00 00 a2 99 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.822Z",
+  "ms": 234142,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 00 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.824Z",
+  "ms": 234144,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 8e 09 99 00 00 01 00 02 00 2b 00 00 00 00 00 4a"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.827Z",
+  "ms": 234146,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 80 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.827Z",
+  "ms": 234146,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 02 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.830Z",
+  "ms": 234149,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 02 00 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.830Z",
+  "ms": 234150,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.833Z",
+  "ms": 234152,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 80 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.833Z",
+  "ms": 234153,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 84 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.836Z",
+  "ms": 234156,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 84 00 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.836Z",
+  "ms": 234156,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 88 00 00 00 00 00 00 00 2f 27 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.839Z",
+  "ms": 234159,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 80 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.844Z",
+  "ms": 234163,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 8e 99 00 00 01 00 08 00 2b 01 00 03 00 03 00 4e"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.844Z",
+  "ms": 234164,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 80 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.847Z",
+  "ms": 234167,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 02 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.847Z",
+  "ms": 234167,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 02 00 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.850Z",
+  "ms": 234170,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.850Z",
+  "ms": 234170,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 80 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.853Z",
+  "ms": 234173,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 84 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.853Z",
+  "ms": 234173,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 84 00 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.857Z",
+  "ms": 234177,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 87 00 00 00 00 00 00 22 19 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:32.857Z",
+  "ms": 234177,
+  "marca": "34 rapid trigger A soltar 0.01 para 0.02",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 80 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ }
+]

@@ -1,0 +1,732 @@
+[
+ {
+  "hora": "2026-11-28T20:08:34.784Z",
+  "ms": 236103,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "MARCA",
+  "dispositivo": "?",
+  "reportId": "",
+  "bytes": "",
+  "extra": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.788Z",
+  "ms": 236108,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 0e 09 19 00 00 01 00 08 00 2b 01 00 03 00 02 d6"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.800Z",
+  "ms": 236120,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 00 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.800Z",
+  "ms": 236120,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.803Z",
+  "ms": 236122,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 80 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.803Z",
+  "ms": 236123,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.806Z",
+  "ms": 236126,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.806Z",
+  "ms": 236126,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.809Z",
+  "ms": 236128,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.809Z",
+  "ms": 236129,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 08 00 00 00 00 00 00 00 a3 9b 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.823Z",
+  "ms": 236143,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 00 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.828Z",
+  "ms": 236148,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 0e 19 00 00 01 00 08 00 2b 01 00 03 00 02 00 cd"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.828Z",
+  "ms": 236148,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 00 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.831Z",
+  "ms": 236151,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.831Z",
+  "ms": 236151,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 80 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.834Z",
+  "ms": 236154,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.834Z",
+  "ms": 236154,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.837Z",
+  "ms": 236157,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.837Z",
+  "ms": 236157,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.840Z",
+  "ms": 236159,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 07 00 00 00 00 00 00 a3 9a 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.840Z",
+  "ms": 236160,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 00 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.842Z",
+  "ms": 236162,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 8e 09 99 00 00 01 00 02 00 2b 00 00 00 00 00 4a"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.845Z",
+  "ms": 236165,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 80 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.845Z",
+  "ms": 236165,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.848Z",
+  "ms": 236168,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.848Z",
+  "ms": 236168,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.851Z",
+  "ms": 236170,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.851Z",
+  "ms": 236170,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.854Z",
+  "ms": 236173,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 00 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.854Z",
+  "ms": 236174,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 88 00 00 00 00 00 00 00 2f 27 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.857Z",
+  "ms": 236176,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 80 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.862Z",
+  "ms": 236181,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 8e 99 00 00 01 00 08 00 2b 01 00 03 00 02 00 4d"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.862Z",
+  "ms": 236182,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 80 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.865Z",
+  "ms": 236184,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.865Z",
+  "ms": 236185,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.868Z",
+  "ms": 236187,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.868Z",
+  "ms": 236188,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.871Z",
+  "ms": 236191,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.871Z",
+  "ms": 236191,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 00 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.874Z",
+  "ms": 236194,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 87 00 00 00 00 00 00 23 1a 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:34.874Z",
+  "ms": 236194,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 80 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.805Z",
+  "ms": 237124,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 0e 09 19 00 00 01 00 08 00 2b 01 00 02 00 02 55"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.813Z",
+  "ms": 237133,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 00 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.813Z",
+  "ms": 237133,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.816Z",
+  "ms": 237136,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 80 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.816Z",
+  "ms": 237136,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.819Z",
+  "ms": 237138,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.819Z",
+  "ms": 237139,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.822Z",
+  "ms": 237142,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.822Z",
+  "ms": 237142,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 08 00 00 00 00 00 00 00 a4 1c 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.838Z",
+  "ms": 237158,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.843Z",
+  "ms": 237163,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 0e 19 00 00 01 00 08 00 2b 01 00 02 00 02 00 4c"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.843Z",
+  "ms": 237163,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 00 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.846Z",
+  "ms": 237165,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.846Z",
+  "ms": 237166,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 80 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.849Z",
+  "ms": 237169,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.849Z",
+  "ms": 237169,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.852Z",
+  "ms": 237171,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.852Z",
+  "ms": 237171,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.855Z",
+  "ms": 237175,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 07 00 00 00 00 00 00 a4 1b 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.855Z",
+  "ms": 237175,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.857Z",
+  "ms": 237177,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 8e 09 99 00 00 01 00 02 00 2b 00 00 00 00 00 ca"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.860Z",
+  "ms": 237180,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 80 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.860Z",
+  "ms": 237180,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.863Z",
+  "ms": 237183,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.863Z",
+  "ms": 237183,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.866Z",
+  "ms": 237186,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.866Z",
+  "ms": 237186,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.869Z",
+  "ms": 237189,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 00 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.869Z",
+  "ms": 237189,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 88 00 00 00 00 00 00 00 2f a7 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.872Z",
+  "ms": 237192,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 80 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.877Z",
+  "ms": 237197,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 8e 99 00 00 01 00 08 00 2b 01 00 02 00 02 00 cc"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.877Z",
+  "ms": 237197,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 80 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.880Z",
+  "ms": 237200,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.880Z",
+  "ms": 237200,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.883Z",
+  "ms": 237203,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.883Z",
+  "ms": 237203,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.886Z",
+  "ms": 237206,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.886Z",
+  "ms": 237206,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 00 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.889Z",
+  "ms": 237209,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 87 00 00 00 00 00 00 24 9b 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:35.889Z",
+  "ms": 237209,
+  "marca": "35 desfazer: soltar 0.02->0.01, pressionar 0.015->0.01",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 80 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ }
+]

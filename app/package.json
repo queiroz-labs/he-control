@@ -1,0 +1,51 @@
+{
+  "name": "he-control",
+  "productName": "HE Control",
+  "version": "0.7.0",
+  "description": "Configuração offline de teclados magnéticos (Hall Effect) e headset, sem depender do driver web. Projeto independente, não oficial.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/protocolo.test.mjs test/headset.test.mjs test/novas.test.mjs test/captura-f.test.mjs test/musica.test.mjs",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "build": {
+    "appId": "io.github.hecontrol",
+    "productName": "HE Control",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "audio/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "shortcutName": "HE Control",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "HEControl-portatil-${version}.exe"
+    },
+    "asarUnpack": [
+      "audio/**/*"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "license": "GPL-3.0-only",
+  "author": "HE Control contributors"
+}

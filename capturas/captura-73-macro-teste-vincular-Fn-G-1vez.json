@@ -1,0 +1,372 @@
+[
+ {
+  "hora": "2026-11-28T22:23:38.424Z",
+  "ms": 102068,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "MARCA",
+  "dispositivo": "?",
+  "reportId": "",
+  "bytes": "",
+  "extra": "73 macro teste vincular em Fn+G"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.323Z",
+  "ms": 123966,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 8e 09 03 01 00 01 00 06 00 2f 03 01 01 00 00 42"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.326Z",
+  "ms": 123969,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 80 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.326Z",
+  "ms": 123969,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.329Z",
+  "ms": 123972,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 00 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.329Z",
+  "ms": 123972,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.332Z",
+  "ms": 123975,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 80 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.332Z",
+  "ms": 123975,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.335Z",
+  "ms": 123978,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 00 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.335Z",
+  "ms": 123978,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 88 00 00 00 00 00 00 00 b7 2f 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.354Z",
+  "ms": 123997,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 80 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.359Z",
+  "ms": 124002,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 0e 03 01 00 01 00 06 00 2f 03 01 01 00 00 00 b9"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.359Z",
+  "ms": 124002,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 00 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.362Z",
+  "ms": 124005,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.362Z",
+  "ms": 124005,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 80 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.365Z",
+  "ms": 124008,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.365Z",
+  "ms": 124008,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.368Z",
+  "ms": 124011,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.368Z",
+  "ms": 124011,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.371Z",
+  "ms": 124014,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 07 00 00 00 00 00 00 b7 ae 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.371Z",
+  "ms": 124014,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 00 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.373Z",
+  "ms": 124016,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 0e 09 83 01 00 01 00 02 00 2f 00 00 00 00 00 39"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.376Z",
+  "ms": 124019,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 00 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.376Z",
+  "ms": 124019,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.379Z",
+  "ms": 124022,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 80 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.379Z",
+  "ms": 124022,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.382Z",
+  "ms": 124025,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 00 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.382Z",
+  "ms": 124025,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.385Z",
+  "ms": 124028,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 80 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.385Z",
+  "ms": 124028,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 08 00 00 00 00 00 00 00 40 38 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.388Z",
+  "ms": 124031,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 00 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.393Z",
+  "ms": 124036,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 8e 83 01 00 01 00 06 00 2f 03 01 01 00 00 00 39"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.393Z",
+  "ms": 124036,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 80 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.396Z",
+  "ms": 124039,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.396Z",
+  "ms": 124039,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.399Z",
+  "ms": 124042,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.399Z",
+  "ms": 124042,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.402Z",
+  "ms": 124045,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.402Z",
+  "ms": 124045,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 00 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.406Z",
+  "ms": 124049,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 87 00 00 00 00 00 00 37 2e 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:00.406Z",
+  "ms": 124049,
+  "marca": "73 macro teste vincular em Fn+G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 80 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ }
+]

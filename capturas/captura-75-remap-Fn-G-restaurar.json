@@ -1,0 +1,372 @@
+[
+ {
+  "hora": "2026-11-28T22:24:47.908Z",
+  "ms": 171552,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "MARCA",
+  "dispositivo": "?",
+  "reportId": "",
+  "bytes": "",
+  "extra": "75 remap camada Fn: G (macro) para G"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.413Z",
+  "ms": 172056,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 8e 09 03 01 00 01 00 06 00 2f 00 00 00 0a 00 c7"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.417Z",
+  "ms": 172060,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 80 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.417Z",
+  "ms": 172060,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 02 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.420Z",
+  "ms": 172063,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 02 00 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.420Z",
+  "ms": 172063,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.423Z",
+  "ms": 172066,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 80 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.423Z",
+  "ms": 172066,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 84 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.426Z",
+  "ms": 172069,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 84 00 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.426Z",
+  "ms": 172069,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 88 00 00 00 00 00 00 00 b2 aa 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.445Z",
+  "ms": 172088,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 80 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.451Z",
+  "ms": 172094,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 0e 03 01 00 01 00 06 00 2f 00 00 00 0a 00 00 3e"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.451Z",
+  "ms": 172094,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 00 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.454Z",
+  "ms": 172097,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.454Z",
+  "ms": 172097,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 80 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.457Z",
+  "ms": 172100,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.457Z",
+  "ms": 172100,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.460Z",
+  "ms": 172103,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.460Z",
+  "ms": 172103,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.463Z",
+  "ms": 172106,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 07 00 00 00 00 00 00 b2 29 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.463Z",
+  "ms": 172106,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.465Z",
+  "ms": 172108,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 0e 09 83 01 00 01 00 02 00 2f 00 00 00 00 00 39"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.468Z",
+  "ms": 172111,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 00 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.468Z",
+  "ms": 172111,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.471Z",
+  "ms": 172114,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 80 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.471Z",
+  "ms": 172114,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.474Z",
+  "ms": 172117,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.474Z",
+  "ms": 172117,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.477Z",
+  "ms": 172120,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.477Z",
+  "ms": 172120,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 08 00 00 00 00 00 00 00 40 38 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.480Z",
+  "ms": 172123,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 00 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.485Z",
+  "ms": 172128,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 8e 83 01 00 01 00 06 00 2f 00 00 00 0a 00 00 be"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.485Z",
+  "ms": 172128,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 80 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.488Z",
+  "ms": 172131,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.488Z",
+  "ms": 172131,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.491Z",
+  "ms": 172134,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.491Z",
+  "ms": 172134,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.494Z",
+  "ms": 172137,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.494Z",
+  "ms": 172137,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 00 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.497Z",
+  "ms": 172140,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 87 00 00 00 00 00 00 32 a9 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:24:48.497Z",
+  "ms": 172140,
+  "marca": "75 remap camada Fn: G (macro) para G",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 80 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ }
+]

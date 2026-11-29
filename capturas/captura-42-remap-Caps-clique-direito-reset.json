@@ -1,0 +1,390 @@
+[
+ {
+  "hora": "2026-11-28T20:09:21.157Z",
+  "ms": 282476,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "MARCA",
+  "dispositivo": "?",
+  "reportId": "",
+  "bytes": "",
+  "extra": "42 remap Caps restaurar (clique direito)"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.215Z",
+  "ms": 282535,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 0e 09 03 00 00 01 00 06 00 2a ff ff ff ff 00 33"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.218Z",
+  "ms": 282538,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 00 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.218Z",
+  "ms": 282538,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.221Z",
+  "ms": 282541,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 80 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.221Z",
+  "ms": 282541,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.224Z",
+  "ms": 282544,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.224Z",
+  "ms": 282544,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.227Z",
+  "ms": 282547,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.227Z",
+  "ms": 282547,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 08 00 00 00 00 00 00 00 c6 3e 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.313Z",
+  "ms": 282633,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.313Z",
+  "ms": 282633,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 0e 03 00 00 01 00 06 00 2a ff ff ff ff 00 00 2a"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.314Z",
+  "ms": 282633,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 00 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.327Z",
+  "ms": 282646,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.327Z",
+  "ms": 282646,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 80 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.355Z",
+  "ms": 282674,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.355Z",
+  "ms": 282675,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.358Z",
+  "ms": 282677,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.358Z",
+  "ms": 282678,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.361Z",
+  "ms": 282681,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 07 00 00 00 00 00 00 c6 3d 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.361Z",
+  "ms": 282681,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.363Z",
+  "ms": 282683,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 8e 09 83 00 00 01 00 02 00 2a 00 00 00 00 00 b3"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.466Z",
+  "ms": 282785,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 8e 09 83 00 00 01 00 02 00 2a 00 00 00 00 00 b3"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.568Z",
+  "ms": 282888,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 8e 09 83 00 00 01 00 02 00 2a 00 00 00 00 00 b3"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.573Z",
+  "ms": 282893,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 80 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.573Z",
+  "ms": 282893,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.576Z",
+  "ms": 282895,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.576Z",
+  "ms": 282895,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.579Z",
+  "ms": 282899,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.579Z",
+  "ms": 282899,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.582Z",
+  "ms": 282902,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 00 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.582Z",
+  "ms": 282902,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 88 00 00 00 00 00 00 00 46 be 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.585Z",
+  "ms": 282905,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 80 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.590Z",
+  "ms": 282910,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 8e 83 00 00 01 00 06 00 2a ff ff ff ff 00 00 aa"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.590Z",
+  "ms": 282910,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 81 80 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.593Z",
+  "ms": 282912,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.593Z",
+  "ms": 282912,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.596Z",
+  "ms": 282915,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.596Z",
+  "ms": 282915,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 03 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.599Z",
+  "ms": 282919,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.599Z",
+  "ms": 282919,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 00 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.602Z",
+  "ms": 282921,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 87 00 00 00 00 00 00 46 bd 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:09:21.602Z",
+  "ms": 282921,
+  "marca": "42 remap Caps restaurar (clique direito)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 85 80 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ }
+]

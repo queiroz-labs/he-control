@@ -1,0 +1,372 @@
+[
+ {
+  "hora": "2026-11-28T20:07:09.287Z",
+  "ms": 150606,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "MARCA",
+  "dispositivo": "?",
+  "reportId": "",
+  "bytes": "",
+  "extra": "18 rgb cor azul para vermelho (preset, steady)"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.353Z",
+  "ms": 150673,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 0e 09 04 01 00 01 00 07 01 00 ff 00 00 0c 01 9d"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.361Z",
+  "ms": 150680,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 00 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.361Z",
+  "ms": 150680,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.364Z",
+  "ms": 150684,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 80 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.364Z",
+  "ms": 150684,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.367Z",
+  "ms": 150687,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.367Z",
+  "ms": 150687,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.370Z",
+  "ms": 150690,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.370Z",
+  "ms": 150690,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 08 00 00 00 00 00 00 00 dc d4 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.384Z",
+  "ms": 150704,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 00 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.389Z",
+  "ms": 150709,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 0e 04 01 00 01 00 07 01 00 ff 00 00 0c 01 00 94"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.389Z",
+  "ms": 150709,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 00 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.392Z",
+  "ms": 150712,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.392Z",
+  "ms": 150712,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 80 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.395Z",
+  "ms": 150715,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.395Z",
+  "ms": 150715,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.398Z",
+  "ms": 150718,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.398Z",
+  "ms": 150718,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.401Z",
+  "ms": 150721,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 07 00 00 00 00 00 00 dc d3 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.401Z",
+  "ms": 150721,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 00 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.403Z",
+  "ms": 150723,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 8e 09 84 01 00 01 00 00 00 00 00 00 00 00 00 09"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.407Z",
+  "ms": 150727,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 80 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.407Z",
+  "ms": 150727,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.411Z",
+  "ms": 150731,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.411Z",
+  "ms": 150731,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.414Z",
+  "ms": 150734,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.414Z",
+  "ms": 150734,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.418Z",
+  "ms": 150738,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 00 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.418Z",
+  "ms": 150738,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 88 00 00 00 00 00 00 00 70 68 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.421Z",
+  "ms": 150741,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 80 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.425Z",
+  "ms": 150745,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 8e 84 01 00 01 00 07 01 00 ff 00 00 0c 01 00 14"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.425Z",
+  "ms": 150745,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 80 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.428Z",
+  "ms": 150748,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.428Z",
+  "ms": 150748,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.431Z",
+  "ms": 150751,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.431Z",
+  "ms": 150751,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.434Z",
+  "ms": 150754,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.434Z",
+  "ms": 150754,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 00 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.437Z",
+  "ms": 150757,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 87 00 00 00 00 00 00 5c 53 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:07:09.437Z",
+  "ms": 150757,
+  "marca": "18 rgb cor azul para vermelho (preset, steady)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 80 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ }
+]

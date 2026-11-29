@@ -1,0 +1,372 @@
+[
+ {
+  "hora": "2026-11-28T22:25:00.740Z",
+  "ms": 184383,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "MARCA",
+  "dispositivo": "?",
+  "reportId": "",
+  "bytes": "",
+  "extra": "76 macro teste apagar (sem vinculo)"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.845Z",
+  "ms": 189488,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 8e 09 05 00 00 01 00 00 00 00 00 00 00 00 00 89"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.851Z",
+  "ms": 189494,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 80 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.851Z",
+  "ms": 189494,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.853Z",
+  "ms": 189496,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.853Z",
+  "ms": 189496,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.856Z",
+  "ms": 189499,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.856Z",
+  "ms": 189499,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.859Z",
+  "ms": 189502,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 00 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.859Z",
+  "ms": 189502,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 88 00 00 00 00 00 00 00 f0 e8 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.870Z",
+  "ms": 189513,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 80 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.875Z",
+  "ms": 189518,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 0e 05 00 00 01 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.875Z",
+  "ms": 189518,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 00 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.878Z",
+  "ms": 189521,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 02 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.878Z",
+  "ms": 189521,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 02 80 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.882Z",
+  "ms": 189525,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.882Z",
+  "ms": 189525,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 00 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.885Z",
+  "ms": 189528,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 84 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.885Z",
+  "ms": 189528,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 84 80 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.888Z",
+  "ms": 189531,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 07 00 00 00 00 00 00 f0 67 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.888Z",
+  "ms": 189531,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.891Z",
+  "ms": 189534,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 0e 09 85 00 00 01 00 02 00 00 00 00 00 00 00 8b"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.893Z",
+  "ms": 189536,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 81 00 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.893Z",
+  "ms": 189536,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.896Z",
+  "ms": 189539,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 80 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.896Z",
+  "ms": 189539,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.899Z",
+  "ms": 189542,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 03 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.899Z",
+  "ms": 189542,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.902Z",
+  "ms": 189545,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.902Z",
+  "ms": 189545,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 08 00 00 00 00 00 00 00 6e e6 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.905Z",
+  "ms": 189548,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 85 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.909Z",
+  "ms": 189552,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 8e 85 00 00 01 00 02 ff ff 00 00 00 00 00 00 80"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.909Z",
+  "ms": 189552,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 80 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.912Z",
+  "ms": 189555,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.912Z",
+  "ms": 189555,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 82 00 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.915Z",
+  "ms": 189558,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.915Z",
+  "ms": 189558,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 80 6e 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.918Z",
+  "ms": 189562,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fd"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.918Z",
+  "ms": 189562,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 04 00 ef 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.922Z",
+  "ms": 189565,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 87 00 00 00 00 00 00 70 e7 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T22:25:05.922Z",
+  "ms": 189565,
+  "marca": "76 macro teste apagar (sem vinculo)",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 80 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ }
+]

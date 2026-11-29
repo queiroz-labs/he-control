@@ -1,0 +1,372 @@
+[
+ {
+  "hora": "2026-11-28T20:08:05.614Z",
+  "ms": 206934,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "MARCA",
+  "dispositivo": "?",
+  "reportId": "",
+  "bytes": "",
+  "extra": "30 rapid trigger tecla A ligar"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.694Z",
+  "ms": 207014,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 0e 09 19 00 00 01 00 08 00 2b 01 00 01 00 01 d3"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.698Z",
+  "ms": 207017,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 00 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.698Z",
+  "ms": 207017,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.700Z",
+  "ms": 207020,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 80 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.700Z",
+  "ms": 207020,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.703Z",
+  "ms": 207023,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.703Z",
+  "ms": 207023,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.707Z",
+  "ms": 207027,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.707Z",
+  "ms": 207027,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 08 00 00 00 00 00 00 00 a6 9e 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.721Z",
+  "ms": 207041,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 00 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.727Z",
+  "ms": 207047,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 0e 19 00 00 01 00 08 00 2b 01 00 01 00 01 00 ca"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.727Z",
+  "ms": 207047,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 01 00 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.730Z",
+  "ms": 207050,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fb"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.730Z",
+  "ms": 207050,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 02 80 ed 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.733Z",
+  "ms": 207053,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.733Z",
+  "ms": 207053,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 83 00 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.737Z",
+  "ms": 207056,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.737Z",
+  "ms": 207056,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 84 80 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.739Z",
+  "ms": 207059,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 07 00 00 00 00 00 00 a6 9d 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.739Z",
+  "ms": 207059,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 05 00 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.741Z",
+  "ms": 207061,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 8e 09 99 00 00 01 00 02 00 2b 00 00 00 00 00 4a"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.744Z",
+  "ms": 207064,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 80 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.744Z",
+  "ms": 207064,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.747Z",
+  "ms": 207067,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.747Z",
+  "ms": 207067,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.750Z",
+  "ms": 207070,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.750Z",
+  "ms": 207070,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.753Z",
+  "ms": 207073,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 00 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.753Z",
+  "ms": 207073,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 88 00 00 00 00 00 00 00 2f 27 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.756Z",
+  "ms": 207076,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 80 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.761Z",
+  "ms": 207081,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 8e 99 00 00 01 00 08 00 2b 01 00 01 00 01 00 4a"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.761Z",
+  "ms": 207081,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 01 80 6c 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.764Z",
+  "ms": 207084,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7b"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.764Z",
+  "ms": 207084,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 82 00 6d 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.767Z",
+  "ms": 207087,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 8e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.767Z",
+  "ms": 207087,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 85 83 80 ee 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.770Z",
+  "ms": 207090,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 0e 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7d"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.770Z",
+  "ms": 207090,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 04 00 6f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.773Z",
+  "ms": 207093,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "RECEBIDO inputreport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 87 00 00 00 00 00 00 26 1d 00 00 00 00 00 00 00"
+ },
+ {
+  "hora": "2026-11-28T20:08:05.773Z",
+  "ms": 207093,
+  "marca": "30 rapid trigger tecla A ligar",
+  "tipo": "ENVIO sendReport",
+  "dispositivo": "372e:106c",
+  "reportId": "0x09",
+  "bytes": "66 05 05 80 f0 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+ }
+]
