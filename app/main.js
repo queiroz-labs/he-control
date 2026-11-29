@@ -1,8 +1,11 @@
-// Processo principal: janela, acesso só ao teclado K767 e nada de internet.
+// Processo principal: janela, acesso só ao teclado K767; internet só na verificação de atualizações pedida pela pessoa.
 const { app, BrowserWindow, session, protocol, net, ipcMain, desktopCapturer } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
+const https = require('node:https');
+
+const REPO = 'queiroz-labs/he-control';
 
 const VID = 0x372e, PID = 0x106c;
 const PASTA_SRC = path.join(__dirname, 'src');
@@ -66,6 +69,51 @@ function registrarIPC() {
     return true;
   });
   const { shell } = require('electron');
+  // Abrir com o Windows (login do usuário). Na versão portátil, aponta para o .exe portátil, não para a pasta temporária.
+  const exeReal = () => process.env.PORTABLE_EXECUTABLE_FILE || process.execPath;
+  ipcMain.handle('inicio:ler', () => ({
+    ligado: app.getLoginItemSettings({ path: exeReal(), args: ['--minimizado'] }).openAtLogin,
+    disponivel: app.isPackaged,
+  }));
+  ipcMain.handle('inicio:definir', (_e, ligado) => {
+    if (!app.isPackaged) throw new Error('Disponível só na versão instalada ou portátil.');
+    app.setLoginItemSettings({ openAtLogin: !!ligado, path: exeReal(), args: ['--minimizado'] });
+    return app.getLoginItemSettings({ path: exeReal(), args: ['--minimizado'] }).openAtLogin;
+  });
+
+  // Atualizações: só quando a pessoa clica em "Verificar". Uma única consulta à API pública do GitHub,
+  // sem dados pessoais (o resto do app continua sem internet).
+  const maior = (a, b) => {
+    const pa = a.split('.').map(Number), pb = b.split('.').map(Number);
+    for (let i = 0; i < 3; i++) if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0);
+    return false;
+  };
+  ipcMain.handle('app:versao', () => app.getVersion());
+  ipcMain.handle('atualizacao:verificar', () => new Promise((ok, erro) => {
+    const req = https.get({
+      host: 'api.github.com', path: `/repos/${REPO}/releases/latest`,
+      headers: { 'User-Agent': 'HE-Control', Accept: 'application/vnd.github+json' }, timeout: 10000,
+    }, (res) => {
+      let corpo = ''; res.setEncoding('utf8');
+      res.on('data', (c) => { corpo += c; if (corpo.length > 2e6) req.destroy(); });
+      res.on('end', () => {
+        if (res.statusCode === 404) return ok({ atual: app.getVersion(), ultima: null, nova: false });
+        if (res.statusCode !== 200) return erro(new Error(`GitHub respondeu ${res.statusCode}`));
+        try {
+          const r = JSON.parse(corpo); const ultima = String(r.tag_name || '').replace(/^v/, '');
+          ok({ atual: app.getVersion(), ultima, nova: maior(ultima, app.getVersion()), pagina: r.html_url, data: r.published_at, notas: String(r.body || '').slice(0, 2000) });
+        } catch (e) { erro(e); }
+      });
+    });
+    req.on('timeout', () => req.destroy(new Error('sem resposta do GitHub')));
+    req.on('error', (e) => erro(new Error('Não foi possível consultar o GitHub: ' + e.message)));
+  }));
+  ipcMain.handle('atualizacao:abrir', (_e, url) => {
+    const { shell } = require('electron');
+    if (typeof url === 'string' && url.startsWith(`https://github.com/${REPO}/`)) return shell.openExternal(url);
+    return shell.openExternal(`https://github.com/${REPO}/releases/latest`);
+  });
+
   ipcMain.handle('abrir', (_e, oque) => {
     if (oque === 'som') return execFile('control.exe', ['mmsys.cpl', 'sounds']);
     if (oque === 'som-espacial') return shell.openExternal('ms-settings:sound');
@@ -108,6 +156,7 @@ function criarJanela() {
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (e) => e.preventDefault());
   win.loadURL('app://local/index.html');
+  if (process.argv.includes('--minimizado')) win.once('ready-to-show', () => win.minimize());
 
   // Modo de teste (desenvolvimento): REDRAGON_FOTO=arquivo.png salva a tela e fecha. Não fala com o teclado.
   const foto = process.env.REDRAGON_FOTO;

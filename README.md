@@ -50,7 +50,7 @@ O equalizador usa o [Equalizer APO](https://sourceforge.net/projects/equalizerap
 - **Lista de comandos permitidos:** o app só envia comandos verificados byte a byte contra capturas do driver web. Valores fora da faixa são bloqueados antes de sair do computador.
 - **Atualização de firmware, modo bootloader e restauração de fábrica não existem no app.**
 - A primeira vez que cada tipo de comando é usado, o app mostra os bytes e pede confirmação.
-- Tudo funciona offline; o app bloqueia qualquer acesso à internet.
+- Tudo funciona offline. O único acesso à internet é o botão **Verificar atualizações** (em Configurações), que consulta a página de versões do projeto no GitHub só quando clicado.
 
 ## Compilar a partir do código
 

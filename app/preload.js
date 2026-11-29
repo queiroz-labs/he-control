@@ -19,6 +19,15 @@ contextBridge.exposeInMainWorld('sistema', {
     estado: () => ipcRenderer.invoke('apo:estado'),
     gravar: (texto) => ipcRenderer.invoke('apo:gravar', texto),
   },
+  inicio: {
+    ler: () => ipcRenderer.invoke('inicio:ler'),
+    definir: (ligado) => ipcRenderer.invoke('inicio:definir', ligado),
+  },
+  versao: () => ipcRenderer.invoke('app:versao'),
+  atualizacao: {
+    verificar: () => ipcRenderer.invoke('atualizacao:verificar'),
+    abrir: (url) => ipcRenderer.invoke('atualizacao:abrir', url),
+  },
   abrir: (oque) => ipcRenderer.invoke('abrir', oque),
   anexarLog: (texto) => ipcRenderer.invoke('log:anexar', texto),
   pastaDados: () => ipcRenderer.invoke('pasta:dados'),

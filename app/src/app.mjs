@@ -935,9 +935,41 @@ $$('#sub button').forEach((b) => b.addEventListener('click', () => {
 $('#btn-conectar').onclick = () => tarefa(conectar);
 $('#btn-ler').onclick = () => tarefa(lerTudo);
 
+// ---------------- Configurações (inicialização e atualizações) ----------------
+async function configurarJanelaConfig() {
+  const d = $('#config');
+  $('#btn-config').onclick = () => d.showModal();
+  $('#config-fechar').onclick = () => d.close();
+  $('#versao-atual').textContent = await S.versao();
+  const ini = await S.inicio.ler(); const cx = $('#abrir-com-windows');
+  cx.checked = ini.ligado; cx.disabled = !ini.disponivel;
+  $('#inicio-nota').textContent = ini.disponivel ? '' : 'Disponível na versão instalada ou portátil.';
+  cx.onchange = () => tarefa(async () => {
+    cx.checked = await S.inicio.definir(cx.checked);
+    avisar(cx.checked ? 'O HE Control vai abrir minimizado quando você entrar no Windows.' : 'O HE Control não abre mais com o Windows.');
+  });
+  let pagina = null;
+  $('#atu-projeto').onclick = () => S.atualizacao.abrir('https://github.com/queiroz-labs/he-control/');
+  $('#atu-baixar').onclick = () => S.atualizacao.abrir(pagina);
+  $('#atu-verificar').onclick = async () => {
+    const st = $('#atu-estado'); const bt = $('#atu-verificar');
+    bt.disabled = true; st.textContent = 'Verificando…'; $('#atu-baixar').hidden = true;
+    try {
+      const r = await S.atualizacao.verificar();
+      if (!r.ultima) st.textContent = 'Nenhuma versão publicada ainda.';
+      else if (r.nova) {
+        pagina = r.pagina; $('#atu-baixar').hidden = false;
+        st.textContent = `Nova versão disponível: ${r.ultima}` + (r.data ? ` (${new Date(r.data).toLocaleDateString('pt-BR')})` : '') + '.';
+      } else st.textContent = `Você já está na versão mais recente (${r.atual}).`;
+    } catch (e) { st.textContent = e.message.replace(/^Error invoking remote method '[^']+': (Error: )?/, ''); }
+    finally { bt.disabled = false; }
+  };
+}
+
 // ---------------- Início ----------------
 (async () => {
   estado.confirmados = await S.confirmados.ler();
   mostrarLuz(); desenharTeclado(); mostrarMacro(); mostrarFuncoes(); listarPerfis(); desenharGrafico(); montarFaixas();
   atualizarHeadset().catch((e) => console.error(e));
+  configurarJanelaConfig().catch((e) => console.error(e));
 })();
