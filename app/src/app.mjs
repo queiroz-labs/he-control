@@ -946,7 +946,7 @@ async function configurarJanelaConfig() {
   $('#inicio-nota').textContent = ini.disponivel ? '' : 'Disponível na versão instalada ou portátil.';
   cx.onchange = () => tarefa(async () => {
     cx.checked = await S.inicio.definir(cx.checked);
-    avisar(cx.checked ? 'O HE Control vai abrir minimizado quando você entrar no Windows.' : 'O HE Control não abre mais com o Windows.');
+    avisar(cx.checked ? 'O HE Control vai abrir na bandeja quando você entrar no Windows.' : 'O HE Control não abre mais com o Windows.');
   });
   let pagina = null;
   $('#atu-projeto').onclick = () => S.atualizacao.abrir('https://github.com/queiroz-labs/he-control/');

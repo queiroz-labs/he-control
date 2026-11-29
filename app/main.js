@@ -1,5 +1,5 @@
 // Processo principal: janela, acesso só ao teclado K767; internet só na verificação de atualizações pedida pela pessoa.
-const { app, BrowserWindow, session, protocol, net, ipcMain, desktopCapturer } = require('electron');
+const { app, BrowserWindow, session, protocol, net, ipcMain, desktopCapturer, Tray, Menu, nativeImage } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
@@ -125,6 +125,26 @@ function registrarIPC() {
   ipcMain.handle('pasta:dados', () => dados());
 }
 
+// Bandeja do sistema: fechar a janela só a esconde; o app continua ativo até "Sair".
+let janela = null, bandeja = null, saindo = false;
+app.on('before-quit', () => { saindo = true; });
+function mostrarJanela() {
+  if (!janela) return;
+  if (janela.isMinimized()) janela.restore();
+  janela.show(); janela.focus();
+}
+function criarBandeja() {
+  const icone = nativeImage.createFromPath(path.join(PASTA_SRC, 'icone.png')).resize({ width: 32, height: 32, quality: 'best' });
+  bandeja = new Tray(icone);
+  bandeja.setToolTip('HE Control');
+  bandeja.setContextMenu(Menu.buildFromTemplate([
+    { label: 'Abrir HE Control', click: mostrarJanela },
+    { type: 'separator' },
+    { label: 'Sair', click: () => app.quit() },
+  ]));
+  bandeja.on('click', mostrarJanela);
+}
+
 function criarJanela() {
   const ses = session.defaultSession;
 
@@ -151,12 +171,19 @@ function criarJanela() {
   const win = new BrowserWindow({
     width: 1280, height: 860, minWidth: 1100, minHeight: 720,
     title: 'HE Control', backgroundColor: '#15161a', autoHideMenuBar: true, icon: path.join(__dirname, 'src', 'icone.png'),
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true },
+    show: !process.argv.includes('--minimizado'),   // iniciado com o Windows: fica só na bandeja
+    // backgroundThrottling desligado: o Mural e o modo música continuam fluidos com a janela escondida.
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false },
   });
+  janela = win;
+  win.on('close', (e) => {
+    if (saindo || process.env.REDRAGON_FOTO) return;
+    e.preventDefault(); win.hide();
+  });
+  win.on('query-session-end', () => { saindo = true; });   // desligar/reiniciar o Windows não é bloqueado
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (e) => e.preventDefault());
   win.loadURL('app://local/index.html');
-  if (process.argv.includes('--minimizado')) win.once('ready-to-show', () => win.minimize());
 
   // Modo de teste (desenvolvimento): REDRAGON_FOTO=arquivo.png salva a tela e fecha. Não fala com o teclado.
   const foto = process.env.REDRAGON_FOTO;
@@ -189,9 +216,13 @@ function migrarDadosAntigos() {
     fs.writeFileSync(marca, new Date().toISOString());
   } catch (e) { console.error('migração', e); }
 }
-migrarDadosAntigos();
+// Uma única instância (duas disputariam o teclado): abrir de novo só mostra a janela que está na bandeja.
+const unica = !!process.env.REDRAGON_FOTO || app.requestSingleInstanceLock();
+if (!unica) app.quit();
+else { app.on('second-instance', mostrarJanela); migrarDadosAntigos(); }
 
 app.whenReady().then(() => {
+  if (!unica) return;
   protocol.handle('app', (req) => {
     const rel = decodeURIComponent(new URL(req.url).pathname);
     const arq = path.normalize(path.join(PASTA_SRC, rel));
@@ -200,6 +231,7 @@ app.whenReady().then(() => {
   });
   registrarIPC();
   criarJanela();
+  if (!process.env.REDRAGON_FOTO) criarBandeja();
 });
 
 app.on('window-all-closed', () => app.quit());

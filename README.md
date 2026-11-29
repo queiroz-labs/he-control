@@ -42,6 +42,8 @@ A lista completa, com o que já foi testado, está em [docs/RECURSOS.md](docs/RE
 3. **Feche o driver web** no navegador, se estiver aberto: os dois não devem usar o teclado ao mesmo tempo.
 4. No app, clique em **Conectar teclado** e depois em **Ler configuração do teclado**.
 
+Fechar a janela mantém o app ativo na bandeja do sistema; para encerrar, use **Sair** no menu do ícone.
+
 ### Equalizador do headset
 O equalizador usa o [Equalizer APO](https://sourceforge.net/projects/equalizerapo/), gratuito e de código aberto. Instale-o, marque o dispositivo "Alto-falantes (USB Audio Device)" e reinicie o Windows. Detalhes em [docs/HEADSET-H510.md](docs/HEADSET-H510.md).
 
