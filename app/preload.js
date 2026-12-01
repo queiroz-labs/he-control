@@ -23,6 +23,7 @@ contextBridge.exposeInMainWorld('sistema', {
     ler: () => ipcRenderer.invoke('inicio:ler'),
     definir: (ligado) => ipcRenderer.invoke('inicio:definir', ligado),
   },
+  tecladoBluetooth: () => ipcRenderer.invoke('teclado:bluetooth'),
   bandejaStatus: (texto) => ipcRenderer.invoke('bandeja:status', texto),
   versao: () => ipcRenderer.invoke('app:versao'),
   atualizacao: {

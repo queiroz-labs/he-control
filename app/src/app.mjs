@@ -1,4 +1,4 @@
-import { Transporte } from './protocolo/transporte.mjs';
+import { Transporte, TransporteCabo } from './protocolo/transporte.mjs';
 import * as K from './protocolo/k767.mjs';
 import { LINHAS, TECLAS, porIndice } from './teclado/teclas.mjs';
 import { paginas } from './teclado/camadas.mjs';
@@ -12,7 +12,7 @@ const S = window.sistema;
 
 // ---------------- Estado ----------------
 const estado = {
-  dev: null, tr: null,
+  dev: null, tr: null, conexao: null,   // conexao: item de conexoes.json (modo, nome, config)
   luz: { efeito: 0x0f, modoCor: 7, r: 255, g: 0, b: 0, brilho: 12, velocidade: 1 },
   teclas: {},            // k -> { atuacao, rapid: {ligado, pressionar, soltar}, codigo }
   avancadas: [],        // teclas com função avançada
@@ -86,13 +86,29 @@ function perguntarConfirmacao(cmd) {
   });
 }
 
+/** Bloqueia o que o modo de conexão atual ainda não permite (ex.: gravar pelo cabo antes de conferir). */
+function exigirModo(msg) {
+  if (!estado.conexao) throw new Error('Conecte o teclado primeiro.');
+  if (K.permitidoNoModo(estado.conexao, msg)) return;
+  const c = estado.conexao;
+  throw new Error(c.config === 'so-leitura'
+    ? `Via ${c.nome} o app por enquanto só lê. Para gravar, use o receptor 2.4G.`
+    : `Via ${c.nome} o app ainda não configura o teclado. Use o receptor 2.4G (sem o cabo ligado).`);
+}
+/** A confirmação do 1º envio vale por modo: um comando já confirmado no 2.4G pergunta de novo no cabo/Bluetooth. */
+const chaveConfirmacao = (tipo) => (estado.conexao?.modo === '2.4G' ? tipo : `${estado.conexao?.modo}:${tipo}`);
+async function confirmarPrimeiroEnvio(cmd) {
+  const chave = chaveConfirmacao(cmd.tipo);
+  if (estado.confirmados[chave]) return;
+  if (!(await perguntarConfirmacao(cmd))) throw new Error('Envio cancelado.');
+  estado.confirmados[chave] = new Date().toISOString();
+  await S.confirmados.salvar(estado.confirmados);
+}
+
 async function enviar(cmd) {
+  exigirModo(cmd.msg);
   if (!estado.tr) throw new Error('Conecte o teclado primeiro.');
-  if (!estado.confirmados[cmd.tipo]) {
-    if (!(await perguntarConfirmacao(cmd))) throw new Error('Envio cancelado.');
-    estado.confirmados[cmd.tipo] = new Date().toISOString();
-    await S.confirmados.salvar(estado.confirmados);
-  }
+  await confirmarPrimeiroEnvio(cmd);
   const leitura = (cmd.msg[1] & 0x80) !== 0;
   const resp = await estado.tr.trocar(cmd.msg, { tentativas: leitura ? 3 : 1 });
   // gravação: o teclado devolve a mesma mensagem
@@ -107,40 +123,101 @@ async function tarefa(fn) {
 }
 
 // ---------------- Conexão ----------------
+const NAO_ACHOU = 'Teclado não encontrado. Ligue o cabo USB ou plugue o receptor 2.4G.';
 async function conectar() {
-  const lista = await navigator.hid.requestDevice({ filters: [{ vendorId: K.VID, productId: K.PID, usagePage: K.USAGE_PAGE, usage: K.USAGE }] });
-  const dev = lista.find((d) => d.collections.some((c) => c.usagePage === K.USAGE_PAGE));
-  if (!dev) throw new Error('Teclado não encontrado. O receptor está no USB?');
+  await navigator.hid.requestDevice({ filters: K.FILTROS });
+  const dev = K.escolherAparelho(await navigator.hid.getDevices());
+  if (!dev) throw new Error(NAO_ACHOU);
   await abrirTeclado(dev);
-  avisar('Teclado conectado. Clique em "Ler configuração do teclado".');
+  avisar(`Teclado conectado (${estado.conexao.nome}). Clique em "Ler configuração do teclado".`);
+}
+function mostrarEstado(texto, ligado) {
+  $('#estado').textContent = texto; $('#estado').className = 'ponto ' + (ligado ? 'on' : 'off');
+}
+function textoConectado() {
+  const c = estado.conexao;
+  return `K767 conectado · ${c.nome}` + ({ 'so-leitura': ' (só leitura)', indisponivel: ' (sem configuração)' }[c.config] ?? '');
 }
 async function abrirTeclado(dev) {
-  if (estado.tr && estado.dev === dev) return;
-  estado.tr?.fechar();
-  if (!dev.opened) await dev.open();
+  if (estado.dev === dev && (estado.tr || estado.conexao?.config === 'indisponivel')) return;
+  estado.tr?.fechar(); estado.tr = null;
+  clearInterval(bateria.timer);   // sem pararBateria(): mantém bateria.trocou durante a troca de modo
   estado.dev = dev;
-  estado.tr = new Transporte(dev, { aoRegistrar: registrarFiltrado, aoMensagemEspontanea: aoProfundidade });
-  $('#estado').textContent = 'K767-WL-M conectado'; $('#estado').className = 'ponto on';
-  $('#btn-ler').disabled = false; $('#btn-conectar').textContent = 'Reconectar';
+  estado.conexao = K.identificarConexao(dev);
+  if (estado.conexao.config === 'indisponivel') {
+    // reconhecido, mas o app ainda não sabe configurar por este modo: não abre nem envia nada
+    mostrarEstado(textoConectado(), true);
+    $('#btn-ler').disabled = true; $('#btn-conectar').textContent = 'Reconectar';
+    $('#bateria').textContent = `Configuração via ${estado.conexao.nome} ainda não disponível · use o receptor 2.4G`;
+    S.bandejaStatus(`${estado.conexao.nome} · sem configuração`);
+    registrar(`CONEXAO ${estado.conexao.modo} ${dev.vendorId.toString(16)}:${dev.productId.toString(16)} (só reconhecido)`, new Uint8Array(0));
+    return;
+  }
+  if (!dev.opened) await dev.open();
+  // cabo: mensagem inteira num relatório só (como o site no modo "Wired"); receptor: quadros 0x66 com ACK
+  const T = estado.conexao.transporte === 'direto' ? TransporteCabo : Transporte;
+  estado.tr = new T(dev, { aoRegistrar: registrarFiltrado, aoMensagemEspontanea: aoProfundidade });
+  // pelo receptor, só dá para dizer "conectado" depois que o teclado responder (pode estar no Bluetooth ou desligado)
+  const procurando = estado.conexao.modo === '2.4G';
+  if (procurando) mostrarEstado(`${estado.conexao.nome} · procurando o teclado…`, false);
+  else mostrarEstado(textoConectado(), true);
+  $('#btn-ler').disabled = procurando; $('#btn-conectar').textContent = 'Reconectar';   // libera quando o teclado responder
+  registrar(`CONEXAO ${estado.conexao.modo} ${dev.vendorId.toString(16)}:${dev.productId.toString(16)}`, new Uint8Array(0));
   iniciarBateria();
 }
-/** Conecta sozinho ao receptor, se estiver no USB (ao abrir o app ou ao plugar). Não grava nada. */
-async function conectarSozinho() {
-  const lista = await navigator.hid?.getDevices() ?? [];
-  const dev = lista.find((d) => d.vendorId === K.VID && d.productId === K.PID && d.collections.some((c) => c.usagePage === K.USAGE_PAGE));
-  if (dev) await abrirTeclado(dev);
+/** Conecta sozinho ao melhor modo presente (cabo → 2.4G → Bluetooth), ao abrir o app ou ao plugar. Não grava nada. */
+async function conectarSozinho({ evitar = null } = {}) {
+  if (estado.tr && (mural.transmitindo || fb.ativo)) return;   // não troca de modo no meio do Mural/Feedback
+  const lista = (await navigator.hid?.getDevices() ?? []).filter((d) => d !== evitar);
+  const dev = K.escolherAparelho(lista);
+  if (dev && dev !== estado.dev) await abrirTeclado(dev);
+  else if (!dev && !estado.dev) await verificarBluetooth();
 }
+
+// ---------------- Bluetooth (sem interface de configuração: o Windows informa presença e bateria) ----------------
+const BT = K.CONEXOES.find((c) => c.modo === 'bluetooth');
+const bt = { presente: false, verificando: false };
+/** Há um link USB respondendo (cabo ou receptor com o teclado)? Então não é preciso olhar o Bluetooth. */
+const usbRespondendo = () => estado.conexao?.modo === 'cabo' || (estado.tr && bateria.respondeu);
+async function verificarBluetooth() {
+  if (!BT || bt.verificando || usbRespondendo()) return;
+  bt.verificando = true;
+  try {
+    const r = await S.tecladoBluetooth();
+    if (usbRespondendo()) return;   // mudou enquanto o Windows respondia
+    if (r?.presente) {
+      bt.presente = true;
+      mostrarEstado(`K767 conectado · ${BT.nome} (sem configuração)`, true);
+      $('#btn-ler').disabled = true;
+      const b = Number.isInteger(r.bateria) ? `Bateria: ${r.bateria}% · ` : '';
+      $('#bateria').textContent = `${b}para configurar, use o cabo ou o receptor 2.4G`;
+      S.bandejaStatus(`${BT.nome}` + (b ? ` · ${b.slice(0, -3)}` : ''));
+    } else if (bt.presente) {
+      bt.presente = false;
+      if (!estado.dev) { mostrarEstado('Teclado desconectado', false); $('#bateria').textContent = ''; S.bandejaStatus(''); }
+      else if (estado.tr) {
+        // receptor plugado e o BT caiu: o teclado pode ter ido para o 2.4G → pergunta já, em vez de esperar 30 s
+        mostrarEstado(`${estado.conexao.nome} · procurando o teclado…`, false);
+        bateria.falhas = 0;
+        setTimeout(() => lerBateriaAgora().catch((e) => console.error(e)), 0);
+      }
+    }
+  } finally { bt.verificando = false; }
+}
+setInterval(() => verificarBluetooth().catch((e) => console.error(e)), 30000);
 navigator.hid?.addEventListener('connect', () => tarefa(conectarSozinho));
 
 // ---------------- Bateria (lida sozinha a cada 30 s) ----------------
 const BATERIA_INTERVALO_MS = 30000;
-const bateria = { timer: null, lendo: false, falhas: 0 };
+// trocou: já tentou outro modo por falta de resposta; respondeu: a última leitura deu certo
+const bateria = { timer: null, lendo: false, falhas: 0, trocou: false, respondeu: false };
 function mostrarBateria(texto) {
   $('#bateria').textContent = texto;
-  S.bandejaStatus(texto);
+  S.bandejaStatus(texto && estado.conexao ? `${estado.conexao.nome} · ${texto}` : texto);
 }
 function receberBateria(resp) {
-  bateria.falhas = 0;
+  if (estado.conexao) { mostrarEstado(textoConectado(), true); $('#btn-ler').disabled = false; }   // respondeu: este é o modo ativo
+  bateria.falhas = 0; bateria.trocou = false; bateria.respondeu = true; bt.presente = false;
   const carregando = K.interpretar.carregando(resp);
   mostrarBateria(`Bateria: ${K.interpretar.bateria(resp)}%` + (carregando ? ' ⚡ carregando' : ''));
 }
@@ -150,20 +227,37 @@ async function lerBateriaAgora() {
   bateria.lendo = true;
   try { receberBateria(await enviar(K.lerBateria())); }
   catch (e) {
-    // teclado desligado ou dormindo: sem aviso na tela, só marca depois de 2 falhas seguidas
-    if (++bateria.falhas >= 2) mostrarBateria('Bateria: sem resposta do teclado');
+    // teclado desligado, dormindo ou em outro modo: sem aviso na tela; olha o Bluetooth e, após 2 falhas, outro modo
+    bateria.respondeu = false;
+    await verificarBluetooth().catch((e) => console.error(e));
+    if (bt.presente) return;
+    // 1ª falha: tenta de novo em 5 s (o teclado pode estar trocando de modo), sem esperar os 30 s
+    if (bateria.falhas === 0 && estado.tr) setTimeout(() => lerBateriaAgora().catch((e) => console.error(e)), 5000);
+    if (++bateria.falhas >= 2) await semResposta().catch((e) => console.error(e));
   } finally { bateria.lendo = false; }
 }
+/** O aparelho aberto não responde: tenta outro modo presente; se não houver, explica o que está acontecendo. */
+async function semResposta() {
+  const atual = estado.dev;
+  const outro = K.escolherAparelho((await navigator.hid?.getDevices() ?? []).filter((d) => d !== atual));
+  if (outro && !bateria.trocou && !mural.transmitindo && !fb.ativo) {
+    bateria.trocou = true;   // só uma troca por vez: se o outro modo também não responder, fica nele e avisa
+    await abrirTeclado(outro).catch((e) => console.error(e)); return;
+  }
+  if (estado.conexao?.modo === '2.4G') mostrarEstado('Receptor conectado · teclado desligado ou dormindo', false);
+  mostrarBateria('Bateria: sem resposta do teclado');
+}
 function iniciarBateria() {
-  clearInterval(bateria.timer); bateria.falhas = 0;
+  clearInterval(bateria.timer); bateria.falhas = 0; bateria.respondeu = false;
   bateria.timer = setInterval(lerBateriaAgora, BATERIA_INTERVALO_MS);
   lerBateriaAgora();
 }
-function pararBateria() { clearInterval(bateria.timer); bateria.timer = null; mostrarBateria(''); }
+function pararBateria() { clearInterval(bateria.timer); bateria.timer = null; bateria.trocou = false; mostrarBateria(''); }
 navigator.hid?.addEventListener('disconnect', (ev) => {
   if (ev.device === estado.dev) {
-    estado.tr?.fechar(); estado.dev = estado.tr = null; pararBateria();
-    $('#estado').textContent = 'Teclado desconectado'; $('#estado').className = 'ponto off'; $('#btn-ler').disabled = true;
+    estado.tr?.fechar(); estado.dev = estado.tr = estado.conexao = null; pararBateria();
+    mostrarEstado('Teclado desconectado', false); $('#btn-ler').disabled = true;
+    tarefa(() => conectarSozinho({ evitar: ev.device }));   // ex.: tirou o cabo com o receptor plugado → segue no 2.4G
   }
 });
 
@@ -671,11 +765,8 @@ function quadroAtual() {
 }
 async function enviarQuadroMural(cores) {
   const pacotes = K.pacotesMural(K.gruposPorCor(cores));
-  if (!estado.confirmados.mural) {
-    const ok = await perguntarConfirmacao({ tipo: 'mural', mostrar: hex(pacotes[0]) + `\n(${pacotes.length} pacotes por quadro, sem confirmação do teclado, ~8 quadros/s)` });
-    if (!ok) throw new Error('Envio cancelado.');
-    estado.confirmados.mural = new Date().toISOString(); await S.confirmados.salvar(estado.confirmados);
-  }
+  exigirModo([0, 0]);   // o Mural muda as cores: conta como gravação
+  await confirmarPrimeiroEnvio({ tipo: 'mural', mostrar: hex(pacotes[0]) + `\n(${pacotes.length} pacotes por quadro, sem confirmação do teclado, ~8 quadros/s)` });
   await estado.tr.enviarSemConfirmacao(pacotes);
 }
 async function transmitirMural() {

@@ -75,7 +75,7 @@ Para quem quiser trazer um modelo novo:
 | 1 | Separar o que é do K767 (layout, limites, padrões) em um perfil de modelo | Não |
 | 2 | Modo de reconhecimento e geração do arquivo para *issue* | Não |
 | 3 | Guia de contribuição, modelo de *issue* e teste por modelo | Não |
-| 4 | K767 **com cabo** (outro PID) | Sim (o próprio K767) |
+| 4 | K767 **com cabo** (outro PID) | Sim (o próprio K767). Em andamento: o PID `105B` já é reconhecido (`app/src/protocolo/conexoes.json`); falta capturar o formato do cabo |
 | 5 | Primeiro modelo novo, a partir da captura de um voluntário | Sim |
 | 6 | Página no README com a tabela de modelos e o status de cada recurso | Não |
 

@@ -7,7 +7,9 @@ const https = require('node:https');
 
 const REPO = 'queiroz-labs/he-control';
 
-const VID = 0x372e, PID = 0x106c;
+// Modos de conexão do K767 (cabo, receptor 2.4G, Bluetooth): a mesma lista que a página usa.
+const CONEXOES = require('./src/protocolo/conexoes.json');
+const ehK767 = (d) => CONEXOES.some((c) => c.vid === d.vendorId && c.pid === d.productId);
 const PASTA_SRC = path.join(__dirname, 'src');
 
 protocol.registerSchemesAsPrivileged([
@@ -40,6 +42,18 @@ function registrarIPC() {
   const ps = (args) => new Promise((ok, erro) => execFile('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', scriptAudio, ...args],
     { windowsHide: true, timeout: 20000 }, (e, out, err) => (e ? erro(new Error(err || e.message)) : ok(out.trim()))));
   ipcMain.handle('audio:listar', async () => JSON.parse((await ps(['listar'])) || '[]'));
+
+  // ---- Teclado via Bluetooth: o Windows diz se está conectado e a bateria (nada é enviado ao teclado) ----
+  const BT = CONEXOES.find((c) => c.modo === 'bluetooth');
+  const scriptBt = path.join(__dirname, 'audio', 'bluetooth.ps1').replace('app.asar', 'app.asar.unpacked');
+  const h4 = (n) => n.toString(16).padStart(4, '0').toUpperCase();
+  ipcMain.handle('teclado:bluetooth', () => new Promise((ok) => {
+    if (!BT) return ok({ presente: false });
+    execFile('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', scriptBt, h4(BT.vid), h4(BT.pid)],
+      { windowsHide: true, timeout: 15000 }, (e, out) => {
+        try { ok(e ? { presente: false } : JSON.parse(out.trim())); } catch { ok({ presente: false }); }
+      });
+  }));
   ipcMain.handle('audio:definir', async (_e, id, volume, mudo) => {
     if (!/^\{[\d.]+\}\.\{[0-9a-fA-F-]{36}\}$/.test(id)) throw new Error('id de dispositivo inválido');
     return ps(['definir', id, volume == null ? 'nada' : String(Math.max(0, Math.min(100, Math.round(volume)))), mudo == null ? 'nada' : (mudo ? '1' : '0')]);
@@ -152,7 +166,7 @@ function criarJanela() {
   // Sem internet: só arquivos do próprio app.
   ses.webRequest.onBeforeRequest((det, cb) => cb({ cancel: !/^(app|file|devtools|chrome-extension):/.test(det.url) }));
 
-  // WebHID: só o receptor do K767.
+  // WebHID: só o K767 (nos modos de conexoes.json).
   ses.setPermissionCheckHandler((_wc, perm) => perm === 'hid' || perm === 'media');
 
   // Modo música: o som do PC (loopback do Windows) vai só para a análise de frequências dentro do app.
@@ -162,10 +176,11 @@ function criarJanela() {
       .then((fontes) => responder(fontes.length ? { video: fontes[0], audio: 'loopback' } : {}))
       .catch(() => responder({}));
   });
-  ses.setDevicePermissionHandler((d) => d.deviceType === 'hid' && d.device.vendorId === VID && d.device.productId === PID);
+  ses.setDevicePermissionHandler((d) => d.deviceType === 'hid' && ehK767(d.device));
   ses.on('select-hid-device', (ev, det, escolher) => {
     ev.preventDefault();
-    const d = det.deviceList.find((x) => x.vendorId === VID && x.productId === PID);
+    // a página escolhe o melhor modo depois (cabo → 2.4G → Bluetooth); aqui basta liberar um K767
+    const d = det.deviceList.find(ehK767);
     escolher(d ? d.deviceId : '');
   });
 

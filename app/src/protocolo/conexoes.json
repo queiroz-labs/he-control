@@ -1,0 +1,5 @@
+[
+  { "vid": 14126, "pid": 4204, "modo": "2.4G", "nome": "Receptor 2.4G", "config": "confirmado", "transporte": "quadros" },
+  { "vid": 14126, "pid": 4187, "modo": "cabo", "nome": "Cabo USB", "config": "confirmado", "transporte": "direto" },
+  { "vid": 13652, "pid": 62771, "modo": "bluetooth", "nome": "Bluetooth", "config": "indisponivel" }
+]

@@ -156,6 +156,14 @@ export class Transporte {
     return tarefa;
   }
 
+  /** Prepara a espera da resposta de `msg` (registrada antes de enviar: ela pode chegar muito rápido). */
+  _prepararResposta(msg, aoReceber) {
+    const leituraPorTecla = (msg[1] & 0x80) && msg[6] === 2;
+    const obj = { cmd: msg[1], p1: msg[2], chave: leituraPorTecla ? [msg[7], msg[8]] : null, ok: aoReceber };
+    this.esperaResposta = obj;
+    return obj;
+  }
+
   async _trocar(msg) {
     const leituraPorTecla = (msg[1] & 0x80) && msg[6] === 2;
     // A resposta é registrada antes de enviar (ela pode chegar logo após o último ACK).
@@ -171,6 +179,49 @@ export class Transporte {
         await this._enviarBruto(q);
         await ack.catch((e) => { throw new Error(`${e.message} (confirmação do quadro ${q[2] & 0x7f})`); });
       }
+      if (recebida) return recebida;
+      return await new Promise((ok, erro) => {
+        const t = setTimeout(() => erro(new Error('O teclado não respondeu a tempo.')), this.tempoLimiteMs);
+        avisar = (v) => { clearTimeout(t); ok(v); };
+      });
+    } finally {
+      if (this.esperaResposta === obj) this.esperaResposta = null;
+    }
+  }
+}
+
+/**
+ * Transporte pelo CABO (372E:105B), como o site oficial faz no modo "Wired" (classe `ha`):
+ * a mesma mensagem lógica, mas sem os quadros 0x66 e sem ACKs. Vai inteira num único
+ * sendReport(0x09, msg[1..63]) e cada relatório recebido é a resposta inteira (63 bytes, sem o 0x09).
+ * Ver capturas/01-ids-por-conexao.md.
+ */
+export class TransporteCabo extends Transporte {
+  constructor(dev, opcoes = {}) {
+    super(dev, { tempoLimiteMs: 1000, ...opcoes });   // o site espera 1 s pelo cabo
+  }
+
+  enviarSemConfirmacao() {
+    return Promise.reject(new Error('O Mural ainda não foi conferido pelo cabo.'));
+  }
+
+  _receber(ev) {
+    if (ev.reportId !== REPORT_ID) return;
+    const dados = new Uint8Array(ev.data.buffer, ev.data.byteOffset, ev.data.byteLength);
+    const msg = new Uint8Array(TAM_MSG); msg[0] = REPORT_ID;
+    msg.set(dados.subarray(0, TAM_MSG - 1), 1);
+    this._log('RECEBIDO', msg);
+    if (!mensagemValida(msg)) { this._log('MENSAGEM COM SOMA INVÁLIDA', msg); return; }
+    // Uma resposta igual ao pedido é válida: ex. 92 (teclas avançadas) com a lista vazia (visto no teclado em 01/12).
+    this._entregar(msg);
+  }
+
+  async _trocar(msg) {
+    if (msg.length !== TAM_MSG || !mensagemValida(msg)) throw new Error('mensagem inválida');
+    let recebida = null, avisar = null;
+    const obj = this._prepararResposta(msg, (v) => { recebida = v; if (avisar) avisar(v); });
+    try {
+      await this._enviarBruto(msg.slice(1));   // 63 bytes: o 0x09 vira o número do relatório
       if (recebida) return recebida;
       return await new Promise((ok, erro) => {
         const t = setTimeout(() => erro(new Error('O teclado não respondeu a tempo.')), this.tempoLimiteMs);

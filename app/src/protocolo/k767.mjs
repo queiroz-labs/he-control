@@ -5,10 +5,42 @@
 import { TAM_MSG } from './transporte.mjs';
 import { CAMADAS_ORIGINAIS } from '../teclado/camadas.mjs';
 
+import LISTA_CONEXOES from './conexoes.json' with { type: 'json' };
+
 export const VID = 0x372e;
-export const PID = 0x106c;
+export const PID = 0x106c;          // receptor 2.4G (o primeiro modo suportado)
 export const USAGE_PAGE = 0xff60;
 export const USAGE = 0x61;
+
+// ---------- Modos de conexão (cabo, 2.4G, Bluetooth) ----------
+// Cada modo tem o próprio VID/PID. "config" diz o que o app pode fazer nele:
+//   confirmado   → lê e grava (protocolo conferido nesse modo)
+//   so-leitura   → só comandos de leitura, até a gravação ser conferida
+//   indisponivel → o aparelho é reconhecido, mas não tem a interface de configuração
+export const CONEXOES = Object.freeze(LISTA_CONEXOES.map((c) => Object.freeze({ ...c })));
+const PREFERENCIA = ['cabo', '2.4G', 'bluetooth'];
+
+/** Filtros para navigator.hid.requestDevice: um por modo, sempre na interface de configuração. */
+export const FILTROS = CONEXOES.map((c) => ({ vendorId: c.vid, productId: c.pid, usagePage: USAGE_PAGE, usage: USAGE }));
+
+/** Devolve o modo de conexão do aparelho (ou null se não for o K767). */
+export const identificarConexao = (dev) => CONEXOES.find((c) => c.vid === dev?.vendorId && c.pid === dev?.productId) ?? null;
+
+/** O aparelho tem a interface de configuração (0xFF60/0x61)? */
+export const temConfig = (dev) => !!dev?.collections?.some((c) => c.usagePage === USAGE_PAGE && c.usage === USAGE);
+
+/** Entre os aparelhos presentes, escolhe o melhor: cabo → 2.4G → Bluetooth, só os que têm a interface de configuração. */
+export function escolherAparelho(lista) {
+  const validos = lista.filter((d) => identificarConexao(d) && temConfig(d));
+  const ordem = (d) => PREFERENCIA.indexOf(identificarConexao(d).modo);
+  return validos.sort((a, b) => ordem(a) - ordem(b))[0] ?? null;
+}
+
+/** O modo permite este comando? Leitura (bit 0x80) vale em confirmado e so-leitura; gravação só em confirmado. */
+export function permitidoNoModo(conexao, msg) {
+  if (!conexao || conexao.config === 'indisponivel') return false;
+  return conexao.config === 'confirmado' || (msg[1] & 0x80) !== 0;
+}
 
 /** Monta a mensagem lógica de 64 bytes. */
 export function mensagem(cmd, p1, p2, dados = [], { nPag = 1, pag = 0 } = {}) {

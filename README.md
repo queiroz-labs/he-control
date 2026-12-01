@@ -15,7 +15,8 @@ Alguns teclados magnéticos (Hall Effect) só podem ser configurados por um site
 | Dispositivo | Situação |
 |---|---|
 | Redragon **K767-WL-M** (receptor 2.4G) | Suportado |
-| Redragon K767-WL-M com cabo | Planejado |
+| Redragon K767-WL-M com cabo | Suportado (lê e grava; Mural ainda só pelo receptor) |
+| Redragon K767-WL-M via Bluetooth | Reconhecido, com bateria (o Bluetooth do teclado não permite configurar) |
 | Redragon **H510 Zeus** (headset) | Volume, mudo, equalizador (via Equalizer APO) e som espacial (via Windows Sonic) |
 | Outros teclados magnéticos com driver web | Em estudo — veja [docs/COMPATIBILIDADE.md](docs/COMPATIBILIDADE.md) |
 

@@ -12,6 +12,8 @@ Legenda: **[OK]** = confirmado em mais de uma captura; **[1x]** = visto uma vez;
 | Item | Valor |
 |---|---|
 | Receptor | VID `0x372E`, PID `0x106C` ("8K Wireless Receiver") |
+| Cabo USB | VID `0x372E`, PID `0x105B` ("K767-WL-M(PT)"). Mesma coleção `0xFF60/0x61` e mesma mensagem, mas **sem os quadros `66`**: o site manda a mensagem de 63 bytes (sem o `09`) num único `sendReport(0x09, …)`. Ver `capturas/01-ids-por-conexao.md` |
+| Bluetooth | VID `0x3554`, PID `0xF533` (BLE, "K767-WL-M(PT) BT5.0_1"). **Sem** coleção `0xFF60`: não configura; o app mostra presença e bateria via Windows |
 | Interface usada | usagePage `0xFF60`, usage `0x61` (Raw HID) |
 | Report | id `0x09`, 19 bytes de dados, nos dois sentidos |
 | Outra coleção vendor | `0xFF05` (feature report 12). Não foi usada pelo site. |
