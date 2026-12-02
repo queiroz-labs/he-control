@@ -42,8 +42,11 @@ test('trocar de modo em sequência sempre converge', () => {
   }
 });
 
-test('Padrão sobre o teclado atual (já em 1,2 mm e roxo) não manda nada', () => {
-  assert.equal(M.planejarTeclado(M.porId.padrao, tecladoLido()).length, 0);
+test('Padrão sobre o teclado atual (1,2 mm, roxo fixo): teclas intactas, só a luz vira cores por tecla roxas', () => {
+  const tipos = M.planejarTeclado(M.porId.padrao, tecladoLido()).map((p) => p.cmd.tipo);
+  assert.ok(!tipos.some((t) => ['gravar-atuacao', 'gravar-rapid', 'gravar-zona-morta', 'gravar-funcao', 'gravar-polling'].includes(t)));
+  assert.equal(tipos.filter((t) => t === 'gravar-cores').length, 8);
+  assert.ok(tipos.includes('gravar-efeito'));
 });
 
 test('CS2: sem SOCD nem teclas avançadas; WASD 0,3 mm com RT 0,05; 8000 Hz; Win bloqueado', () => {
@@ -70,7 +73,8 @@ test('desligar o Rapid Trigger mantém a sensibilidade e a zona morta mantém os
   assert.deepEqual(e.teclas[0x1e].rapid, { ligado: false, pressionar: 10, soltar: 10 });
   assert.deepEqual(e.teclas[0x1e].zona, { superior: 10, inferior: 10, ligado: false });
   assert.equal(K.passosParaMm(e.teclas[0x1e].atuacao), 1.2);
-  assert.equal(e.luz.efeito, 0x01);
+  assert.equal(e.luz.efeito, 0x13);
+  assert.deepEqual(e.cores[0x1e], [128, 0, 255]);
 });
 
 test('efeito vai em 04 02 e o resto em 04 01, como o site', () => {
@@ -85,4 +89,44 @@ test('EQ de cada modo existe e está dentro de ±12 dB', () => {
     assert.ok(g.every((x) => Math.abs(x) <= LIMITE_DB));
     assert.ok(gerarConfig({ ligado: true, ganhos: g, dispositivo: '{11111111-2222-3333-4444-555555555555}' }).includes('Preamp'));
   }
+});
+
+// ---------- Luz do microfone na Home ----------
+test('Home mostra o microfone por cima das cores de qualquer modo com cores', () => {
+  for (const modo of M.MODOS.filter((m) => m.luz.tipo === 'cores')) {
+    assert.deepEqual(M.coresDoModo(modo, 'ativo')[M.TECLA_MIC], [0, 255, 0], modo.id);
+    assert.deepEqual(M.coresDoModo(modo, 'mudo')[M.TECLA_MIC], [255, 0, 0], modo.id);
+    const e = aplicar(modo, tecladoLido());
+    const so = M.planejarTeclado(modo, e, { indicador: 'mudo' });   // trocar só o mic regrava só as cores
+    assert.ok(so.length === 8 && so.every((p) => p.cmd.tipo === 'gravar-cores'), modo.id);
+  }
+  assert.equal(M.coresDoModo(M.porId.musica, 'mudo'), null);   // Música: a Home vai no quadro do Mural
+});
+
+test('comandosCores manda sempre o teclado inteiro em 8 páginas', () => {
+  const c = M.comandosCores(M.coresDoModo(M.porId.cs2, 'ativo'));
+  assert.equal(c.length, 8);
+  assert.deepEqual(c.map((x) => [x.cmd.msg[4], x.cmd.msg[5]]), [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [8, i]));
+  assert.equal(c.reduce((n, x) => n + x.parte.length, 0), TECLAS.length);
+});
+
+// ---------- Meus modos ----------
+test('os modos prontos passam na validação de "Meus modos" sem mudar', () => {
+  for (const m of M.MODOS) {
+    const v = M.validarModo(m);
+    assert.deepEqual(M.planejarTeclado(v, tecladoLido()).map((p) => p.cmd.msg.join()), M.planejarTeclado(m, tecladoLido()).map((p) => p.cmd.msg.join()), m.id);
+  }
+});
+
+test('modo do usuário: cópia do CS2 com outro acionamento; valores fora do limite são recusados', () => {
+  const meu = M.copiarModo(M.porId.cs2, 'meu-cs', 'Meu CS');
+  meu.grupos.movimento.atuacao = 0.2;
+  const e = aplicar(M.validarModo(meu), tecladoLido());
+  assert.equal(K.passosParaMm(e.teclas[0x1e].atuacao), 0.2);
+  assert.throws(() => M.validarModo({ ...meu, grupos: { ...meu.grupos, movimento: { atuacao: 0.05, rapid: null, zona: null } } }), /atuação/);
+  assert.throws(() => M.validarModo({ ...meu, id: 'Nome Com Espaço' }), /identificador/);
+  assert.throws(() => M.validarModo({ ...meu, fone: { ganhos: [20, 0, 0, 0, 0, 0, 0, 0, 0, 0] } }), /equalizador/);
+  assert.throws(() => M.validarModo({ ...meu, polling: 3000 }), /taxa/);
+  const eqProprio = M.validarModo({ ...meu, fone: { ganhos: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], micMudo: true } });
+  assert.deepEqual(M.ganhosDoModo(eqProprio), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
 });

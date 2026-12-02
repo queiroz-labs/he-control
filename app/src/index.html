@@ -223,6 +223,8 @@
           <h3>Microfone</h3>
           <label>Volume <input type="range" id="hs-vol-mic" min="0" max="100"><output id="hs-vol-mic-v"></output></label>
           <label><input type="checkbox" id="hs-mudo-mic"> Mudo</label>
+          <label class="destaque"><input type="checkbox" id="hs-home-mic"> Usar a tecla <b>Home</b> do teclado para mutar o microfone</label>
+          <p class="nota">A Home fica <b style="color:#3ccf7a">verde</b> com o microfone ativo e <b style="color:#ff5a63">vermelha</b> quando mudo. Vale para Discord, jogos e tudo mais (muta o microfone do H510 no Windows). Se o Discord usa a Home como atalho de mudo, tire esse atalho de lá.</p>
           <div class="botoes-esq">
             <button class="sec" id="hs-abrir-som">Som do Windows…</button>
             <button class="sec" id="hs-abrir-espacial">Som espacial (Windows Sonic)…</button>
@@ -260,6 +262,19 @@
       <p id="inicio-nota" class="nota"></p>
     </section>
     <section>
+      <h4>Troca automática de modo</h4>
+      <label><input type="checkbox" id="auto-ligado"> Trocar o modo sozinho quando um destes programas abrir (ou estiver em foco); ao fechar, volta ao modo de antes</label>
+      <table class="auto-regras"><thead><tr><th>Programa</th><th>Modo</th><th>Quando</th><th></th></tr></thead><tbody id="auto-lista"></tbody></table>
+      <div class="botoes-esq auto-novo">
+        <select id="auto-prog" title="Programas abertos agora"><option value="">— programa aberto agora —</option></select>
+        <button id="auto-atualizar" class="sec icone" title="Atualizar a lista">↻</button>
+        <select id="auto-modo"></select>
+        <select id="auto-quando"><option value="aberto">aberto</option><option value="em-foco">em foco</option></select>
+        <button id="auto-add" class="sec">Adicionar</button>
+      </div>
+      <p class="nota">"Aberto" é para jogos (troca enquanto o jogo estiver rodando). "Em foco" é para programas que ficam abertos o tempo todo, como o Spotify (troca só enquanto a janela dele estiver na frente). Se duas regras valerem ao mesmo tempo, vale a de cima.</p>
+    </section>
+    <section>
       <h4>Bandeja do sistema</h4>
       <p class="nota">Fechar a janela mantém o HE Control ativo na bandeja, ao lado do relógio. Para encerrar, clique no ícone com o botão direito e escolha <b>Sair</b>.</p>
     </section>
@@ -278,6 +293,44 @@
       <p class="nota">HE Control é um projeto independente e de código aberto (GPL-3.0), sem relação com a Redragon. <button id="atu-projeto" class="link">Página do projeto</button></p>
     </section>
     <div class="botoes"><button id="config-fechar">Fechar</button></div>
+  </dialog>
+  <dialog id="modo-editor" class="modo-editor">
+    <h3 id="me-titulo">Novo modo</h3>
+    <div class="me-linha">
+      <label>Começar de <select id="me-base"></select></label>
+      <label>Nome <input type="text" id="me-nome" maxlength="30"></label>
+      <label>Ícone <input type="text" id="me-icone" maxlength="4" class="curto"></label>
+    </div>
+    <h4>Teclas (mm)</h4>
+    <table class="me-grupos">
+      <thead><tr><th></th><th>Acionamento</th><th>Rapid Trigger (pressionar / soltar)</th><th>Zona morta (em cima / embaixo)</th></tr></thead>
+      <tbody id="me-grupos"></tbody>
+    </table>
+    <h4>Luz</h4>
+    <div class="me-linha">
+      <label>Tipo <select id="me-luz-tipo"><option value="cores">Cor por grupo de teclas</option><option value="efeito">Efeito do teclado</option><option value="musica">No ritmo da música</option></select></label>
+      <label>Brilho <input type="range" id="me-brilho" min="0" max="20"><output id="me-brilho-v"></output></label>
+    </div>
+    <div class="me-linha" id="me-luz-cores"></div>
+    <div class="me-linha" id="me-luz-efeito">
+      <label>Efeito <select id="me-efeito"></select></label>
+      <label>Cor <input type="color" id="me-efeito-cor"></label>
+      <label><input type="checkbox" id="me-aleatoria"> Cores aleatórias</label>
+      <label>Velocidade <input type="range" id="me-velocidade" min="0" max="4"></label>
+    </div>
+    <h4>Teclado e fone</h4>
+    <div class="me-linha">
+      <label>Taxa de retorno <select id="me-polling"><option>1000</option><option>2000</option><option>4000</option><option>8000</option></select> Hz</label>
+      <label><input type="checkbox" id="me-win"> Bloquear a tecla Win</label>
+      <label><input type="checkbox" id="me-economia"> Economia de energia</label>
+    </div>
+    <div class="me-linha">
+      <label>Equalizador <select id="me-eq"></select></label>
+      <label><input type="checkbox" id="me-mic"> Microfone mudo</label>
+      <label>Som espacial <select id="me-espacial"><option value="">tanto faz</option><option value="1">ligar</option><option value="0">desligar</option></select></label>
+    </div>
+    <p id="me-erro" class="nota erro"></p>
+    <div class="botoes"><button id="me-apagar" class="sec perigo" hidden>Apagar este modo</button><span class="espaco"></span><button id="me-cancelar" class="sec">Cancelar</button><button id="me-salvar">Salvar modo</button></div>
   </dialog>
   <dialog id="pergunta">
     <p id="perg-texto"></p>

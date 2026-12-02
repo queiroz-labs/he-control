@@ -106,3 +106,19 @@ fieldset.combo { width: 100%; }
 .modos-botoes button.ativo { background: var(--acento); border-color: var(--acento2); }
 .modos-botoes button.aplicando { opacity: .7; cursor: progress; }
 .modo-dica { color: var(--suave); font-size: 12px; margin-left: auto; }
+
+/* Mic na Home, troca automática e editor de modos */
+label.destaque { margin-top: 6px; }
+.modos-botoes button.editar { padding: 6px 8px; margin-left: -4px; border-left: none; }
+.modos-botoes button.novo { font-weight: bold; }
+.auto-regras { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 13px; }
+.auto-regras th { text-align: left; color: var(--suave); font-weight: normal; }
+.auto-regras td, .auto-regras th { padding: 3px 6px; border-bottom: 1px solid var(--borda); }
+.auto-novo { flex-wrap: wrap; }
+.modo-editor { max-width: 860px; }
+.me-linha { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+.me-grupos { border-collapse: collapse; font-size: 13px; }
+.me-grupos td, .me-grupos th { padding: 3px 8px; text-align: left; }
+.me-grupos input[type=number] { width: 70px; }
+input.curto { width: 60px; }
+.nota.erro { color: var(--acento2); }

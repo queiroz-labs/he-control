@@ -5,6 +5,7 @@ import { paginas } from './teclado/camadas.mjs';
 import { bandas, GanhoAutomatico, quadroMusica } from './mural/musica.mjs';
 import { FAIXAS_HZ, PREDEFINICOES, LIMITE_DB, gerarConfig, guidDoId } from './headset/eq.mjs';
 import * as Modos from './modos/modos.mjs';
+import { decidirModo, limparRegras, REGRAS_SUGERIDAS } from './modos/automatico.mjs';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -470,12 +471,18 @@ $('#remap-restaurar').onclick = () => tarefa(async () => {
 const nomeT = (k) => porIndice[k]?.r ?? `0x${k.toString(16)}`;
 const mm = (p) => K.passosParaMm(p).toString().replace('.', ',');
 async function lerAvancadasTudo() {
-  estado.avancadas = K.interpretar.avancadas(await enviar(K.lerAvancadas()));
+  // Pelo receptor a lista às vezes vem com entrada vazia (tecla 0) — visto em 02/12. Só teclas que existem no
+  // layout são lidas, e uma tecla que falhar não derruba a leitura inteira.
+  estado.avancadas = K.interpretar.avancadas(await enviar(K.lerAvancadas())).filter((k) => porIndice[k]);
   estado.avDetalhe = {};
   for (const k of estado.avancadas) if (!estado.avDetalhe[k]) {
-    const d = K.interpretar.avancada(await enviar(K.lerAvancada(k)));
-    for (const t of d.teclas) estado.avDetalhe[t] = d;
+    try {
+      const d = K.interpretar.avancada(await enviar(K.lerAvancada(k)));
+      if (!d.tipo) continue;   // tipo 0 = sem função avançada
+      for (const t of d.teclas.filter((x) => porIndice[x])) estado.avDetalhe[t] = d;
+    } catch (e) { registrar('AVANÇADA IGNORADA ' + k + ': ' + e.message, new Uint8Array(0)); }
   }
+  estado.avancadas = estado.avancadas.filter((k) => estado.avDetalhe[k]);
 }
 function descreverAvancada(d) {
   const n = (c) => nomeCodigo(c) || '—';
@@ -772,6 +779,8 @@ function pacotesMuralDaConexao(cores) {
     : K.pacotesMural(K.gruposPorCor(cores));
 }
 async function enviarQuadroMural(cores) {
+  const ind = indicadorMic();   // mic na Home: a cor vai por cima em cada quadro
+  if (ind) cores = { ...cores, [Modos.TECLA_MIC]: Modos.CORES_MIC[ind] };
   const pacotes = pacotesMuralDaConexao(cores);
   exigirModo([0, 0]);   // o Mural muda as cores: conta como gravação
   const ex = estado.conexao?.modo === 'cabo' ? hex(pacotes[0].subarray(0, 7 + pacotes[0][6])) : hex(pacotes[0]);
@@ -1061,12 +1070,21 @@ $('#perfil-aplicar').onclick = () => tarefa(async () => {
   mostrarLuz(); desenharTeclado(); avisar(`Perfil "${n}" aplicado.`);
 });
 
-// ---------------- Modos prontos (teclado + fone) ----------------
+// ---------------- Modos (teclado + fone): prontos, "Meus modos", mic na Home e troca automática ----------------
 // Definições e plano de comandos em modos/modos.mjs; aqui só a execução, pelo mesmo enviar() de sempre
 // (bloqueio por modo de conexão, confirmação do 1º envio e conferência do eco da gravação).
 let aplicandoModo = false;
+let meusModos = [];
+const todosModos = () => [...Modos.MODOS, ...meusModos];
+const modoPorId = (id) => todosModos().find((m) => m.id === id) ?? null;
+const modoAtivo = () => localStorage.getItem('modoAtivo');
+const tecladoConfiguravel = () => !!(estado.tr && estado.conexao?.config === 'confirmado');
+const micNaHome = () => localStorage.getItem('micNaHome') === '1';
+const indicadorMic = () => (micNaHome() && hs.mic ? (hs.mic.Mudo ? 'mudo' : 'ativo') : null);
+const rgbHex = (c) => '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+
 function marcarModo(id, aplicando = false) {
-  for (const b of $$('#modos-botoes button')) {
+  for (const b of $$('#modos-botoes button[data-modo]')) {
     b.classList.toggle('ativo', b.dataset.modo === id && !aplicando);
     b.classList.toggle('aplicando', b.dataset.modo === id && aplicando);
   }
@@ -1080,8 +1098,9 @@ function dicaEspacial(m) {
   b.onclick = () => S.abrir('som-espacial');
   d.append(b); d.hidden = false;
 }
-async function aplicarModo(id) {
-  const m = Modos.porId[id];
+
+async function aplicarModo(id, { automatico = null } = {}) {
+  const m = modoPorId(id);
   if (!m) throw new Error('Modo desconhecido.');
   if (aplicandoModo) throw new Error('Já existe um modo sendo aplicado.');
   aplicandoModo = true; marcarModo(id, true);
@@ -1090,8 +1109,12 @@ async function aplicarModo(id) {
     // o EQ de antes do primeiro modo vai para o perfil de segurança "antes-dos-modos"
     if (!localStorage.getItem('eqAntesDosModos')) localStorage.setItem('eqAntesDosModos', JSON.stringify(eq));
 
+    // ---- Microfone primeiro: a cor da Home (se ligada) já sai certa junto com as cores do modo ----
+    await atualizarHeadset().catch((e) => console.error(e));
+    if (hs.mic) { await S.audio.definir(hs.mic.Id, null, m.fone.micMudo); hs.mic.Mudo = m.fone.micMudo; $('#hs-mudo-mic').checked = m.fone.micMudo; }
+
     // ---- Teclado ----
-    if (estado.tr && estado.conexao?.config === 'confirmado') {
+    if (tecladoConfiguravel()) {
       if (mural.transmitindo && !m.mural) await pararMural();
       if (!estado.lido) await lerTudo();
       if (!localStorage.getItem('backupModos')) {
@@ -1099,7 +1122,7 @@ async function aplicarModo(id) {
         await S.perfis.salvar('antes-dos-modos', p); localStorage.setItem('backupModos', new Date().toISOString());
         await listarPerfis();
       }
-      const passos = Modos.planejarTeclado(m, estado);
+      const passos = Modos.planejarTeclado(m, estado, { indicador: indicadorMic() });
       const dev = estado.dev;   // se a conexão mudar no meio (ex.: tirou o cabo), para em vez de seguir por outra
       let i = 0;
       for (const p of passos) {
@@ -1116,32 +1139,286 @@ async function aplicarModo(id) {
         : 'teclado não conectado: só o fone foi ajustado');
     }
 
-    // ---- Fone ----
-    await atualizarHeadset().catch((e) => console.error(e));
+    // ---- Equalizador ----
     if (!hs.saida) avisos.push('fone não encontrado');
     else if (!hs.apo.instalado) avisos.push('EQ não aplicado: instale o Equalizer APO');
     else {
-      eq.ligado = true; eq.ganhos = [...PREDEFINICOES[m.fone.eq]]; montarFaixas(); $('#eq-predef').value = m.fone.eq;
+      eq.ligado = true; eq.ganhos = Modos.ganhosDoModo(m); montarFaixas(); $('#eq-predef').value = m.fone.eq ?? '';
       await aplicarEq().catch((e) => avisos.push('EQ não aplicado: ' + e.message));
     }
-    if (hs.mic) { await S.audio.definir(hs.mic.Id, null, m.fone.micMudo); await atualizarHeadset().catch(() => {}); }
 
     localStorage.setItem('modoAtivo', id); S.modos.ativo(id);
     dicaEspacial(m);
-    avisar(`Modo ${m.nome} aplicado.` + (avisos.length ? ` (${avisos.join('; ')})` : ''), false);
+    avisar(`Modo ${m.nome} aplicado${automatico ? ` (automático: ${automatico})` : ''}.` + (avisos.length ? ` (${avisos.join('; ')})` : ''), false);
   } finally {
-    aplicandoModo = false; marcarModo(localStorage.getItem('modoAtivo'));
+    aplicandoModo = false; marcarModo(modoAtivo());
+    if (autoPendente) tarefa(processarAuto);   // programas mudaram enquanto o modo era aplicado
   }
 }
-for (const m of Modos.MODOS) {
-  const b = document.createElement('button');
-  b.dataset.modo = m.id; b.textContent = `${m.icone} ${m.nome}`; b.title = m.resumo;
-  b.onclick = () => tarefa(() => aplicarModo(m.id));
-  $('#modos-botoes').append(b);
+
+function montarBarraModos() {
+  const bar = $('#modos-botoes'); bar.innerHTML = '';
+  for (const m of todosModos()) {
+    const b = document.createElement('button');
+    b.dataset.modo = m.id; b.textContent = `${m.icone} ${m.nome}`; b.title = m.resumo || 'Modo criado por você';
+    b.onclick = () => tarefa(() => aplicarModo(m.id));
+    bar.append(b);
+    if (!Modos.IDS_PRONTOS.has(m.id)) {
+      const e = document.createElement('button'); e.className = 'editar'; e.textContent = '✎'; e.title = `Editar "${m.nome}"`;
+      e.onclick = () => abrirEditor(m); bar.append(e);
+    }
+  }
+  const n = document.createElement('button'); n.className = 'novo'; n.textContent = '+'; n.title = 'Criar um modo seu';
+  n.onclick = () => abrirEditor(null); bar.append(n);
+  S.modos.registrar(todosModos().map(({ id, nome }) => ({ id, nome })));
+  if (modoAtivo()) { marcarModo(modoAtivo()); S.modos.ativo(modoAtivo()); }
+  const sel = $('#auto-modo'); sel.innerHTML = '';
+  for (const m of todosModos()) sel.append(new Option(`${m.icone} ${m.nome}`, m.id));
+  mostrarAuto();
 }
-S.modos.registrar(Modos.MODOS.map(({ id, nome }) => ({ id, nome })));
 S.modos.aoPedir((id) => tarefa(() => aplicarModo(id)));   // menu "Modo" da bandeja
-if (localStorage.getItem('modoAtivo')) { marcarModo(localStorage.getItem('modoAtivo')); S.modos.ativo(localStorage.getItem('modoAtivo')); }
+
+// ---- Meus modos: formulário ----
+let editando = null;
+const GRUPOS_ED = ['movimento', 'acao', 'armas', 'resto'];
+function campo(tipo, id, attrs = {}) {
+  const i = document.createElement('input'); i.type = tipo; i.id = id;
+  for (const [k, v] of Object.entries(attrs)) i.setAttribute(k, v);
+  return i;
+}
+function rotulo(...filhos) { const l = document.createElement('label'); l.append(...filhos); return l; }
+(function montarEditor() {
+  const tb = $('#me-grupos');
+  const mmAttrs = (min, max, step) => ({ min, max, step });
+  for (const g of GRUPOS_ED) {
+    const tr = document.createElement('tr');
+    const th = document.createElement('th'); th.textContent = Modos.NOMES_GRUPOS[g];
+    const td1 = document.createElement('td'); td1.append(campo('number', `me-${g}-atu`, mmAttrs(0.1, 3.5, 0.05)));
+    const td2 = document.createElement('td');
+    td2.append(rotulo(campo('checkbox', `me-${g}-rt`), ' ligado '), campo('number', `me-${g}-rtp`, mmAttrs(0.005, 3.5, 0.005)), ' / ', campo('number', `me-${g}-rts`, mmAttrs(0.005, 3.5, 0.005)));
+    const td3 = document.createElement('td');
+    td3.append(rotulo(campo('checkbox', `me-${g}-zm`), ' ligada '), campo('number', `me-${g}-zs`, mmAttrs(0, 0.5, 0.005)), ' / ', campo('number', `me-${g}-zi`, mmAttrs(0, 0.5, 0.005)));
+    tr.append(th, td1, td2, td3); tb.append(tr);
+  }
+  for (const g of GRUPOS_ED) $('#me-luz-cores').append(rotulo(Modos.NOMES_GRUPOS[g] + ' ', campo('color', `me-cor-${g}`)));
+  for (const [id, nome] of Object.entries(K.EFEITOS)) if (Number(id) !== 0x13) $('#me-efeito').append(new Option(nome, id));
+  $('#me-luz-tipo').onchange = () => { const t = $('#me-luz-tipo').value; $('#me-luz-cores').hidden = t !== 'cores'; $('#me-luz-efeito').hidden = t !== 'efeito'; };
+  $('#me-brilho').oninput = () => ($('#me-brilho-v').textContent = $('#me-brilho').value);
+})();
+
+function preencherEditor(m, novo) {
+  $('#me-nome').value = novo ? `${m.nome} (meu)`.slice(0, 30) : m.nome;
+  $('#me-icone').value = novo && Modos.IDS_PRONTOS.has(m.id) ? '⭐' : m.icone;
+  for (const g of GRUPOS_ED) {
+    const t = m.grupos[g];
+    $(`#me-${g}-atu`).value = t.atuacao;
+    $(`#me-${g}-rt`).checked = !!t.rapid; $(`#me-${g}-rtp`).value = t.rapid?.[0] ?? 0.1; $(`#me-${g}-rts`).value = t.rapid?.[1] ?? 0.1;
+    $(`#me-${g}-zm`).checked = !!t.zona; $(`#me-${g}-zs`).value = t.zona?.[0] ?? 0.05; $(`#me-${g}-zi`).value = t.zona?.[1] ?? 0.05;
+  }
+  $('#me-luz-tipo').value = m.mural ? 'musica' : m.luz.tipo; $('#me-luz-tipo').onchange();
+  $('#me-brilho').value = m.luz.brilho; $('#me-brilho-v').textContent = m.luz.brilho;
+  for (const g of GRUPOS_ED) $(`#me-cor-${g}`).value = rgbHex(m.luz.cores?.[g] ?? [255, 255, 255]);
+  $('#me-efeito').value = m.luz.tipo === 'efeito' ? m.luz.efeito : 0x01;
+  $('#me-efeito-cor').value = rgbHex(m.luz.cor ?? [255, 255, 255]);
+  $('#me-aleatoria').checked = !!m.luz.aleatoria; $('#me-velocidade').value = m.luz.velocidade ?? 1;
+  $('#me-polling').value = m.polling; $('#me-win').checked = !!m.funcoes.bloqueioWin; $('#me-economia').checked = !!m.funcoes.baixoConsumo;
+  const s = $('#me-eq'); s.innerHTML = '';
+  for (const n of Object.keys(PREDEFINICOES)) s.append(new Option(n, n));
+  s.append(new Option('Equalizador atual (aba Headset)', '__atual'));
+  if (m.fone.ganhos) { s.append(new Option('Curva própria deste modo', '__proprio')); s.dataset.proprio = JSON.stringify(m.fone.ganhos); }
+  s.value = m.fone.ganhos ? '__proprio' : m.fone.eq;
+  $('#me-mic').checked = !!m.fone.micMudo;
+  $('#me-espacial').value = m.fone.espacial == null ? '' : m.fone.espacial ? '1' : '0';
+}
+function abrirEditor(m) {
+  editando = m;
+  $('#me-titulo').textContent = m ? `Editar "${m.nome}"` : 'Novo modo';
+  const base = $('#me-base'); base.innerHTML = '';
+  for (const x of todosModos()) base.append(new Option(`${x.icone} ${x.nome}`, x.id));
+  base.value = m ? m.id : (modoPorId(modoAtivo()) ? modoAtivo() : 'cs2');
+  base.onchange = () => preencherEditor(modoPorId(base.value), !editando);
+  preencherEditor(m ?? modoPorId(base.value), !m);
+  $('#me-apagar').hidden = !m; $('#me-erro').textContent = '';
+  $('#modo-editor').showModal();
+}
+function lerEditor() {
+  const n = (sel) => Number($(sel).value);
+  const grupos = Object.fromEntries(GRUPOS_ED.map((g) => [g, {
+    atuacao: n(`#me-${g}-atu`),
+    rapid: $(`#me-${g}-rt`).checked ? [n(`#me-${g}-rtp`), n(`#me-${g}-rts`)] : null,
+    zona: $(`#me-${g}-zm`).checked ? [n(`#me-${g}-zs`), n(`#me-${g}-zi`)] : null,
+  }]));
+  const tipo = $('#me-luz-tipo').value, brilho = n('#me-brilho');
+  const luz = tipo === 'cores' ? { tipo, brilho, cores: Object.fromEntries(GRUPOS_ED.map((g) => [g, hexParaRgb($(`#me-cor-${g}`).value)])) }
+    : tipo === 'musica' ? { tipo: 'efeito', efeito: 0x0d, aleatoria: true, cor: [255, 255, 255], brilho, velocidade: 2 }
+      : { tipo, efeito: n('#me-efeito'), aleatoria: $('#me-aleatoria').checked, cor: hexParaRgb($('#me-efeito-cor').value), brilho, velocidade: n('#me-velocidade') };
+  const e = $('#me-eq').value;
+  const fone = { micMudo: $('#me-mic').checked, espacial: $('#me-espacial').value === '' ? null : $('#me-espacial').value === '1' };
+  if (e === '__atual') fone.ganhos = [...eq.ganhos];
+  else if (e === '__proprio') fone.ganhos = JSON.parse($('#me-eq').dataset.proprio);
+  else fone.eq = e;
+  return {
+    id: editando?.id ?? 'meu-' + Date.now().toString(36), nome: $('#me-nome').value, icone: $('#me-icone').value || '⭐',
+    resumo: 'Modo criado por você', grupos, luz, polling: n('#me-polling'),
+    funcoes: { bloqueioWin: $('#me-win').checked ? 1 : 0, baixoConsumo: $('#me-economia').checked ? 1 : 0 }, fone,
+    ...(tipo === 'musica' ? { mural: 'musica-espectro' } : {}),
+  };
+}
+$('#me-cancelar').onclick = () => $('#modo-editor').close();
+$('#me-salvar').onclick = () => tarefa(async () => {
+  let m;
+  try { m = Modos.validarModo(lerEditor()); } catch (e) { $('#me-erro').textContent = e.message; return; }
+  const i = meusModos.findIndex((x) => x.id === m.id);
+  if (i >= 0) meusModos[i] = m; else meusModos.push(m);
+  await S.dados.salvar('modos-meus', meusModos);
+  $('#modo-editor').close(); montarBarraModos();
+  avisar(`Modo "${m.nome}" salvo. Clique nele na barra para aplicar.`);
+});
+$('#me-apagar').onclick = () => tarefa(async () => {
+  if (!editando || !confirm(`Apagar o modo "${editando.nome}"?`)) return;
+  meusModos = meusModos.filter((x) => x.id !== editando.id);
+  await S.dados.salvar('modos-meus', meusModos);
+  auto.regras = auto.regras.filter((r) => r.modo !== editando.id); await S.dados.salvar('automatico', auto);
+  if (modoAtivo() === editando.id) localStorage.removeItem('modoAtivo');
+  $('#modo-editor').close(); montarBarraModos(); avisar('Modo apagado.');
+});
+
+// ---- Microfone na tecla Home (gravada como F24; o app escuta F24 em qualquer programa) ----
+let luzMicOcupada = false;
+/** Modo ativo com luz no ritmo da música e o Mural parado (ex.: o app acabou de abrir): retoma o Mural. */
+async function retomarMuralDoModo() {
+  const m = modoPorId(modoAtivo());
+  if (!m?.mural || mural.transmitindo || !tecladoConfiguravel()) return false;
+  $('#mural-modo').value = m.mural;
+  try { await transmitirMural(); return true; }
+  catch (e) { avisar(`Clique em "${m.nome}" na barra Modo para a luz voltar a seguir a música (${e.message}).`, true); return false; }
+}
+async function atualizarLuzMic(restaurar = false) {
+  if (!restaurar && !micNaHome()) return;
+  if (mural.transmitindo) return;   // o Mural desenha a Home em cada quadro
+  if (aplicandoModo || luzMicOcupada || !tecladoConfiguravel()) return;
+  if (!estado.lido) {   // app recém-aberto: precisa saber as cores atuais (só leitura, uma vez)
+    luzMicOcupada = true;   // outro aperto durante a leitura não começa uma segunda leitura
+    try { await lerTudo(); } finally { luzMicOcupada = false; }
+  }
+  if (!restaurar && (await retomarMuralDoModo())) return;   // Música: a Home vai nos quadros do Mural
+  const mAtivo = modoPorId(modoAtivo());
+  if (mAtivo?.luz.tipo === 'cores' && estado.luz?.efeito !== 0x13) {
+    // modo aplicado antes da 0.10 (ex.: Padrão em cor fixa): passa a luz do modo para cores por tecla, já com a Home
+    const passos = Modos.planejarTeclado(mAtivo, estado, { indicador: restaurar ? null : indicadorMic() }).filter((p) => p.etapa === 'luz');
+    luzMicOcupada = true;
+    try { for (const p of passos) { await enviar(p.cmd); p.depois(estado); } mostrarLuz(); desenharTeclado(); } finally { luzMicOcupada = false; }
+    return;
+  }
+  if (estado.luz?.efeito !== 0x13) {   // só com cores por tecla dá para pintar a Home
+    if (!restaurar) avisar('A cor do microfone na Home aparece nos modos com cor por tecla (CS2, Imersivo, Padrão, Filmes) e no Música.', false);
+    return;
+  }
+  const m = modoPorId(modoAtivo());
+  const cores = m?.luz.tipo === 'cores' ? Modos.coresDoModo(m) : { ...estado.cores };
+  const ind = restaurar ? null : indicadorMic();
+  if (ind) cores[Modos.TECLA_MIC] = Modos.CORES_MIC[ind];
+  else if (!m || m.luz.tipo !== 'cores') cores[Modos.TECLA_MIC] = estado.cores?.[0x63] ?? [0, 0, 0];   // sem modo: copia a vizinha (Delete)
+  if (hex(cores[Modos.TECLA_MIC]) === hex(estado.cores?.[Modos.TECLA_MIC] ?? [])) return;
+  luzMicOcupada = true;
+  try {
+    for (const { cmd, parte } of Modos.comandosCores(cores)) { await enviar(cmd); for (const x of parte) estado.cores[x.tecla] = x.cor; }
+    desenharTeclado();
+  } finally { luzMicOcupada = false; }
+  const agora = indicadorMic();   // apertou de novo enquanto gravava? acerta a cor
+  if (!restaurar && agora && hex(Modos.CORES_MIC[agora]) !== hex(estado.cores[Modos.TECLA_MIC])) tarefa(() => atualizarLuzMic());
+}
+async function alternarMic() {
+  if (!hs.mic) await atualizarHeadset().catch(() => {});
+  if (!hs.mic) throw new Error('Microfone do H510 não encontrado. O fone está conectado?');
+  const mudo = !hs.mic.Mudo;
+  await S.audio.definir(hs.mic.Id, null, mudo);
+  hs.mic.Mudo = mudo; $('#hs-mudo-mic').checked = mudo;
+  await atualizarLuzMic();
+}
+async function ligarMicNaHome(ligar) {
+  if (!tecladoConfiguravel()) throw new Error('Conecte o teclado pelo cabo ou pelo receptor para gravar a tecla Home.');
+  if (!estado.lido) await lerTudo();
+  if (ligar) {
+    await remapear(Modos.TECLA_MIC, [0x00, 0x00, 0x00, 0x73]);   // Home → F24
+    localStorage.setItem('micNaHome', '1');
+    if (!(await S.mic.atalho(true))) { localStorage.removeItem('micNaHome'); throw new Error('Não deu para registrar a tecla F24 (outro programa já usa?).'); }
+    await atualizarHeadset().catch(() => {});
+    await atualizarLuzMic();
+    avisar('Pronto: a tecla Home agora muta o microfone (verde = ativo, vermelho = mudo).');
+  } else {
+    await remapear(Modos.TECLA_MIC, K.codigoOriginal(0, Modos.TECLA_MIC));
+    localStorage.removeItem('micNaHome'); await S.mic.atalho(false);
+    await atualizarLuzMic(true);
+    avisar('A tecla Home voltou a ser Home.');
+  }
+}
+$('#hs-home-mic').onchange = (ev) => tarefa(async () => {
+  try { await ligarMicNaHome(ev.target.checked); } finally { ev.target.checked = micNaHome(); }
+});
+$('#hs-mudo-mic').addEventListener('change', () => { if (hs.mic) hs.mic.Mudo = $('#hs-mudo-mic').checked; tarefa(() => atualizarLuzMic()); });
+S.mic.aoAlternar(() => tarefa(alternarMic));
+setInterval(async () => {   // mudo trocado por fora (configurações do Windows): corrige a cor
+  if (!micNaHome() || aplicandoModo) return;
+  const antes = hs.mic?.Mudo;
+  await atualizarHeadset().catch(() => {});
+  if (hs.mic && hs.mic.Mudo !== antes) tarefa(() => atualizarLuzMic());
+}, 15000);
+
+// ---- Troca automática de modo pelo programa aberto / em foco ----
+let auto = { ligado: false, regras: [] }, autoEstado = null, autoPendente = null;
+async function carregarAuto() {
+  const d = await S.dados.ler('automatico');
+  const ids = new Set(todosModos().map((m) => m.id));
+  auto = d ? { ligado: !!d.ligado, regras: limparRegras(d.regras, ids) } : { ligado: true, regras: limparRegras(REGRAS_SUGERIDAS, ids) };
+  if (!d) await S.dados.salvar('automatico', auto);
+  mostrarAuto();
+  await S.auto.vigiar(auto.ligado);
+}
+async function salvarAuto() { await S.dados.salvar('automatico', auto); mostrarAuto(); }
+function mostrarAuto() {
+  $('#auto-ligado').checked = auto.ligado;
+  const tb = $('#auto-lista'); tb.innerHTML = '';
+  for (const r of auto.regras) {
+    const tr = document.createElement('tr');
+    const exe = document.createElement('td'); exe.textContent = r.exe;
+    const sm = document.createElement('select'); for (const m of todosModos()) sm.append(new Option(`${m.icone} ${m.nome}`, m.id));
+    sm.value = r.modo; sm.onchange = () => tarefa(async () => { r.modo = sm.value; await salvarAuto(); });
+    const sq = document.createElement('select'); sq.append(new Option('aberto', 'aberto'), new Option('em foco', 'em-foco'));
+    sq.value = r.quando; sq.onchange = () => tarefa(async () => { r.quando = sq.value; await salvarAuto(); });
+    const x = document.createElement('button'); x.className = 'sec perigo'; x.textContent = '✕'; x.title = 'Remover';
+    x.onclick = () => tarefa(async () => { auto.regras = auto.regras.filter((y) => y !== r); await salvarAuto(); });
+    const tds = [sm, sq, x].map((el) => { const td = document.createElement('td'); td.append(el); return td; });
+    tr.append(exe, ...tds); tb.append(tr);
+  }
+}
+async function listarAbertos() {
+  const sel = $('#auto-prog'); sel.length = 1;
+  const ignorar = /^(svchost|conhost|RuntimeBroker|dllhost|backgroundTaskHost|smss|csrss|wininit|winlogon|services|lsass|fontdrvhost|dwm|sihost|taskhostw|ctfmon|SearchHost|StartMenuExperienceHost|TextInputHost|ShellExperienceHost|explorer|System|Registry|Secure System|WmiPrvSE|audiodg|spoolsv|SecurityHealthService|MsMpEng|NisSrv|powershell|tasklist|electron)\.exe$/i;
+  for (const p of (await S.auto.abertos()).filter((x) => !ignorar.test(x)).sort((a, b) => a.localeCompare(b))) sel.append(new Option(p, p));
+}
+$('#auto-ligado').onchange = () => tarefa(async () => {
+  auto.ligado = $('#auto-ligado').checked; autoEstado = null;
+  await salvarAuto(); await S.auto.vigiar(auto.ligado);
+});
+$('#auto-atualizar').onclick = () => tarefa(listarAbertos);
+$('#btn-config').addEventListener('click', () => tarefa(listarAbertos));
+$('#auto-add').onclick = () => tarefa(async () => {
+  const exe = $('#auto-prog').value; if (!exe) throw new Error('Escolha um programa aberto na lista (abra o jogo antes, se precisar).');
+  auto.regras = limparRegras([...auto.regras, { exe, modo: $('#auto-modo').value, quando: $('#auto-quando').value }], new Set(todosModos().map((m) => m.id)));
+  await salvarAuto();
+});
+S.auto.aoMudar((p) => { autoPendente = p; tarefa(processarAuto); });
+async function processarAuto() {
+  if (!auto.ligado || !autoPendente || aplicandoModo) return;
+  const p = autoPendente; autoPendente = null;
+  const antes = autoEstado?.exe;
+  const d = decidirModo({ regras: auto.regras, abertos: p.abertos, foco: p.foco, atual: modoAtivo(), auto: autoEstado });
+  autoEstado = d.auto;
+  if (d.aplicar && modoPorId(d.aplicar)) await aplicarModo(d.aplicar, { automatico: d.auto.exe ? d.auto.exe : `${antes} fechou` });
+}
+
+montarBarraModos();
 
 // ---------------- Abas ----------------
 $$('#abas button').forEach((b) => b.addEventListener('click', () => {
@@ -1196,4 +1473,12 @@ async function configurarJanelaConfig() {
   atualizarHeadset().catch((e) => console.error(e));
   configurarJanelaConfig().catch((e) => console.error(e));
   tarefa(conectarSozinho);
+  const meus = await S.dados.ler('modos-meus');
+  meusModos = (Array.isArray(meus) ? meus : []).flatMap((m) => { try { return [Modos.validarModo(m)]; } catch (e) { console.error(e); return []; } });
+  montarBarraModos();
+  await carregarAuto().catch((e) => console.error(e));
+  $('#hs-home-mic').checked = micNaHome();
+  if (micNaHome()) S.mic.atalho(true);
+  // modo Música ativo ao abrir o app: a luz volta a seguir a música quando o teclado conectar
+  if (modoPorId(modoAtivo())?.mural) setTimeout(() => tarefa(retomarMuralDoModo), 5000);
 })();

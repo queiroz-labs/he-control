@@ -167,3 +167,9 @@ test('Mural pelo cabo: transporte manda cada mensagem (63 bytes, report 0x09) se
   assert.equal(enviados.length, 2);
   assert.ok(enviados.every((e) => e.id === 0x09 && e.u8.length === 63 && e.u8[0] === 0x08));
 });
+
+test('tecla Home pode virar F24 (mic na Home) e voltar ao código original', () => {
+  assert.ok(K.codigoPermitido([0x00, 0x00, 0x00, 0x73]));            // F24
+  assert.deepEqual(K.codigoOriginal(0, 0x64), [0, 0, 0, 0x4a]);       // Home
+  assert.equal(K.gravarTecla(0, 0x64, [0x00, 0x00, 0x00, 0x73]).tipo, 'gravar-tecla');
+});

@@ -30,6 +30,19 @@ contextBridge.exposeInMainWorld('sistema', {
     aoPedir: (cb) => ipcRenderer.on('modo:aplicar', (_e, id) => cb(String(id))),
   },
   mostrarJanela: () => ipcRenderer.invoke('janela:mostrar'),
+  dados: {   // regras da troca automática e "Meus modos"
+    ler: (nome) => ipcRenderer.invoke('dados:ler', nome),
+    salvar: (nome, obj) => ipcRenderer.invoke('dados:salvar', nome, obj),
+  },
+  mic: {   // tecla Home (gravada como F24) muta o microfone
+    atalho: (ligar) => ipcRenderer.invoke('mic:atalho', !!ligar),
+    aoAlternar: (cb) => ipcRenderer.on('mic:alternar', () => cb()),
+  },
+  auto: {   // troca automática de modo
+    vigiar: (ligar) => ipcRenderer.invoke('auto:vigiar', !!ligar),
+    abertos: () => ipcRenderer.invoke('programas:abertos'),
+    aoMudar: (cb) => ipcRenderer.on('programas', (_e, p) => cb(p)),
+  },
   bandejaStatus: (texto) => ipcRenderer.invoke('bandeja:status', texto),
   versao: () => ipcRenderer.invoke('app:versao'),
   atualizacao: {

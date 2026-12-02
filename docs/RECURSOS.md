@@ -58,7 +58,7 @@ Legenda: ✅ no app e testado no teclado · 🟡 no app, falta testar no teclado
 
 ## Recursos próprios do app
 - ✅ **Modos prontos** (CS2, Imersivo, Padrão, Filmes, Música) que ajustam teclado e fone com um clique, pela barra ou pela bandeja — ver [MODOS.md](MODOS.md)
-- Perfis que trocam sozinhos quando um jogo abre
+- 🟡 Troca automática de modo pelo programa aberto ou em foco, "Meus modos" e mic na tecla Home — ver [MODOS.md](MODOS.md)
 - Histórico/gráfico de pressionamento por tecla e estatísticas de uso
 - Exportar e importar tudo num arquivo só (teclado + headset)
 - Aba do headset: ✅ volume (18→20→18 %) e mudo do fone e do microfone testados em 29/11; 🟡 equalizador de 10 faixas para o Equalizer APO (falta instalar o APO) e atalhos para o Windows Sonic

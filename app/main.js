@@ -1,5 +1,5 @@
 // Processo principal: janela, acesso só ao teclado K767; internet só na verificação de atualizações pedida pela pessoa.
-const { app, BrowserWindow, session, protocol, net, ipcMain, desktopCapturer, Tray, Menu, nativeImage } = require('electron');
+const { app, BrowserWindow, session, protocol, net, ipcMain, desktopCapturer, Tray, Menu, nativeImage, globalShortcut } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
@@ -117,6 +117,51 @@ function registrarIPC() {
   });
   ipcMain.handle('modos:ativo', (_e, id) => { modos.ativo = modos.lista.some((m) => m.id === id) ? id : null; menuBandeja(); dicaBandeja(); });
   ipcMain.handle('janela:mostrar', () => mostrarJanela());
+
+  // ---- Dados da pessoa: regras da troca automática e "Meus modos" (JSON em userData) ----
+  const ARQS_DADOS = { automatico: 'automatico.json', 'modos-meus': 'modos-meus.json' };
+  ipcMain.handle('dados:ler', (_e, nome) => {
+    const a = ARQS_DADOS[nome]; if (!a) throw new Error('arquivo desconhecido');
+    try { return JSON.parse(fs.readFileSync(path.join(dados(), a), 'utf8')); } catch { return null; }
+  });
+  ipcMain.handle('dados:salvar', (_e, nome, obj) => {
+    const a = ARQS_DADOS[nome]; if (!a) throw new Error('arquivo desconhecido');
+    const txt = JSON.stringify(obj, null, 2); if (txt.length > 200000) throw new Error('dados grandes demais');
+    fs.writeFileSync(path.join(dados(), a), txt, 'utf8');
+  });
+
+  // ---- Tecla do microfone: a Home do teclado é gravada como F24 e o app escuta F24 em qualquer programa ----
+  ipcMain.handle('mic:atalho', (_e, ligar) => {
+    globalShortcut.unregister('F24');
+    if (!ligar) return false;
+    return globalShortcut.register('F24', () => janela?.webContents.send('mic:alternar'));
+  });
+
+  // ---- Troca automática: programas abertos (tasklist a cada 3 s) e programa em foco (foco.ps1) ----
+  const vigia = { timer: null, foco: null, ps: null, abertos: [], ultimo: '' };
+  const listarProgramas = () => new Promise((ok) => execFile('tasklist', ['/fo', 'csv', '/nh'], { windowsHide: true, timeout: 10000 }, (e, out) => {
+    ok(e ? [] : [...new Set(out.split(/\r?\n/).map((l) => l.split('","')[0].replace(/^"/, '')).filter((n) => /\.exe$/i.test(n)))]);
+  }));
+  const avisar = () => {
+    const txt = JSON.stringify([vigia.abertos, vigia.foco]);
+    if (txt !== vigia.ultimo) { vigia.ultimo = txt; janela?.webContents.send('programas', { abertos: vigia.abertos, foco: vigia.foco }); }
+  };
+  ipcMain.handle('programas:abertos', () => listarProgramas());
+  ipcMain.handle('auto:vigiar', (_e, ligar) => {
+    clearInterval(vigia.timer); vigia.timer = null; vigia.ps?.kill(); vigia.ps = null; vigia.ultimo = '';
+    if (!ligar) return;
+    const ler = async () => { vigia.abertos = await listarProgramas(); avisar(); };
+    ler(); vigia.timer = setInterval(ler, 3000);
+    const script = path.join(__dirname, 'audio', 'foco.ps1').replace('app.asar', 'app.asar.unpacked');
+    vigia.ps = require('node:child_process').spawn('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script], { windowsHide: true });
+    let resto = '';
+    vigia.ps.stdout.on('data', (d) => {
+      const linhas = (resto + d).split(/\r?\n/); resto = linhas.pop();
+      const ult = linhas.filter(Boolean).pop(); if (ult) { vigia.foco = ult.trim(); avisar(); }
+    });
+    vigia.ps.on('exit', () => { vigia.ps = null; });
+  });
+  app.on('will-quit', () => { globalShortcut.unregisterAll(); vigia.ps?.kill(); });
   ipcMain.handle('app:versao', () => app.getVersion());
   ipcMain.handle('atualizacao:verificar', () => new Promise((ok, erro) => {
     const req = https.get({

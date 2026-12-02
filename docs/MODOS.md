@@ -64,3 +64,45 @@ Uso do dia a dia. É a configuração lida no seu teclado em 01/12/2026: 1,2 mm,
 - **Taxa de retorno:** ao mudar, o teclado se reconecta no USB por cerca de 1 s. Os modos gravam a taxa por último.
 - **O app não liga nem desliga o som espacial.** O Windows não oferece um jeito público de fazer isso. O modo mostra o que fazer e um botão que abre a configuração.
 - **O EQ precisa do Equalizer APO** instalado, com o H510 ("USB Audio Device") marcado no Configurator.
+
+## Microfone na tecla Home (versão 0.10)
+
+Para ligar: aba **Headset** → **"Usar a tecla Home do teclado para mutar o microfone"**.
+
+- **Como funciona:** a Home é gravada no teclado como **F24**, uma tecla que nenhum programa usa. O app escuta F24 em qualquer lugar.
+- **O que muta:** cada aperto **muta ou ativa o microfone do H510 no Windows**, então vale para Discord, jogos e qualquer outro programa. Tire o atalho da Home do Discord, se ele usava.
+- **A luz:** a Home fica **verde** com o mic ativo e **vermelha** com o mic mudo, em todos os modos. No Música, a cor da Home é desenhada em cada quadro do Mural.
+  - Por isso, o Padrão e o Filmes passaram a usar cores por tecla (com a mesma aparência de antes).
+  - A cada troca, o teclado inteiro é regravado em 8 páginas, que é o formato aceito pelo cabo.
+- **Modos:** cada modo ainda define o mic ao ser aplicado (o Imersivo muta, o CS2 ativa). Depois disso, a Home troca quando você quiser.
+- **Mudo mudado por fora:** se você mutar pelas configurações do Windows, a cor se corrige em até 15 s.
+- **Pelo Bluetooth:** a Home continua mutando, mas a cor só muda pelo cabo ou pelo receptor.
+- **Desligar:** desmarcar a caixa devolve a Home ao normal.
+
+## Troca automática de modo (versão 0.10)
+
+Fica em **Configurações (⚙) → Troca automática de modo**.
+
+- **Regras:** cada regra liga um programa (`.exe`) a um modo.
+  - **aberto:** troca enquanto o programa estiver rodando. Serve para jogos.
+  - **em foco:** troca só enquanto a janela dele estiver na frente. Serve para o Spotify e outros programas que ficam abertos o tempo todo.
+- **Sugeridas:** `cs2.exe` → CS2; `Cyberpunk2077.exe` → Imersivo; `Spotify.exe` (em foco) → Música. Para acrescentar um programa, abra-o e escolha na lista "programa aberto agora".
+- **Ao fechar o programa:** **volta ao modo de antes**.
+- **Duas regras valendo ao mesmo tempo:** vale a de cima.
+- **Troca feita à mão:** é respeitada até um programa da lista abrir ou fechar.
+- **Privacidade:** tudo acontece no PC. O app só lê a lista de programas abertos (`tasklist`) e qual janela está em foco.
+- **Onde fica salvo:** `automatico.json`, na pasta de dados do app.
+
+## Meus modos (versão 0.10)
+
+O botão **+** na barra **Modo** abre o formulário.
+
+- **Ponto de partida:** o formulário começa copiando um modo existente, por exemplo o CS2.
+- **O que dá para ajustar:**
+  - acionamento, Rapid Trigger e zona morta para cada grupo (WASD; Espaço, Ctrl e Shift; números e utilitários; demais teclas);
+  - luz (cor por grupo, efeito do teclado ou no ritmo da música) e brilho;
+  - taxa de retorno, Win bloqueado e economia de energia;
+  - EQ (uma predefinição ou o equalizador como está na aba Headset), microfone e som espacial.
+- **Onde aparecem:** na barra, no menu da bandeja e na troca automática.
+- **Editar ou apagar:** pelo **✎** ao lado do modo. Os 5 modos prontos não mudam, mas servem de base.
+- **Onde fica salvo:** `modos-meus.json`, na pasta de dados do app. Valores fora dos limites do teclado são recusados com aviso.
