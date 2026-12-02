@@ -2,98 +2,60 @@
 
 <h1 align="center">HE Control</h1>
 
-<p align="center">Configure seu teclado magnético e seu headset sem depender do driver web — offline, no Windows.</p>
+<p align="center">Configure seu teclado magnético Redragon e o headset H510 — sem navegador, sem internet.</p>
 
----
+> Projeto independente, sem relação com a Redragon. Use por sua conta e risco.
 
-Alguns teclados magnéticos (Hall Effect) só podem ser configurados por um site, com o navegador conectado ao teclado. Sem internet, sem o site no ar ou fora do Chrome, não há como mudar nada. O **HE Control** é um programa para Windows que faz essas configurações direto no teclado, sem internet.
+## Teclados
 
-> **Projeto independente e não oficial.** Não tem relação com a Redragon nem com os fabricantes dos teclados. Use por sua conta e risco. Os nomes de produtos citados pertencem a seus donos e aparecem só para indicar compatibilidade.
+Todos os modelos do driver web oficial da Redragon. O app reconhece o modelo sozinho.
 
-## Compatibilidade
-
-| Dispositivo | Situação |
+| Modelo | Situação |
 |---|---|
-| Redragon **K767-WL-M** (receptor 2.4G) | Suportado |
-| Redragon K767-WL-M com cabo | Suportado (lê e grava; Mural ainda só pelo receptor) |
-| Redragon K767-WL-M via Bluetooth | Reconhecido, com bateria (o Bluetooth do teclado não permite configurar) |
-| Redragon **H510 Zeus** (headset) | Volume, mudo, equalizador (via Equalizer APO) e som espacial (via Windows Sonic) |
-| Outros teclados magnéticos com driver web | Em estudo — veja [docs/COMPATIBILIDADE.md](docs/COMPATIBILIDADE.md) |
+| **K767-WL-M (PT)** | ✅ testado — cabo, receptor 2.4G e Bluetooth (só bateria) |
+| K767-WL-M, M68PRO, RS82 PRO, K784-WL, K710-WL, AreoX 61, AreoX 68 | 🟡 não testado |
+| Outras placas do site (7258, 7268, 7445, 7446, 7556, 7626, 7631, 7644, 7645, 7655, 7659, 7676, 7686, 7689, 7692, 7694, 7695, 7709, 7745, 7751, 7754, 7755, 7775, 7783, 7787, 7808, 7813, 7822, 7833, 7858) | 🟡 não testado |
 
-## Recursos (K767-WL-M)
+Testou um modelo 🟡? Conte numa *issue* se funcionou.
 
-- **Iluminação:** os 20 efeitos, cor, brilho e velocidade; cor por tecla no Modo personalizado.
-- **Mural:** pinte as teclas em tempo real, com efeitos animados e **modo música** (espectro, pulso no grave, arco-íris), que reage ao som do computador.
-- **Atuação e Rapid Trigger** por tecla, com passos de 0,005 mm, e **zona morta** superior e inferior.
-- **Feedback visual:** profundidade de cada tecla em tempo real, com gráfico.
-- **Remapeamento** nas camadas padrão, Fn e Fn1: teclas comuns, multimídia, mouse, atalhos do Windows, combinações e funções de iluminação.
-- **Teclas avançadas:** SOCD (4 modos), DKS (incluindo disparo contínuo), MPT, MT, TGL e FIM.
-- **Macros:** várias macros, com modificadores, atraso por ação e três modos de repetição.
-- **Bateria:** porcentagem e estado de carga atualizados sozinhos, também visíveis ao passar o mouse no ícone da bandeja.
-- **Funções básicas:** modo Mac, bloqueio da tecla Win, calibração adaptativa, baixo consumo, hibernação e taxa de retorno de 125 a 8000 Hz.
-- **Perfis:** os 3 perfis da memória do teclado e perfis ilimitados salvos no computador, que guardam teclado, Mural, macros e equalizador.
+**Headset:** Redragon H510 Zeus — volume, mudo, equalizador ([Equalizer APO](https://sourceforge.net/projects/equalizerapo/)).
 
-A lista completa, com o que já foi testado, está em [docs/RECURSOS.md](docs/RECURSOS.md).
+## O que faz
 
-## Instalação
+- Iluminação, cores por tecla e Mural no ritmo da música
+- Acionamento, Rapid Trigger e zona morta por tecla
+- Remapear teclas, SOCD, DKS, macros
+- **Modos prontos** (CS2, Imersivo, Filmes, Música…) para teclado e fone, e os seus próprios
+- Troca de modo sozinha ao abrir um jogo
+- Tecla Home muta o microfone (verde/vermelha)
 
-1. Baixe a versão mais recente em **Releases**:
-   - `HE Control Setup x.y.z.exe`: instalador, cria atalho na área de trabalho.
-   - `HEControl-portatil-x.y.z.exe`: versão portátil, não precisa instalar.
-2. O Windows pode avisar "O Windows protegeu o computador", porque o programa não tem assinatura digital paga. Clique em **Mais informações → Executar assim mesmo**.
-3. **Feche o driver web** no navegador, se estiver aberto: os dois não devem usar o teclado ao mesmo tempo.
-4. No app, clique em **Conectar teclado** e depois em **Ler configuração do teclado**.
+## Instalar
 
-Fechar a janela mantém o app ativo na bandeja do sistema; para encerrar, use **Sair** no menu do ícone.
-
-### Equalizador do headset
-O equalizador usa o [Equalizer APO](https://sourceforge.net/projects/equalizerapo/), gratuito e de código aberto. Instale-o, marque o dispositivo "Alto-falantes (USB Audio Device)" e reinicie o Windows. Detalhes em [docs/HEADSET-H510.md](docs/HEADSET-H510.md).
+1. Baixe em **Releases**: o instalador ou a versão portátil.
+2. Se o Windows avisar, clique em **Mais informações → Executar assim mesmo**.
+3. Feche o driver web no navegador antes de abrir o app.
 
 ## Segurança
 
-- **Lista de comandos permitidos:** o app só envia comandos verificados byte a byte contra capturas do driver web. Valores fora da faixa são bloqueados antes de sair do computador.
-- **Atualização de firmware, modo bootloader e restauração de fábrica não existem no app.**
-- A primeira vez que cada tipo de comando é usado, o app mostra os bytes e pede confirmação.
-- Tudo funciona offline. O único acesso à internet é o botão **Verificar atualizações** (em Configurações), que consulta a página de versões do projeto no GitHub só quando clicado.
+- Só envia comandos conferidos contra capturas do driver oficial.
+- Sem atualização de firmware nem restauração de fábrica.
+- Pede confirmação no primeiro envio de cada comando.
+- Funciona offline.
 
-## Compilar a partir do código
-
-Requisitos: Windows 10/11 e [Node.js](https://nodejs.org/) 20 ou mais recente.
+## Compilar
 
 ```powershell
 cd app
 npm install
-npm test          # testes: comparam o que o app gera com as capturas do driver web
-npm start         # abre o app
-npm run dist      # gera o instalador e a versão portátil em app\dist
+npm test
+npm start
+npm run dist
 ```
-
-## Estrutura
-
-| Pasta | Conteúdo |
-|---|---|
-| `app/` | O programa (Electron): interface, protocolo, testes |
-| `docs/` | Protocolo documentado, recursos, headset, compatibilidade e guia de captura |
-| `capturas/` | Capturas do driver web usadas pelos testes |
-| `ferramentas/` | Script de captura para o navegador e decodificador das capturas |
-
-## Contribuir
-
-Tem um teclado magnético que só é configurado pelo navegador? Dá para ajudar a trazê-lo para o HE Control:
-
-1. Siga [docs/CAPTURA.md](docs/CAPTURA.md) para gravar o que o driver web envia, uma mudança por vez.
-2. Abra uma *issue* com o modelo do teclado, os IDs USB e as capturas.
-
-Veja o plano em [docs/COMPATIBILIDADE.md](docs/COMPATIBILIDADE.md).
 
 ## Licença
 
-[GPL-3.0](LICENSE). Você pode usar, estudar, modificar e redistribuir; versões modificadas distribuídas também precisam ter o código aberto sob a mesma licença.
+[GPL-3.0](LICENSE)
 
 ---
 
-## English summary
-
-**HE Control** is an unofficial, offline Windows app to configure magnetic (Hall Effect) keyboards that otherwise can only be set up through a browser-based web driver. It currently supports the **Redragon K767-WL-M** (lighting, per-key Mural with a music mode, actuation, Rapid Trigger, dead zones, remapping on 3 layers, SOCD/DKS/MPT/MT/TGL/FIM, macros, polling rate, onboard profiles) and the **Redragon H510 Zeus** headset (volume, mute, EQ via Equalizer APO).
-
-Every command the app sends was reverse-engineered from captures of the official web driver and is verified byte-for-byte by automated tests; firmware update and bootloader commands are never implemented. Contributions for other keyboards are welcome — see [docs/COMPATIBILIDADE.md](docs/COMPATIBILIDADE.md) (Portuguese). Licensed under GPL-3.0. Not affiliated with Redragon.
+**English:** unofficial offline Windows app for Redragon magnetic keyboards (every model of the official web driver) and the H510 headset. Not affiliated with Redragon.

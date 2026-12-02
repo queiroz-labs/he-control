@@ -74,9 +74,7 @@
           <button id="cores-pintar">Pintar as teclas selecionadas</button>
           <button id="cores-apagar" class="sec">Apagar a cor das selecionadas</button>
           <button id="cores-limpar" class="sec perigo">Limpar todas</button>
-          <span class="nota">Usadas pelo efeito "Modo personalizado". Para conferir, escolha "Cor (Modo personalizado)" em "Mostrar no teclado".</span>
         </fieldset>
-        <p class="nota">Cada efeito guarda sua própria cor, brilho e velocidade. Para luzes no ritmo da música, use o Mural no modo Música.</p>
       </div>
 
       <div class="painel" id="p-mag" hidden>
@@ -113,7 +111,6 @@
           <label>2ª tecla <select id="combo-k2"></select></label>
           <button id="combo-aplicar" class="sec">Aplicar combinação</button>
         </fieldset>
-        <p class="nota">Selecione uma tecla. "Restaurar padrão" volta a tecla ao padrão de fábrica na camada escolhida. A camada Fn1 só fica ativa se alguma tecla receber a função "Fn1".</p>
       </div>
 
       <div class="painel" id="p-socd" hidden>
@@ -147,13 +144,11 @@
           <button id="macro-limpar" class="sec">Limpar ações</button>
           <button id="macro-apagar" class="sec perigo">Apagar esta macro</button>
           <div id="macro-acoes" class="lista acoes"></div>
-          <p class="nota">Clique no tempo de uma ação para mudar o atraso dela. Ctrl, Shift, Alt e Win também são gravados.</p>
           <h4>Ligar à tecla selecionada</h4>
           <label>Repetição <select id="macro-modo"><option value="1">Repetir N vezes</option><option value="4">Repetir enquanto segura a tecla</option><option value="2">Repetir até apertar outra tecla</option></select></label>
           <label>Vezes <input type="number" id="macro-vezes" min="1" max="255" value="1"></label>
           <button id="macro-ligar">Ligar</button>
         </div>
-        <p class="nota">As macros ficam salvas no computador. "Gravar todas no teclado" substitui todas as macros da memória do teclado. Ao apagar uma macro, as teclas ligadas a ela voltam ao padrão.</p>
       </div>
 
       <div class="painel" id="p-feedback" hidden>
@@ -166,7 +161,6 @@
           <div><span>Sensor (AD)</span><b id="fb-sensor">—</b></div>
         </div>
         <canvas id="fb-grafico" width="1100" height="220"></canvas>
-        <p class="nota">Pressione qualquer tecla. O desenho mostra a profundidade de cada tecla e o gráfico, os últimos 6 segundos da última tecla usada. A linha tracejada marca o ponto de acionamento.</p>
       </div>
 
       <div class="painel" id="p-mural" hidden>
@@ -188,21 +182,19 @@
         <label>Quadros por segundo <select id="mural-fps"><option value="8">8</option><option value="12">12</option></select></label>
         <button id="mural-transmitir">Transmitir ao vivo</button>
         <span id="musica-nivel" class="nota"></span>
-        <p class="nota">Clique ou arraste sobre as teclas para pintar. Durante a transmissão o teclado exibe o Mural em tempo real; ao parar, volta ao efeito salvo. Os modos de Música reagem ao som que está tocando no computador.</p>
       </div>
 
       <div class="painel" id="p-funcoes" hidden>
-        <label title="As teclas passam a usar nomes do macOS (Command, Option)."><input type="checkbox" data-funcao="modoMac"> Modo Mac</label>
-        <label title="A tecla Windows fica desativada (evita apertar sem querer em jogos)."><input type="checkbox" data-funcao="bloqueioWin"> Bloquear tecla Win</label>
-        <label title="Calibra o curso das teclas automaticamente."><input type="checkbox" data-funcao="calibAdaptativa"> Calibração adaptativa</label>
+        <label><input type="checkbox" data-funcao="modoMac"> Modo Mac</label>
+        <label><input type="checkbox" data-funcao="bloqueioWin"> Bloquear tecla Win</label>
+        <label><input type="checkbox" data-funcao="calibAdaptativa"> Calibração adaptativa</label>
         <label><input type="checkbox" data-funcao="otimCombo"> Otimização de combinações</label>
-        <label title="Vale quando as luzes estão apagadas."><input type="checkbox" data-funcao="baixoConsumo"> Modo de baixo consumo</label>
+        <label><input type="checkbox" data-funcao="baixoConsumo"> Modo de baixo consumo</label>
         <label>Hibernação <input type="number" id="fn-hibernacao" min="0" max="65535" step="1"> segundos</label>
         <label>Taxa de retorno <select id="fn-polling"></select></label>
         <button id="fn-aplicar">Aplicar funções básicas</button>
         <label>Perfil guardado no teclado <select id="fn-perfil"><option value="0">Perfil 1</option><option value="1">Perfil 2</option><option value="2">Perfil 3</option></select></label>
         <button id="fn-perfil-trocar" class="sec">Trocar de perfil</button>
-        <p class="nota">Hibernação: 0 desativa. Valores abaixo de 30 segundos não são aceitos, porque fazem o teclado dormir quase imediatamente. Cada perfil do teclado guarda iluminação, teclas e funções próprias.</p>
       </div>
 
       <details class="registro"><summary>Registro de comunicação</summary><pre id="log"></pre></details>
@@ -223,13 +215,11 @@
           <h3>Microfone</h3>
           <label>Volume <input type="range" id="hs-vol-mic" min="0" max="100"><output id="hs-vol-mic-v"></output></label>
           <label><input type="checkbox" id="hs-mudo-mic"> Mudo</label>
-          <label class="destaque"><input type="checkbox" id="hs-home-mic"> Usar a tecla <b>Home</b> do teclado para mutar o microfone</label>
-          <p class="nota">A Home fica <b style="color:#3ccf7a">verde</b> com o microfone ativo e <b style="color:#ff5a63">vermelha</b> quando mudo. Vale para Discord, jogos e tudo mais (muta o microfone do H510 no Windows). Se o Discord usa a Home como atalho de mudo, tire esse atalho de lá.</p>
+          <label class="destaque" title="Verde = ativo · vermelho = mudo"><input type="checkbox" id="hs-home-mic"> Home muta o microfone</label>
           <div class="botoes-esq">
             <button class="sec" id="hs-abrir-som">Som do Windows…</button>
             <button class="sec" id="hs-abrir-espacial">Som espacial (Windows Sonic)…</button>
           </div>
-          <p class="nota">Som espacial 7.1: em "Som espacial", escolha <b>Windows Sonic para fones de ouvido</b> no fone "USB Audio Device". Retorno do microfone: em "Som do Windows" › Gravação › Microfone › Escutar.</p>
         </div>
 
         <div class="painel coluna">
@@ -241,7 +231,6 @@
             <button id="eq-aplicar">Aplicar ao headset</button>
           </div>
           <div id="eq-faixas" class="eq-faixas"></div>
-          <p class="nota">−12 a +12 dB por faixa. O app reduz o volume geral do equalizador automaticamente para não distorcer. Aplica só ao fone "USB Audio Device". Fica salvo nos perfis.</p>
         </div>
       </div>
     </section>
@@ -251,32 +240,26 @@
     <h3>Confirmar envio ao teclado</h3>
     <p id="conf-desc"></p>
     <pre id="conf-bytes"></pre>
-    <p class="nota">Esta confirmação aparece só na primeira vez que cada tipo de comando é usado.</p>
     <div class="botoes"><button id="conf-nao" class="sec">Cancelar</button><button id="conf-sim">Enviar</button></div>
   </dialog>
   <dialog id="config">
     <h3>Configurações</h3>
     <section>
       <h4>Inicialização</h4>
-      <label><input type="checkbox" id="abrir-com-windows"> Abrir o HE Control ao entrar no Windows (na bandeja)</label>
+      <label><input type="checkbox" id="abrir-com-windows"> Abrir com o Windows</label>
       <p id="inicio-nota" class="nota"></p>
     </section>
     <section>
-      <h4>Troca automática de modo</h4>
-      <label><input type="checkbox" id="auto-ligado"> Trocar o modo sozinho quando um destes programas abrir (ou estiver em foco); ao fechar, volta ao modo de antes</label>
+      <h4>Troca automática</h4>
+      <label title="Ao fechar o programa, volta ao modo anterior"><input type="checkbox" id="auto-ligado"> Ligada</label>
       <table class="auto-regras"><thead><tr><th>Programa</th><th>Modo</th><th>Quando</th><th></th></tr></thead><tbody id="auto-lista"></tbody></table>
       <div class="botoes-esq auto-novo">
         <select id="auto-prog" title="Programas abertos agora"><option value="">— programa aberto agora —</option></select>
         <button id="auto-atualizar" class="sec icone" title="Atualizar a lista">↻</button>
         <select id="auto-modo"></select>
-        <select id="auto-quando"><option value="aberto">aberto</option><option value="em-foco">em foco</option></select>
+        <select id="auto-quando" title="Aberto: jogos · Em foco: Spotify e afins"><option value="aberto">aberto</option><option value="em-foco">em foco</option></select>
         <button id="auto-add" class="sec">Adicionar</button>
       </div>
-      <p class="nota">"Aberto" é para jogos (troca enquanto o jogo estiver rodando). "Em foco" é para programas que ficam abertos o tempo todo, como o Spotify (troca só enquanto a janela dele estiver na frente). Se duas regras valerem ao mesmo tempo, vale a de cima.</p>
-    </section>
-    <section>
-      <h4>Bandeja do sistema</h4>
-      <p class="nota">Fechar a janela mantém o HE Control ativo na bandeja, ao lado do relógio. Para encerrar, clique no ícone com o botão direito e escolha <b>Sair</b>.</p>
     </section>
     <section>
       <h4>Atualizações</h4>
@@ -286,11 +269,10 @@
         <button id="atu-baixar" hidden>Baixar nova versão</button>
       </div>
       <p id="atu-estado" class="nota"></p>
-      <p class="nota">A verificação consulta a página de versões do projeto no GitHub e só acontece quando você clica.</p>
     </section>
     <section>
       <h4>Sobre</h4>
-      <p class="nota">HE Control é um projeto independente e de código aberto (GPL-3.0), sem relação com a Redragon. <button id="atu-projeto" class="link">Página do projeto</button></p>
+      <p class="nota">Projeto independente, sem relação com a Redragon. <button id="atu-projeto" class="link">GitHub</button></p>
     </section>
     <div class="botoes"><button id="config-fechar">Fechar</button></div>
   </dialog>
@@ -327,6 +309,7 @@
     <div class="me-linha">
       <label>Equalizador <select id="me-eq"></select></label>
       <label><input type="checkbox" id="me-mic"> Microfone mudo</label>
+      <label title="Home verde/vermelha conforme o microfone"><input type="checkbox" id="me-home"> Cor do mic na Home</label>
       <label>Som espacial <select id="me-espacial"><option value="">tanto faz</option><option value="1">ligar</option><option value="0">desligar</option></select></label>
     </div>
     <p id="me-erro" class="nota erro"></p>

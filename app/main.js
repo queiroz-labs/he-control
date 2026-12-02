@@ -119,7 +119,7 @@ function registrarIPC() {
   ipcMain.handle('janela:mostrar', () => mostrarJanela());
 
   // ---- Dados da pessoa: regras da troca automática e "Meus modos" (JSON em userData) ----
-  const ARQS_DADOS = { automatico: 'automatico.json', 'modos-meus': 'modos-meus.json' };
+  const ARQS_DADOS = { automatico: 'automatico.json', 'modos-meus': 'modos-meus.json', originais: 'originais-por-modelo.json' };
   ipcMain.handle('dados:ler', (_e, nome) => {
     const a = ARQS_DADOS[nome]; if (!a) throw new Error('arquivo desconhecido');
     try { return JSON.parse(fs.readFileSync(path.join(dados(), a), 'utf8')); } catch { return null; }
@@ -134,7 +134,7 @@ function registrarIPC() {
   ipcMain.handle('mic:atalho', (_e, ligar) => {
     globalShortcut.unregister('F24');
     if (!ligar) return false;
-    return globalShortcut.register('F24', () => janela?.webContents.send('mic:alternar'));
+    return globalShortcut.register('F24', () => paraJanela('mic:alternar'));
   });
 
   // ---- Troca automática: programas abertos (tasklist a cada 3 s) e programa em foco (foco.ps1) ----
@@ -144,7 +144,7 @@ function registrarIPC() {
   }));
   const avisar = () => {
     const txt = JSON.stringify([vigia.abertos, vigia.foco]);
-    if (txt !== vigia.ultimo) { vigia.ultimo = txt; janela?.webContents.send('programas', { abertos: vigia.abertos, foco: vigia.foco }); }
+    if (txt !== vigia.ultimo) { vigia.ultimo = txt; paraJanela('programas', { abertos: vigia.abertos, foco: vigia.foco }); }
   };
   ipcMain.handle('programas:abertos', () => listarProgramas());
   ipcMain.handle('auto:vigiar', (_e, ligar) => {
@@ -161,7 +161,9 @@ function registrarIPC() {
     });
     vigia.ps.on('exit', () => { vigia.ps = null; });
   });
-  app.on('will-quit', () => { globalShortcut.unregisterAll(); vigia.ps?.kill(); });
+  const pararVigia = () => { clearInterval(vigia.timer); vigia.timer = null; vigia.ps?.kill(); vigia.ps = null; };
+  app.on('before-quit', pararVigia);
+  app.on('will-quit', () => { globalShortcut.unregisterAll(); pararVigia(); });
   ipcMain.handle('app:versao', () => app.getVersion());
   ipcMain.handle('atualizacao:verificar', () => new Promise((ok, erro) => {
     const req = https.get({
@@ -201,6 +203,8 @@ function registrarIPC() {
 
 // Bandeja do sistema: fechar a janela só a esconde; o app continua ativo até "Sair".
 let janela = null, bandeja = null, saindo = false;
+/** Avisa a página, se a janela ainda existir (ao sair, o vigia de programas ainda pode mandar um aviso). */
+const paraJanela = (canal, ...args) => { if (janela && !janela.isDestroyed() && !janela.webContents.isDestroyed()) janela.webContents.send(canal, ...args); };
 app.on('before-quit', () => { saindo = true; });
 function mostrarJanela() {
   if (!janela) return;
@@ -213,7 +217,7 @@ function menuBandeja() {
   if (!bandeja) return;
   const itens = modos.lista.map((m) => ({
     label: m.nome, type: 'radio', checked: m.id === modos.ativo,
-    click: () => janela?.webContents.send('modo:aplicar', m.id),
+    click: () => paraJanela('modo:aplicar', m.id),
   }));
   bandeja.setContextMenu(Menu.buildFromTemplate([
     { label: 'Abrir HE Control', click: mostrarJanela },

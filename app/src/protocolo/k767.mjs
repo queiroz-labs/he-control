@@ -155,6 +155,8 @@ export const lerTecla     = (camada, k) => ({ tipo: 'ler-tecla', msg: mensagem(0
 export const lerAvancadas = () => ({ tipo: 'ler-avancadas', msg: mensagem(0x92, 0, 0) });
 export const lerAvancada  = (k) => ({ tipo: 'ler-avancadas', msg: mensagem(0x92, 0, 0, u16(chave(k))) });
 export const lerPerfil    = () => ({ tipo: 'ler-perfil', msg: mensagem(0x90, 0, 0) });
+/** Modelo do teclado ("UUID", como o site faz ao conectar): 82 01 + 6 bytes zerados (captura-01). */
+export const lerModelo   = () => ({ tipo: 'ler-modelo', msg: mensagem(0x82, 0x01, 0, [0, 0, 0, 0, 0, 0]) });
 export const lerPolling   = () => ({ tipo: 'ler-funcao', msg: mensagem(0x84, 0x17, 0) });
 /** Leitura em bloco (como o site): até 7 teclas por página, nPag páginas. */
 export function lerZonasMortas(teclas, pag, nPag) {
@@ -269,6 +271,8 @@ export const interpretar = {
   /** 5 bytes por tecla: tecla, R, G, B */
   cores: (r) => { const d = dadosDe(r); const l = []; for (let i = 0; i + 4 < d.length; i += 5) l.push({ tecla: ler16(d, i), cor: [d[i + 2], d[i + 3], d[i + 4]] }); return l; },
   perfil: (r) => r[7],          // 0 = perfil 1
+  /** "UUID" do modelo: 6 bytes → '0x12000000001f' (K767-WL-M(PT)) */
+  modelo: (r) => '0x' + Array.from(dadosDe(r).subarray(0, 6), (b) => b.toString(16).padStart(2, '0')).join(''),
   polling: (r) => r[7],
 };
 

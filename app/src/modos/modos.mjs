@@ -41,6 +41,7 @@ const umaCor = (c) => tudo(c);
  *  polling: 1000 | 2000 | 4000 | 8000
  *  funcoes: { bloqueioWin: 0|1, baixoConsumo: 0|1 }
  *  fone: { eq: nome em PREDEFINICOES | ganhos: [10 valores em dB], micMudo: bool, espacial: true | false | null }
+ *  micNaLuz?: false  (a Home NÃO mostra a cor do microfone neste modo; padrão: mostra)
  */
 export const MODOS = [
   {
@@ -82,7 +83,7 @@ export const MODOS = [
     resumo: 'Luz âmbar bem fraca (não incomoda no escuro); teclas em 1,5 mm contra toques sem querer; economia de energia; EQ de filmes; som espacial ligado; mic mudo.',
     grupos: tudo({ atuacao: 1.5, rapid: null, zona: null }),
     polling: 1000, funcoes: { bloqueioWin: 0, baixoConsumo: 1 },
-    luz: { tipo: 'cores', brilho: 3, cores: umaCor(AMBAR) },
+    luz: { tipo: 'cores', brilho: 3, cores: umaCor(AMBAR) }, micNaLuz: false,   // Home sem a cor do mic (luz discreta)
     fone: { eq: 'Filmes', micMudo: true, espacial: true },
   },
   {
@@ -91,7 +92,7 @@ export const MODOS = [
     grupos: tudo({ atuacao: 1.2, rapid: null, zona: null }),
     polling: 1000, funcoes: { bloqueioWin: 0, baixoConsumo: 0 },
     luz: { tipo: 'efeito', efeito: 0x0d, aleatoria: true, cor: [255, 255, 255], brilho: 14, velocidade: 2 },
-    mural: 'musica-espectro',
+    mural: 'musica-espectro', micNaLuz: false,   // Home segue a música, sem a cor do mic
     fone: { eq: 'Música', micMudo: true, espacial: false },
   },
 ];
@@ -120,7 +121,7 @@ export function alvoDaTecla(modo, k) {
 export function coresDoModo(modo, indicador = null) {
   if (modo.luz.tipo !== 'cores') return null;
   const cores = Object.fromEntries(TECLAS.map((t) => [t.k, [...modo.luz.cores[grupoDe(t.k)]]]));
-  if (indicador) cores[TECLA_MIC] = [...CORES_MIC[indicador]];
+  if (indicador && modo.micNaLuz !== false) cores[TECLA_MIC] = [...CORES_MIC[indicador]];
   return cores;
 }
 
@@ -254,7 +255,7 @@ export function validarModo(m) {
   const funcoes = { bloqueioWin: m.funcoes?.bloqueioWin ? 1 : 0, baixoConsumo: m.funcoes?.baixoConsumo ? 1 : 0 };
   const limpo = {
     id: m.id, nome, icone: String(m.icone ?? '⭐').slice(0, 4), resumo: String(m.resumo ?? '').slice(0, 200),
-    grupos, polling: Number(m.polling), funcoes, luz, fone,
+    grupos, polling: Number(m.polling), funcoes, luz, fone, ...(m.micNaLuz === false ? { micNaLuz: false } : {}),
     ...(m.mural === 'musica-espectro' || m.mural === 'musica-pulso' || m.mural === 'musica-ondas' ? { mural: m.mural } : {}),
   };
   // Todos os limites do teclado são conferidos pelos próprios construtores K.* (ex.: atuação 0,1–3,5 mm)

@@ -1,7 +1,8 @@
 import { Transporte, TransporteCabo } from './protocolo/transporte.mjs';
 import * as K from './protocolo/k767.mjs';
-import { LINHAS, TECLAS, porIndice } from './teclado/teclas.mjs';
-import { paginas } from './teclado/camadas.mjs';
+import { TECLAS, porIndice, posicoesMural } from './teclado/teclas.mjs';
+import { resolverModelo, ativarModelo, UUID_K767 } from './teclado/modelos.mjs';
+import { paginas, CAMADAS_ORIGINAIS } from './teclado/camadas.mjs';
 import { bandas, GanhoAutomatico, quadroMusica } from './mural/musica.mjs';
 import { FAIXAS_HZ, PREDEFINICOES, LIMITE_DB, gerarConfig, guidDoId } from './headset/eq.mjs';
 import * as Modos from './modos/modos.mjs';
@@ -14,7 +15,8 @@ const S = window.sistema;
 
 // ---------------- Estado ----------------
 const estado = {
-  dev: null, tr: null, conexao: null,   // conexao: item de conexoes.json (modo, nome, config)
+  dev: null, tr: null, conexao: null, modelo: null,   // modelo: { uuid, nome, testado, ... } (lido com 82 01)
+    // conexao: item de conexoes.json (modo, nome, config)
   luz: { efeito: 0x0f, modoCor: 7, r: 255, g: 0, b: 0, brilho: 12, velocidade: 1 },
   teclas: {},            // k -> { atuacao, rapid: {ligado, pressionar, soltar}, codigo }
   avancadas: [],        // teclas com função avançada
@@ -46,7 +48,7 @@ window.addEventListener('beforeunload', gravarLog);
 
 // ---------------- Envio com confirmação do 1º uso ----------------
 const DESCRICOES = {
-  'ler-bateria': 'Ler o nível da bateria.', 'ler-luz': 'Ler a configuração de iluminação.',
+  'ler-bateria': 'Ler o nível da bateria.', 'ler-modelo': 'Ler o modelo do teclado.', 'ler-luz': 'Ler a configuração de iluminação.',
   'ler-atuacao': 'Ler o ponto de acionamento de uma tecla.', 'ler-rapid': 'Ler o Rapid Trigger de uma tecla.',
   'ler-tecla': 'Ler a função de uma tecla (camada padrão).', 'ler-avancadas': 'Ler a lista de teclas avançadas (SOCD/DKS).',
   'gravar-luz': 'Gravar iluminação (efeito, cor, brilho, velocidade).', 'gravar-efeito': 'Trocar só o efeito de luz.',
@@ -92,6 +94,7 @@ function perguntarConfirmacao(cmd) {
 /** Bloqueia o que o modo de conexão atual ainda não permite (ex.: gravar pelo cabo antes de conferir). */
 function exigirModo(msg) {
   if (!estado.conexao) throw new Error('Conecte o teclado primeiro.');
+  if (estado.modelo?.desconhecido && !(msg[1] & 0x80)) throw new Error('Modelo desconhecido: só leitura.');
   if (K.permitidoNoModo(estado.conexao, msg)) return;
   const c = estado.conexao;
   throw new Error(c.config === 'so-leitura'
@@ -132,14 +135,16 @@ async function conectar() {
   const dev = K.escolherAparelho(await navigator.hid.getDevices());
   if (!dev) throw new Error(NAO_ACHOU);
   await abrirTeclado(dev);
-  avisar(`Teclado conectado (${estado.conexao.nome}). Clique em "Ler configuração do teclado".`);
+  avisar(`Conectado (${estado.conexao.nome}).`);
 }
 function mostrarEstado(texto, ligado) {
   $('#estado').textContent = texto; $('#estado').className = 'ponto ' + (ligado ? 'on' : 'off');
 }
 function textoConectado() {
   const c = estado.conexao;
-  return `K767 conectado · ${c.nome}` + ({ 'so-leitura': ' (só leitura)', indisponivel: ' (sem configuração)' }[c.config] ?? '');
+  const m = estado.modelo;
+  const nome = m ? m.nome + (m.desconhecido ? ' (só leitura)' : m.testado ? '' : ' (não testado)') : 'Teclado';
+  return `${nome} · ${c.nome}` + ({ 'so-leitura': ' (só leitura)', indisponivel: ' (sem configuração)' }[c.config] ?? '');
 }
 async function abrirTeclado(dev) {
   if (estado.dev === dev && (estado.tr || estado.conexao?.config === 'indisponivel')) return;
@@ -166,7 +171,40 @@ async function abrirTeclado(dev) {
   else mostrarEstado(textoConectado(), true);
   $('#btn-ler').disabled = procurando; $('#btn-conectar').textContent = 'Reconectar';   // libera quando o teclado responder
   registrar(`CONEXAO ${estado.conexao.modo} ${dev.vendorId.toString(16)}:${dev.productId.toString(16)}`, new Uint8Array(0));
+  await reconhecerModelo().catch((e) => console.error(e));
   iniciarBateria();
+}
+/** Pergunta o modelo ao teclado (82 01, como o site) e troca layout, ordem de página e padrões. */
+async function reconhecerModelo() {
+  let uuid = null;
+  try { uuid = K.interpretar.modelo(await enviar(K.lerModelo())); } catch (e) { registrar('MODELO ' + e.message, new Uint8Array(0)); }
+  const m = uuid ? resolverModelo(uuid) : null;
+  const antes = estado.modelo?.uuid;
+  if (m) {
+    const originais = (await S.dados.ler('originais'))?.[uuid] ?? null;
+    ativarModelo(m, originais); estado.modelo = m;
+  } else {
+    ativarModelo(resolverModelo(UUID_K767)); estado.modelo = { uuid, nome: 'Teclado desconhecido', desconhecido: true, capacidades: {} };
+  }
+  if (antes !== estado.modelo.uuid) { estado.teclas = {}; estado.cores = {}; estado.lido = false; TECLAS_MUSICA = posicoesMural(); }
+  registrar(`MODELO ${uuid ?? '?'} ${estado.modelo.nome}`, new Uint8Array(0));
+  aplicarCapacidades(); desenharTeclado();
+  if (estado.tr) mostrarEstado(textoConectado(), estado.conexao?.modo !== '2.4G');
+}
+/** Esconde o que o modelo não tem (ex.: modo Mac) e a Home do microfone em teclados sem Home. */
+function aplicarCapacidades() {
+  const c = estado.modelo?.capacidades ?? {};
+  const mac = $('[data-funcao="modoMac"]')?.closest('label'); if (mac) mac.hidden = c.system?.macMode === false;
+  const home = $('#hs-home-mic')?.closest('label'); if (home) home.hidden = !porIndice[0x64];
+}
+/** 1ª leitura de um modelo sem padrões capturados: guarda a camada normal como "original" desse modelo. */
+async function guardarOriginais() {
+  const m = estado.modelo; if (!m || m.desconhecido || m.uuid === UUID_K767) return;
+  const todos = (await S.dados.ler('originais')) ?? {};
+  if (todos[m.uuid]) return;
+  todos[m.uuid] = { 0: Object.fromEntries(Object.entries(estado.teclas).filter(([, t]) => t.codigo).map(([k, t]) => [k, t.codigo])) };
+  await S.dados.salvar('originais', todos);
+  Object.assign(CAMADAS_ORIGINAIS[0], todos[m.uuid][0]);
 }
 /** Conecta sozinho ao melhor modo presente (cabo → 2.4G → Bluetooth), ao abrir o app ou ao plugar. Não grava nada. */
 async function conectarSozinho({ evitar = null } = {}) {
@@ -295,6 +333,7 @@ async function lerTudo() {
   estado.perfil = K.interpretar.perfil(await enviar(K.lerPerfil()));
   mostrarFuncoes();
   estado.lido = true;
+  await guardarOriginais().catch((e) => console.error(e));
   desenharTeclado(); mostrarSocd();
   avisar('Configuração lida do teclado.');
 }
@@ -321,30 +360,34 @@ function nomeCodigo(c) {
 function desenharTeclado() {
   const el = $('#teclado'); el.innerHTML = '';
   const modo = $('#mostrar').value;
-  for (const linha of LINHAS) {
-    const l = document.createElement('div'); l.className = 'linha';
-    for (const t of linha) {
+  // posição real de cada tecla (do site), em unidades de tecla; encolhe para teclados completos caberem na janela
+  const larg = Math.max(...TECLAS.map((t) => t.x + t.w)), alt = Math.max(...TECLAS.map((t) => t.y + t.h));
+  const U = Math.min(55, Math.floor(((el.parentElement?.clientWidth || 1200) - 30) / larg));
+  el.style.width = `${larg * U + 23}px`; el.style.height = `${alt * U + 23}px`;
+  el.style.fontSize = U < 50 ? `${Math.max(9, Math.round(U / 4.6))}px` : '';
+  {
+    const l = el;
+    for (const t of TECLAS) {
       const d = document.createElement('div');
-      if (t.vazio) { d.className = 'vazio'; d.style.width = `${t.vazio * 55 - 5}px`; l.append(d); continue; }
       d.className = 'tecla' + (estado.sel.has(t.k) && subAtiva !== 'mural' ? ' sel' : '');
-      d.style.width = `${t.w * 55 - 5}px`;
+      d.style.left = `${14 + t.x * U}px`; d.style.top = `${14 + t.y * U}px`;
+      d.style.width = `${t.w * U - 5}px`; d.style.height = `${t.h * U - 5}px`;
       d.dataset.k = t.k;
-      const nome = document.createElement('span'); nome.textContent = t.r; d.append(nome);
       const info = estado.teclas[t.k];
+      const nome = document.createElement('span'); nome.textContent = t.r || (info?.codigo ? nomeCodigo(CAMADAS_ORIGINAIS[0][t.k] ?? info.codigo) : `#${t.k}`); d.append(nome);
       if (subAtiva === 'mural') { pintarTeclaMural(d, t.k); l.append(d); continue; }
       if (fb.ativo) { l.append(d); continue; }
       if (info) {
         const s = document.createElement('small');
         if (modo === 'atuacao') s.textContent = K.passosParaMm(info.atuacao).toFixed(3);
         if (modo === 'rapid') { s.textContent = info.rapid.ligado ? `RT ${K.passosParaMm(info.rapid.pressionar)}` : '—'; if (info.rapid.ligado) s.className = 'rt'; }
-        if (modo === 'tecla') { s.textContent = nomeCodigo(info.codigo); if (hex(info.codigo) !== hex(t.padrao)) s.className = 'mudou'; }
+        if (modo === 'tecla') { s.textContent = nomeCodigo(info.codigo); const p = CAMADAS_ORIGINAIS[0][t.k] ?? t.padrao; if (p && hex(info.codigo) !== hex(p)) s.className = 'mudou'; }
         if (modo === 'zona' && info.zona) { s.textContent = info.zona.ligado ? `${K.passosParaMm(info.zona.superior)}/${K.passosParaMm(info.zona.inferior)}` : '—'; if (info.zona.ligado) s.className = 'rt'; }
         if (modo === 'cor') { const c = estado.cores[t.k]; if (c && c.some((v) => v)) { d.style.boxShadow = `inset 0 -6px 0 rgb(${c.join(',')})`; s.textContent = '■'; s.style.color = `rgb(${c.join(',')})`; } }
         d.append(s);
       }
       l.append(d);
     }
-    el.append(l);
   }
   const n = estado.sel.size;
   $('#sel-info').textContent = n ? `${n} tecla(s) selecionada(s): ${[...estado.sel].map((k) => porIndice[k].r).slice(0, 8).join(', ')}${n > 8 ? '…' : ''}` : 'Nenhuma tecla selecionada';
@@ -540,7 +583,7 @@ $('#av-criar').onclick = () => tarefa(async () => {
   let cmd;
   if (tipo === 'socd') {
     const [a, b] = exigirSel(2, 2).sort((x, y) => x - y);
-    if (estado.avancadas.includes(a) || estado.avancadas.includes(b)) throw new Error('Uma dessas teclas já tem função avançada. Apague antes.');
+    if (estado.avancadas.includes(a) || estado.avancadas.includes(b)) throw new Error('Tecla já tem função avançada.');
     cmd = K.gravarSocd(a, b, Number($('#av-socd-modo').value));
   } else {
     const [k] = exigirSel(1, 1);
@@ -663,7 +706,7 @@ for (const tipo of ['keydown', 'keyup']) {
 }
 async function gravarMacrosNoTeclado() {
   const usadas = macros.lista.filter((m) => m.acoes.length);
-  if (usadas.length !== macros.lista.length) throw new Error('Há macro sem ações: grave as teclas ou apague essa macro.');
+  if (usadas.length !== macros.lista.length) throw new Error('Macro vazia.');
   for (const cmd of K.gravarMacros(macros.lista.map((m) => ({ nome: m.nome, acoes: m.acoes })))) await enviar(cmd);
 }
 $('#macro-salvar-teclado').onclick = () => tarefa(async () => { exigirLeitura(); await gravarMacrosNoTeclado(); avisar(`${macros.lista.length} macro(s) gravada(s) no teclado.`); });
@@ -732,11 +775,9 @@ $('#mural-preencher').onclick = () => { for (const t of TECLAS) mural.cores[t.k]
 $('#mural-limpar').onclick = () => { for (const t of TECLAS) mural.cores[t.k] = [0, 0, 0]; desenharTeclado(); };
 
 /** Cores do quadro atual conforme o modo (pintura fixa, arco-íris animado ou respiração). */
-const COLUNA = (() => { const m = {}; LINHAS.forEach((l) => { let x = 0; for (const t of l) { const w = t.vazio ?? t.w; if (t.k) m[t.k] = x + w / 2; x += w; } }); return m; })();
-function hsvRgb(h, s, v) { const f = (n) => { const k = (n + h * 6) % 6; return Math.round(255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1)))); }; return [f(5), f(3), f(1)]; }
-// ---- Modo música: som do PC → espectro → cores (próprio do app) ----
-const LINHA = (() => { const m = {}; LINHAS.forEach((l, i) => l.forEach((t) => { if (t.k) m[t.k] = i; })); return m; })();
-const TECLAS_MUSICA = TECLAS.map((t) => ({ k: t.k, coluna: COLUNA[t.k], linha: LINHA[t.k] }));
+// Coluna/fileira de cada tecla pelo layout do modelo (o Mural e o modo música valem para qualquer tamanho)
+let TECLAS_MUSICA = posicoesMural();
+const colunaDe = (k) => TECLAS_MUSICA.find((t) => t.k === k)?.coluna ?? 0;
 const audio = { stream: null, ctx: null, an: null, buf: null, ganho: new GanhoAutomatico() };
 async function iniciarAudio() {
   if (audio.an) return;
@@ -767,7 +808,7 @@ function quadroAtual() {
   if (modo.startsWith('musica-')) return quadroMusica(modo.slice(7), TECLAS_MUSICA, niveisMusica(), t, hexParaRgb($('#mural-cor').value));
   const out = {};
   for (const tc of TECLAS) {
-    if (modo === 'arcoiris') out[tc.k] = hsvRgb(((COLUNA[tc.k] / 16.5) + t * 0.25) % 1, 1, 1);
+    if (modo === 'arcoiris') out[tc.k] = hsvRgb(((colunaDe(tc.k) / 16.5) + t * 0.25) % 1, 1, 1);
     else { const b = 0.15 + 0.85 * (0.5 + 0.5 * Math.sin(t * 2)); out[tc.k] = hexParaRgb($('#mural-cor').value).map((c) => Math.round(c * b)); }
   }
   return out;
@@ -843,7 +884,7 @@ async function aplicarFuncoes(novas) {
 $('#fn-aplicar').onclick = () => tarefa(async () => {
   exigirLeitura();
   const novas = funcoesDaTela();
-  if (novas.hibernacao !== 0 && novas.hibernacao < K.HIBERNACAO_MIN) throw new Error(`Hibernação: use 0 (nunca) ou pelo menos ${K.HIBERNACAO_MIN} segundos.`);
+  if (novas.hibernacao !== 0 && novas.hibernacao < K.HIBERNACAO_MIN) throw new Error(`Hibernação: 0 ou ≥ ${K.HIBERNACAO_MIN} s.`);
   await aplicarFuncoes(novas);
   const pol = Number($('#fn-polling').value);
   if (pol !== estado.polling) {
@@ -942,6 +983,7 @@ async function pararMonitor(mandar = true) {
 $('#fb-botao').onclick = () => tarefa(() => (fb.ativo ? pararMonitor() : iniciarMonitor()));
 $('#fb-zerar').onclick = () => { fb.pico = 0; };
 window.addEventListener('beforeunload', () => { if (mural.transmitindo) pararMural(); });
+window.addEventListener('resize', () => { clearTimeout(window._redesenho); window._redesenho = setTimeout(desenharTeclado, 150); });
 window.addEventListener('beforeunload', () => { if (fb.ativo) estado.tr?.trocar(K.monitorParar().msg).catch(() => {}); });
 
 // ---------------- Headset (Windows + Equalizer APO) ----------------
@@ -968,7 +1010,7 @@ $('#eq-predef').onchange = () => { const p = PREDEFINICOES[$('#eq-predef').value
 $('#eq-ligado').onchange = () => { eq.ligado = $('#eq-ligado').checked; };
 
 async function aplicarEq() {
-  if (!hs.apo.instalado) throw new Error('Instale o Equalizer APO primeiro (veja o aviso acima do equalizador).');
+  if (!hs.apo.instalado) throw new Error('Instale o Equalizer APO.');
   if (!hs.saida) throw new Error('Headset não encontrado. Ele está conectado?');
   await S.apo.gravar(gerarConfig({ ligado: eq.ligado, ganhos: eq.ganhos, dispositivo: guidDoId(hs.saida.Id) }));
   localStorage.setItem('eq', JSON.stringify(eq));
@@ -980,10 +1022,11 @@ function mostrarApo() {
   const a = $('#apo-aviso');
   if (!hs.apo.instalado) {
     a.innerHTML = '';
-    a.append('O Equalizer APO (grátis, de código aberto) ainda não está instalado. ');
-    const b = document.createElement('button'); b.className = 'link'; b.textContent = 'Abrir a página de download';
-    b.onclick = () => S.abrir('apo-site'); a.append(b, ' — na instalação, marque o fone "USB Audio Device".');
-  } else a.textContent = `Equalizer APO instalado em ${hs.apo.pasta}${hs.apo.incluido ? ' (já ligado ao app).' : '.'}`;
+    a.append('Equalizer APO não instalado. ');
+    const b = document.createElement('button'); b.className = 'link'; b.textContent = 'Baixar';
+    b.title = 'Na instalação, marque "USB Audio Device"';
+    b.onclick = () => S.abrir('apo-site'); a.append(b);
+  } else a.textContent = 'Equalizer APO ativo.';
 }
 
 async function atualizarHeadset() {
@@ -992,7 +1035,7 @@ async function atualizarHeadset() {
   hs.mic = lista.find((d) => d.Tipo === 'entrada' && ehHeadset(d)) || null;
   hs.apo = await S.apo.estado();
   const e = $('#hs-estado');
-  if (hs.saida) { e.textContent = `H510 Zeus conectado (${hs.saida.Nome})${hs.saida.Padrao ? ' — saída padrão' : ''}`; e.className = 'ponto on'; }
+  if (hs.saida) { e.textContent = 'H510 conectado'; e.className = 'ponto on'; }
   else { e.textContent = 'Headset não encontrado'; e.className = 'ponto off'; }
   for (const [d, s, m] of [[hs.saida, 'saida', 'saida'], [hs.mic, 'mic', 'mic']]) {
     $(`#hs-vol-${s}`).disabled = $(`#hs-mudo-${m}`).disabled = !d;
@@ -1047,7 +1090,7 @@ $('#perfil-aplicar').onclick = () => tarefa(async () => {
     Object.assign(eq, p.headset.eq); montarFaixas();
     if (hs.apo.instalado && hs.saida) await aplicarEq();
   }
-  if (!estado.lido) { avisar(`Perfil "${n}": headset aplicado. Conecte e leia o teclado para aplicar o restante.`); return; }
+  if (!estado.lido) { avisar(`Perfil "${n}": só o fone (teclado desconectado).`); return; }
   if (p.luz) await aplicarLuz(p.luz);
   if (p.funcoes) { await aplicarFuncoes(p.funcoes); mostrarFuncoes(); }
   if (p.mural) for (const [k, c] of Object.entries(p.mural)) if (mural.cores[k]) mural.cores[k] = c;
@@ -1080,7 +1123,8 @@ const modoPorId = (id) => todosModos().find((m) => m.id === id) ?? null;
 const modoAtivo = () => localStorage.getItem('modoAtivo');
 const tecladoConfiguravel = () => !!(estado.tr && estado.conexao?.config === 'confirmado');
 const micNaHome = () => localStorage.getItem('micNaHome') === '1';
-const indicadorMic = () => (micNaHome() && hs.mic ? (hs.mic.Mudo ? 'mudo' : 'ativo') : null);
+/** Cor do mic para a Home, ou null (opção desligada, sem mic, ou modo que não mostra — ex.: Filmes, Música). */
+const indicadorMic = (m = modoPorId(modoAtivo())) => (micNaHome() && hs.mic && m?.micNaLuz !== false ? (hs.mic.Mudo ? 'mudo' : 'ativo') : null);
 const rgbHex = (c) => '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
 
 function marcarModo(id, aplicando = false) {
@@ -1122,34 +1166,33 @@ async function aplicarModo(id, { automatico = null } = {}) {
         await S.perfis.salvar('antes-dos-modos', p); localStorage.setItem('backupModos', new Date().toISOString());
         await listarPerfis();
       }
-      const passos = Modos.planejarTeclado(m, estado, { indicador: indicadorMic() });
+      const passos = Modos.planejarTeclado(m, estado, { indicador: indicadorMic(m) });
       const dev = estado.dev;   // se a conexão mudar no meio (ex.: tirou o cabo), para em vez de seguir por outra
       let i = 0;
       for (const p of passos) {
-        if (estado.dev !== dev) throw new Error(`A conexão com o teclado mudou no meio do modo ${m.nome}. Clique no modo de novo: ele continua de onde parou.`);
+        if (estado.dev !== dev) throw new Error(`Conexão mudou. Clique em ${m.nome} de novo.`);
         await enviar(p.cmd); p.depois(estado); progresso(++i, passos.length, `Modo ${m.nome}`);
       }
       if (m.mural) {
         $('#mural-modo').value = m.mural;   // pelo cabo ou pelo receptor, cada um no seu formato
-        if (!mural.transmitindo) await transmitirMural().catch((e) => avisos.push('luz no ritmo da música não iniciou: ' + e.message));
+        if (!mural.transmitindo) await transmitirMural().catch((e) => avisos.push('luz da música não iniciou'));
       }
       mostrarLuz(); mostrarFuncoes(); desenharTeclado();
     } else {
-      avisos.push(bt.presente ? 'teclado no Bluetooth: ligue o cabo ou use o receptor para ajustar o teclado'
-        : 'teclado não conectado: só o fone foi ajustado');
+      avisos.push(bt.presente ? 'teclado no Bluetooth' : 'teclado desconectado');
     }
 
     // ---- Equalizador ----
     if (!hs.saida) avisos.push('fone não encontrado');
-    else if (!hs.apo.instalado) avisos.push('EQ não aplicado: instale o Equalizer APO');
+    else if (!hs.apo.instalado) avisos.push('sem Equalizer APO');
     else {
       eq.ligado = true; eq.ganhos = Modos.ganhosDoModo(m); montarFaixas(); $('#eq-predef').value = m.fone.eq ?? '';
-      await aplicarEq().catch((e) => avisos.push('EQ não aplicado: ' + e.message));
+      await aplicarEq().catch(() => avisos.push('EQ falhou'));
     }
 
     localStorage.setItem('modoAtivo', id); S.modos.ativo(id);
     dicaEspacial(m);
-    avisar(`Modo ${m.nome} aplicado${automatico ? ` (automático: ${automatico})` : ''}.` + (avisos.length ? ` (${avisos.join('; ')})` : ''), false);
+    avisar(`Modo ${m.nome}${automatico ? ' (auto)' : ''}.` + (avisos.length ? ` (${avisos.join('; ')})` : ''), false);
   } finally {
     aplicandoModo = false; marcarModo(modoAtivo());
     if (autoPendente) tarefa(processarAuto);   // programas mudaram enquanto o modo era aplicado
@@ -1228,6 +1271,7 @@ function preencherEditor(m, novo) {
   if (m.fone.ganhos) { s.append(new Option('Curva própria deste modo', '__proprio')); s.dataset.proprio = JSON.stringify(m.fone.ganhos); }
   s.value = m.fone.ganhos ? '__proprio' : m.fone.eq;
   $('#me-mic').checked = !!m.fone.micMudo;
+  $('#me-home').checked = m.micNaLuz !== false;
   $('#me-espacial').value = m.fone.espacial == null ? '' : m.fone.espacial ? '1' : '0';
 }
 function abrirEditor(m) {
@@ -1262,6 +1306,7 @@ function lerEditor() {
     resumo: 'Modo criado por você', grupos, luz, polling: n('#me-polling'),
     funcoes: { bloqueioWin: $('#me-win').checked ? 1 : 0, baixoConsumo: $('#me-economia').checked ? 1 : 0 }, fone,
     ...(tipo === 'musica' ? { mural: 'musica-espectro' } : {}),
+    ...($('#me-home').checked ? {} : { micNaLuz: false }),
   };
 }
 $('#me-cancelar').onclick = () => $('#modo-editor').close();
@@ -1272,7 +1317,7 @@ $('#me-salvar').onclick = () => tarefa(async () => {
   if (i >= 0) meusModos[i] = m; else meusModos.push(m);
   await S.dados.salvar('modos-meus', meusModos);
   $('#modo-editor').close(); montarBarraModos();
-  avisar(`Modo "${m.nome}" salvo. Clique nele na barra para aplicar.`);
+  avisar(`Modo "${m.nome}" salvo.`);
 });
 $('#me-apagar').onclick = () => tarefa(async () => {
   if (!editando || !confirm(`Apagar o modo "${editando.nome}"?`)) return;
@@ -1291,7 +1336,7 @@ async function retomarMuralDoModo() {
   if (!m?.mural || mural.transmitindo || !tecladoConfiguravel()) return false;
   $('#mural-modo').value = m.mural;
   try { await transmitirMural(); return true; }
-  catch (e) { avisar(`Clique em "${m.nome}" na barra Modo para a luz voltar a seguir a música (${e.message}).`, true); return false; }
+  catch (e) { avisar(`Clique em ${m.nome} para retomar a luz.`, true); return false; }
 }
 async function atualizarLuzMic(restaurar = false) {
   if (!restaurar && !micNaHome()) return;
@@ -1311,7 +1356,7 @@ async function atualizarLuzMic(restaurar = false) {
     return;
   }
   if (estado.luz?.efeito !== 0x13) {   // só com cores por tecla dá para pintar a Home
-    if (!restaurar) avisar('A cor do microfone na Home aparece nos modos com cor por tecla (CS2, Imersivo, Padrão, Filmes) e no Música.', false);
+    if (!restaurar && indicadorMic()) avisar('Este efeito não mostra a cor da Home.', false);
     return;
   }
   const m = modoPorId(modoAtivo());
@@ -1330,27 +1375,27 @@ async function atualizarLuzMic(restaurar = false) {
 }
 async function alternarMic() {
   if (!hs.mic) await atualizarHeadset().catch(() => {});
-  if (!hs.mic) throw new Error('Microfone do H510 não encontrado. O fone está conectado?');
+  if (!hs.mic) throw new Error('Microfone não encontrado.');
   const mudo = !hs.mic.Mudo;
   await S.audio.definir(hs.mic.Id, null, mudo);
   hs.mic.Mudo = mudo; $('#hs-mudo-mic').checked = mudo;
   await atualizarLuzMic();
 }
 async function ligarMicNaHome(ligar) {
-  if (!tecladoConfiguravel()) throw new Error('Conecte o teclado pelo cabo ou pelo receptor para gravar a tecla Home.');
+  if (!tecladoConfiguravel()) throw new Error('Conecte pelo cabo ou receptor.');
   if (!estado.lido) await lerTudo();
   if (ligar) {
     await remapear(Modos.TECLA_MIC, [0x00, 0x00, 0x00, 0x73]);   // Home → F24
     localStorage.setItem('micNaHome', '1');
-    if (!(await S.mic.atalho(true))) { localStorage.removeItem('micNaHome'); throw new Error('Não deu para registrar a tecla F24 (outro programa já usa?).'); }
+    if (!(await S.mic.atalho(true))) { localStorage.removeItem('micNaHome'); throw new Error('Tecla F24 em uso por outro programa.'); }
     await atualizarHeadset().catch(() => {});
     await atualizarLuzMic();
-    avisar('Pronto: a tecla Home agora muta o microfone (verde = ativo, vermelho = mudo).');
+    avisar('Home muta o microfone.');
   } else {
     await remapear(Modos.TECLA_MIC, K.codigoOriginal(0, Modos.TECLA_MIC));
     localStorage.removeItem('micNaHome'); await S.mic.atalho(false);
     await atualizarLuzMic(true);
-    avisar('A tecla Home voltou a ser Home.');
+    avisar('Home normal.');
   }
 }
 $('#hs-home-mic').onchange = (ev) => tarefa(async () => {
@@ -1404,7 +1449,7 @@ $('#auto-ligado').onchange = () => tarefa(async () => {
 $('#auto-atualizar').onclick = () => tarefa(listarAbertos);
 $('#btn-config').addEventListener('click', () => tarefa(listarAbertos));
 $('#auto-add').onclick = () => tarefa(async () => {
-  const exe = $('#auto-prog').value; if (!exe) throw new Error('Escolha um programa aberto na lista (abra o jogo antes, se precisar).');
+  const exe = $('#auto-prog').value; if (!exe) throw new Error('Escolha um programa.');
   auto.regras = limparRegras([...auto.regras, { exe, modo: $('#auto-modo').value, quando: $('#auto-quando').value }], new Set(todosModos().map((m) => m.id)));
   await salvarAuto();
 });

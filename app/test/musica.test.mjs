@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { bandas, GanhoAutomatico, quadroMusica, hsv } from '../src/mural/musica.mjs';
-import { TECLAS, LINHAS } from '../src/teclado/teclas.mjs';
+import { TECLAS, posicoesMural } from '../src/teclado/teclas.mjs';
 
 test('faixas: um tom grave acende só as primeiras faixas', () => {
   const freq = new Uint8Array(1024); const taxa = 48000; const hz = 60;
@@ -19,8 +19,7 @@ test('ganho automático normaliza pelo pico recente', () => {
 });
 
 test('espectro: nível cheio acende tudo, zero apaga tudo; pulso usa a cor escolhida', () => {
-  const linha = {}; LINHAS.forEach((l, i) => l.forEach((t) => { if (t.k) linha[t.k] = i; }));
-  const teclas = TECLAS.map((t, i) => ({ k: t.k, coluna: (i % 16), linha: linha[t.k] }));
+  const teclas = posicoesMural();
   const cheio = quadroMusica('espectro', teclas, new Array(16).fill(1), 0);
   assert.ok(Object.values(cheio).every((c) => c.some((v) => v > 0)));
   const vazio = quadroMusica('espectro', teclas, new Array(16).fill(0), 0);

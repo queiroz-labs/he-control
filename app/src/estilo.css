@@ -24,9 +24,10 @@ input[type=number] { width: 90px; }
 .progresso { position: relative; height: 18px; background: var(--painel); border-radius: 9px; margin-bottom: 10px; overflow: hidden; }
 .progresso div { height: 100%; width: 0; background: var(--acento); transition: width .2s; }
 .progresso span { position: absolute; inset: 0; text-align: center; font-size: 12px; }
-.teclado { background: var(--painel); border: 1px solid var(--borda); border-radius: 12px; padding: 14px; display: inline-flex; flex-direction: column; gap: 5px; user-select: none; }
+.teclado { font-size: 12px; background: var(--painel); border: 1px solid var(--borda); border-radius: 12px; position: relative; box-sizing: border-box; user-select: none; }
+.teclado .tecla { position: absolute; }
 .linha { display: flex; gap: 5px; }
-.tecla { --u: 50px; height: 50px; background: var(--tecla); border: 1px solid var(--borda); border-radius: 6px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; font-size: 12px; position: relative; }
+.tecla { --u: 50px; background: var(--tecla); border: 1px solid var(--borda); border-radius: 6px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; font-size: 1em; position: relative; }
 .tecla small { color: var(--suave); font-size: 10px; } .tecla small.rt { color: var(--ok); } .tecla small.mudou { color: var(--acento2); }
 .tecla.sel { border-color: var(--sel); box-shadow: 0 0 0 1px var(--sel) inset; background: #2e2124; }
 .tecla:hover { border-color: #555; }

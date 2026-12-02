@@ -93,7 +93,7 @@ test('EQ de cada modo existe e está dentro de ±12 dB', () => {
 
 // ---------- Luz do microfone na Home ----------
 test('Home mostra o microfone por cima das cores de qualquer modo com cores', () => {
-  for (const modo of M.MODOS.filter((m) => m.luz.tipo === 'cores')) {
+  for (const modo of M.MODOS.filter((m) => m.luz.tipo === 'cores' && m.micNaLuz !== false)) {
     assert.deepEqual(M.coresDoModo(modo, 'ativo')[M.TECLA_MIC], [0, 255, 0], modo.id);
     assert.deepEqual(M.coresDoModo(modo, 'mudo')[M.TECLA_MIC], [255, 0, 0], modo.id);
     const e = aplicar(modo, tecladoLido());
@@ -129,4 +129,15 @@ test('modo do usuário: cópia do CS2 com outro acionamento; valores fora do lim
   assert.throws(() => M.validarModo({ ...meu, polling: 3000 }), /taxa/);
   const eqProprio = M.validarModo({ ...meu, fone: { ganhos: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], micMudo: true } });
   assert.deepEqual(M.ganhosDoModo(eqProprio), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+});
+
+test('Filmes e Música não pintam a Home com a cor do microfone; os outros pintam', () => {
+  assert.equal(M.porId.filmes.micNaLuz, false);
+  assert.equal(M.porId.musica.micNaLuz, false);
+  const filmes = M.coresDoModo(M.porId.filmes, 'mudo');
+  assert.deepEqual(filmes[M.TECLA_MIC], filmes[0x1e]);              // Home com a cor do modo (âmbar)
+  assert.deepEqual(M.coresDoModo(M.porId.cs2, 'mudo')[M.TECLA_MIC], [255, 0, 0]);
+  const meu = M.validarModo({ ...M.copiarModo(M.porId.cs2, 'meu-x', 'Meu'), micNaLuz: false });
+  assert.equal(meu.micNaLuz, false);
+  assert.equal(M.validarModo(M.copiarModo(M.porId.cs2, 'meu-y', 'Meu 2')).micNaLuz, undefined);
 });

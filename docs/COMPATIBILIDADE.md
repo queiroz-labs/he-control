@@ -83,3 +83,9 @@ Para quem quiser trazer um modelo novo:
 - **Firmware diferente com o mesmo comando:** um mesmo byte pode significar outra coisa em outro modelo. Por isso as gravações nunca são liberadas por semelhança, só por captura.
 - **Marca registrada:** o projeto não usa logotipos nem arte da Redragon, e o README deixa claro que não é um produto oficial.
 - **Sem acesso aos teclados:** o avanço depende de voluntários. O modo de reconhecimento e o kit de contribuição existem para reduzir esse trabalho.
+
+## Situação (versão 0.11)
+
+- **Catálogo:** todos os modelos do driver web oficial estão em `app/src/teclado/modelos.json`, com 64 identificadores. Ele é gerado por `ferramentas/modelos-do-site.mjs` a partir dos arquivos do site, desembaralhados com `ferramentas/desofuscar-modelos.mjs`.
+- **Reconhecimento:** o app pergunta o modelo ao teclado com o comando `82 01`. O seu K767-WL-M(PT) responde `0x12000000001f`.
+- **Testado:** só o K767-WL-M(PT). Os outros modelos ficam liberados, com confirmação no primeiro envio de cada comando.
