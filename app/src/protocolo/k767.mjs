@@ -55,6 +55,7 @@ export function mensagem(cmd, p1, p2, dados = [], { nPag = 1, pag = 0 } = {}) {
 const u16 = (v) => [(v >> 8) & 0xff, v & 0xff];
 const ler16 = (m, i) => (m[i] << 8) | m[i + 1];
 const dadosDe = (r) => r.subarray(7, 7 + r[6]);
+const emBlocos = (r, n) => { const d = dadosDe(r), l = []; for (let i = 0; i + n <= d.length; i += n) l.push(d.subarray(i, i + n)); return l; };
 
 function exigir(cond, texto) { if (!cond) throw new Error('Bloqueado pela lista de permitidos: ' + texto); }
 const inteiro = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
@@ -158,14 +159,29 @@ export const lerPerfil    = () => ({ tipo: 'ler-perfil', msg: mensagem(0x90, 0, 
 /** Modelo do teclado ("UUID", como o site faz ao conectar): 82 01 + 6 bytes zerados (captura-01). */
 export const lerModelo   = () => ({ tipo: 'ler-modelo', msg: mensagem(0x82, 0x01, 0, [0, 0, 0, 0, 0, 0]) });
 export const lerPolling   = () => ({ tipo: 'ler-funcao', msg: mensagem(0x84, 0x17, 0) });
+// Páginas: o K767 (81 teclas) usa até 12; teclados completos do site (até 108 teclas) chegam a 16.
+const MAX_PAGINAS = 20;
+/**
+ * Leituras em bloco, como o site faz ao conectar (captura-01): várias teclas por página, na ordem do site.
+ * Mesmo comando e mesma resposta por tecla das leituras de uma tecla só — só que repetida para cada tecla.
+ * Teclas por página como o site: função 9 (83), acionamento 11 (93), Rapid Trigger 7 (99).
+ */
+const pagina = (teclas, max, pag, nPag, nome) => {
+  exigir(teclas.length >= 1 && teclas.length <= max && inteiro(nPag, 1, MAX_PAGINAS) && inteiro(pag, 0, nPag - 1), `página de ${nome}`);
+  return teclas.flatMap((k) => u16(chave(k)));
+};
+export const POR_PAGINA = { tecla: 9, atuacao: 11, rapid: 7 };
+export const lerTeclasPagina = (camada, teclas, pag, nPag) => ({ tipo: 'ler-tecla', msg: mensagem(0x83, camadaOk(camada), 0, pagina(teclas, 9, pag, nPag, 'teclas'), { nPag, pag }) });
+export const lerAtuacoes = (teclas, pag, nPag) => ({ tipo: 'ler-atuacao', msg: mensagem(0x93, 0, 0, pagina(teclas, 11, pag, nPag, 'acionamento'), { nPag, pag }) });
+export const lerRapids = (teclas, pag, nPag) => ({ tipo: 'ler-rapid', msg: mensagem(0x99, 0, 0, pagina(teclas, 7, pag, nPag, 'Rapid Trigger'), { nPag, pag }) });
 /** Leitura em bloco (como o site): até 7 teclas por página, nPag páginas. */
 export function lerZonasMortas(teclas, pag, nPag) {
-  exigir(teclas.length >= 1 && teclas.length <= 7 && inteiro(nPag, 1, 12) && inteiro(pag, 0, nPag - 1), 'página de zona morta');
+  exigir(teclas.length >= 1 && teclas.length <= 7 && inteiro(nPag, 1, MAX_PAGINAS) && inteiro(pag, 0, nPag - 1), 'página de zona morta');
   return { tipo: 'ler-zona-morta', msg: mensagem(0x96, 0, 0, teclas.flatMap((k) => u16(chave(k))), { nPag, pag }) };
 }
 /** Cores do Modo personalizado: até 11 teclas por página. */
 export function lerCores(teclas, pag, nPag) {
-  exigir(teclas.length >= 1 && teclas.length <= 11 && inteiro(nPag, 1, 8) && inteiro(pag, 0, nPag - 1), 'página de cores');
+  exigir(teclas.length >= 1 && teclas.length <= 11 && inteiro(nPag, 1, MAX_PAGINAS) && inteiro(pag, 0, nPag - 1), 'página de cores');
   return { tipo: 'ler-cores', msg: mensagem(0x86, 0, 0, teclas.flatMap((k) => u16(chave(k))), { nPag, pag }) };
 }
 
@@ -251,6 +267,10 @@ export const interpretar = {
   atuacao: (r) => { const d = dadosDe(r); return { tecla: ler16(d, 0), passos: ler16(d, 2) }; },
   rapid: (r) => { const d = dadosDe(r); return { tecla: ler16(d, 0), ligado: d[2] === 1, pressionar: ler16(d, 3), soltar: ler16(d, 5) }; },
   tecla: (r) => { const d = dadosDe(r); return { tecla: ler16(d, 0), codigo: Array.from(d.subarray(2, 6)) }; },
+  /** Respostas em página: a mesma resposta de uma tecla, repetida (5, 8 e 6 bytes por tecla) */
+  atuacoes: (r) => emBlocos(r, 5).map((d) => ({ tecla: ler16(d, 0), passos: ler16(d, 2) })),
+  rapids: (r) => emBlocos(r, 8).map((d) => ({ tecla: ler16(d, 0), ligado: d[2] === 1, pressionar: ler16(d, 3), soltar: ler16(d, 5) })),
+  teclas: (r) => emBlocos(r, 6).map((d) => ({ tecla: ler16(d, 0), codigo: Array.from(d.subarray(2, 6)) })),
   avancadas: (r) => { const d = dadosDe(r); const l = []; for (let i = 0; i + 1 < d.length; i += 2) l.push(ler16(d, i)); return l; },
   /** resposta de 92 + tecla: tipo no byte 3 */
   avancada: (r) => {
@@ -378,7 +398,7 @@ export function gravarZonaMorta(k, superior, inferior, ligado) {
 // ---------- Cores do Modo personalizado (comando 06) — captura-B-E marcas L8–L10 ----------
 /** lista: [{ tecla, cor: [r,g,b] }] (até 11 por página) */
 export function gravarCores(lista, pag = 0, nPag = 1) {
-  exigir(Array.isArray(lista) && lista.length >= 1 && lista.length <= 11 && inteiro(nPag, 1, 8) && inteiro(pag, 0, nPag - 1), 'página de cores');
+  exigir(Array.isArray(lista) && lista.length >= 1 && lista.length <= 11 && inteiro(nPag, 1, MAX_PAGINAS) && inteiro(pag, 0, nPag - 1), 'página de cores');
   const dados = lista.flatMap(({ tecla, cor }) => {
     exigir(cor.length === 3 && cor.every((c) => inteiro(c, 0, 255)), 'cor');
     return [...u16(chave(tecla)), ...cor];

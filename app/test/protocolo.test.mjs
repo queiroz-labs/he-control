@@ -244,3 +244,37 @@ test('transporte completo contra um teclado simulado com os bytes da captura', a
   assert.equal(enviados.length, 10); // 5 quadros + 5 ACKs
   assert.equal(hex(montarAck(bytes('66 05 81 0e 04 01 00 01 00 07 0f 07 ff 00 00 0d 01 00 2a'))), '66 05 81 00 ec 00 00 00 00 00 00 00 00 00 00 00 00 00 00');
 });
+
+// ---------- Leitura em páginas, como o site ao conectar (captura-01) ----------
+import { paginas } from '../src/teclado/camadas.mjs';
+test('leitura em páginas: pedidos 83 (3 camadas), 93 e 99 idênticos aos que o site mandou', () => {
+  const doSite = mensagensDoPC(carregar('captura-01-leitura-inicial.json')).map((x) => hex(x.msg));
+  const confere = (nome, cmds) => {
+    for (const c of cmds) assert.ok(doSite.includes(hex(c.msg)), `${nome}: ${hex(c.msg.subarray(0, 12))} não está na captura`);
+  };
+  const pag = (n, f) => paginas(n).map((ks, i, t) => f(ks, i, t.length));
+  confere('função camada 0', pag(K.POR_PAGINA.tecla, (ks, i, n) => K.lerTeclasPagina(0, ks, i, n)));
+  confere('função camada Fn', pag(K.POR_PAGINA.tecla, (ks, i, n) => K.lerTeclasPagina(1, ks, i, n)));
+  confere('função camada Fn1', pag(K.POR_PAGINA.tecla, (ks, i, n) => K.lerTeclasPagina(2, ks, i, n)));
+  confere('acionamento', pag(K.POR_PAGINA.atuacao, (ks, i, n) => K.lerAtuacoes(ks, i, n)));
+  confere('Rapid Trigger', pag(K.POR_PAGINA.rapid, (ks, i, n) => K.lerRapids(ks, i, n)));
+});
+
+test('leitura em páginas: respostas capturadas viram uma entrada por tecla', () => {
+  const resp = (cmd, len, dados) => { const r = new Uint8Array(64); r.set([0x09, cmd, 0, 0, 9, 0, len, ...dados]); return r; };
+  // primeira página de cada resposta na captura-01
+  const t = K.interpretar.teclas(resp(0x83, 54, bytes('00 01 00 00 00 29 00 02 00 00 00 3a 00 03 00 00 00 3b 00 04 00 00 00 3c 00 05 00 00 00 3d 00 06 00 00 00 3e 00 07 00 00 00 3f 00 08 00 00 00 40 00 09 00 00 00 41')));
+  assert.equal(t.length, 9); assert.deepEqual(t[0], { tecla: 1, codigo: [0, 0, 0, 0x29] });   // Esc
+  const a = K.interpretar.atuacoes(resp(0x93, 55, bytes('00 01 00 c8 00 00 02 00 c8 00 00 03 00 c8 00 00 04 00 c8 00 00 05 00 c8 00 00 06 00 c8 00 00 07 00 c8 00 00 08 00 c8 00 00 09 00 c8 00 00 0a 00 c8 00 00 0b 00 c8 00')));
+  assert.equal(a.length, 11); assert.deepEqual(a[10], { tecla: 0x0b, passos: 200 });            // 1,0 mm
+  const r = K.interpretar.rapids(resp(0x99, 56, bytes('00 01 00 00 00 00 00 00 00 02 00 00 00 00 00 00 00 03 00 00 00 00 00 00 00 04 00 00 00 00 00 00 00 05 00 00 00 00 00 00 00 06 00 00 00 00 00 00 00 07 00 00 00 00 00 00')));
+  assert.equal(r.length, 7); assert.deepEqual(r[6], { tecla: 7, ligado: false, pressionar: 0, soltar: 0 });
+});
+
+test('páginas para teclados grandes (até 108 teclas) passam na validação', () => {
+  const ks = Array.from({ length: 7 }, (_, i) => i + 1);
+  assert.doesNotThrow(() => K.lerZonasMortas(ks, 15, 16));
+  assert.doesNotThrow(() => K.lerCores(ks, 9, 10));
+  assert.doesNotThrow(() => K.gravarCores(ks.map((k) => ({ tecla: k, cor: [1, 2, 3] })), 9, 10));
+  assert.throws(() => K.lerAtuacoes(Array.from({ length: 12 }, (_, i) => i + 1), 0, 1), /página/);   // 12 > 11 por página
+});

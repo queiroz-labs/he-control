@@ -63,10 +63,13 @@ export function mensagemValida(msg) {
 const atraso = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class Transporte {
-  constructor(dev, { tempoLimiteMs = 1500, aoRegistrar = null, aoMensagemEspontanea = null } = {}) {
+  // tempoAckMs: espera pela confirmação de CADA quadro. Medido em 57.738 confirmações (02/12): mediana 4 ms,
+  // 99,9% até 20 ms, gravações até 31 ms. Com 250 ms, um quadro perdido no rádio custa ~0,25 s em vez de 1,5 s.
+  constructor(dev, { tempoLimiteMs = 1500, tempoAckMs = 250, aoRegistrar = null, aoMensagemEspontanea = null } = {}) {
     this.dev = dev;
     this.seq = 1;                    // o site começa em 1 a cada sessão
     this.tempoLimiteMs = tempoLimiteMs;
+    this.tempoAckMs = tempoAckMs;
     this.aoRegistrar = aoRegistrar;
     this.aoMensagemEspontanea = aoMensagemEspontanea;
     this.fila = Promise.resolve();   // uma troca por vez
@@ -123,7 +126,8 @@ export class Transporte {
     const e = this.esperaResposta;
     // Leitura por tecla: a tecla vem no início dos dados; no SOCD (92, tipo 04) vem depois do byte 02.
     const daTecla = (i) => msg[i] === e.chave[0] && msg[i + 1] === e.chave[1];
-    if (e && msg[1] === e.cmd && msg[2] === e.p1 && (!e.chave || daTecla(7) || (msg[1] === 0x92 && msg[3] === 0x04 && (daTecla(8) || daTecla(10))))) {
+    // em página, a resposta tem que ser da MESMA página (uma resposta antiga de outra página não serve)
+    if (e && msg[1] === e.cmd && msg[2] === e.p1 && (e.pag == null || msg[5] === e.pag) && (!e.chave || daTecla(7) || (msg[1] === 0x92 && msg[3] === 0x04 && (daTecla(8) || daTecla(10))))) {
       this.esperaResposta = null; e.ok(msg); return;
     }
     if (this.aoMensagemEspontanea && (msg[1] & 0x80)) { this.aoMensagemEspontanea(msg); return; }
@@ -132,7 +136,7 @@ export class Transporte {
 
   _esperar(campo, dados) {
     return new Promise((ok, erro) => {
-      const t = setTimeout(() => { if (this[campo] === obj) this[campo] = null; erro(new Error('O teclado não respondeu a tempo.')); }, this.tempoLimiteMs);
+      const t = setTimeout(() => { if (this[campo] === obj) this[campo] = null; erro(new Error('O teclado não respondeu a tempo.')); }, this.tempoAckMs);
       const obj = { ...dados, ok: (v) => { clearTimeout(t); ok(v); } };
       this[campo] = obj;
     });
@@ -159,7 +163,7 @@ export class Transporte {
   /** Prepara a espera da resposta de `msg` (registrada antes de enviar: ela pode chegar muito rápido). */
   _prepararResposta(msg, aoReceber) {
     const leituraPorTecla = (msg[1] & 0x80) && msg[6] === 2;
-    const obj = { cmd: msg[1], p1: msg[2], chave: leituraPorTecla ? [msg[7], msg[8]] : null, ok: aoReceber };
+    const obj = { cmd: msg[1], p1: msg[2], pag: msg[4] > 1 ? msg[5] : null, chave: leituraPorTecla ? [msg[7], msg[8]] : null, ok: aoReceber };
     this.esperaResposta = obj;
     return obj;
   }
@@ -168,7 +172,7 @@ export class Transporte {
     const leituraPorTecla = (msg[1] & 0x80) && msg[6] === 2;
     // A resposta é registrada antes de enviar (ela pode chegar logo após o último ACK).
     let recebida = null, avisar = null;
-    const obj = { cmd: msg[1], p1: msg[2], chave: leituraPorTecla ? [msg[7], msg[8]] : null,
+    const obj = { cmd: msg[1], p1: msg[2], pag: msg[4] > 1 ? msg[5] : null, chave: leituraPorTecla ? [msg[7], msg[8]] : null,
       ok: (v) => { recebida = v; if (avisar) avisar(v); } };
     this.esperaResposta = obj;
     try {

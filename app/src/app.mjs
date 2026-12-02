@@ -208,9 +208,13 @@ async function guardarOriginais() {
   const m = estado.modelo; if (!m || m.desconhecido || m.uuid === UUID_K767) return;
   const todos = (await S.dados.ler('originais')) ?? {};
   if (todos[m.uuid]) return;
-  todos[m.uuid] = { 0: Object.fromEntries(Object.entries(estado.teclas).filter(([, t]) => t.codigo).map(([k, t]) => [k, t.codigo])) };
+  todos[m.uuid] = {
+    0: Object.fromEntries(Object.entries(estado.teclas).filter(([, t]) => t.codigo).map(([k, t]) => [k, t.codigo])),
+    1: await lerCamadaEmPaginas(1).catch(() => ({})),
+    2: await lerCamadaEmPaginas(2).catch(() => ({})),
+  };
   await S.dados.salvar('originais', todos);
-  Object.assign(CAMADAS_ORIGINAIS[0], todos[m.uuid][0]);
+  for (const c of [0, 1, 2]) Object.assign(CAMADAS_ORIGINAIS[c], todos[m.uuid][c]);
 }
 /** Conecta sozinho ao melhor modo presente (cabo → 2.4G → Bluetooth), ao abrir o app ou ao plugar. Não grava nada. */
 async function conectarSozinho({ evitar = null } = {}) {
@@ -315,17 +319,44 @@ function progresso(feito, total, texto) {
   p.querySelector('span').textContent = `${texto} ${feito}/${total}`;
 }
 
+/**
+ * Acionamento, Rapid Trigger e função (camada normal) de todas as teclas, em páginas como o site:
+ * ~30 pedidos em vez de 3 por tecla (receptor: de ~15 s para ~3 s). Tecla que faltar é lida sozinha.
+ */
+async function lerTeclasEmPaginas() {
+  const novo = Object.fromEntries(TECLAS.map((t) => [t.k, {}]));
+  const etapas = [
+    [K.POR_PAGINA.atuacao, K.lerAtuacoes, 'atuacoes', (x, t) => { t.atuacao = x.passos; }],
+    [K.POR_PAGINA.rapid, K.lerRapids, 'rapids', (x, t) => { t.rapid = { ligado: x.ligado, pressionar: x.pressionar, soltar: x.soltar }; }],
+    [K.POR_PAGINA.tecla, (ks, i, n) => K.lerTeclasPagina(0, ks, i, n), 'teclas', (x, t) => { t.codigo = x.codigo; }],
+  ];
+  const total = etapas.reduce((s, [n]) => s + paginas(n).length, 0); let feito = 0;
+  for (const [porPag, ler, interp, guardar] of etapas) {
+    const pgs = paginas(porPag);
+    for (const [i, ks] of pgs.entries()) {
+      for (const x of K.interpretar[interp](await enviar(ler(ks, i, pgs.length)))) if (novo[x.tecla]) guardar(x, novo[x.tecla]);
+      progresso(++feito, total, 'Lendo teclas');
+    }
+  }
+  for (const t of TECLAS) {   // resposta incompleta: lê só a tecla que faltou
+    const v = novo[t.k];
+    if (v.atuacao == null) v.atuacao = K.interpretar.atuacao(await enviar(K.lerAtuacao(t.k))).passos;
+    if (!v.rapid) { const r = K.interpretar.rapid(await enviar(K.lerRapid(t.k))); v.rapid = { ligado: r.ligado, pressionar: r.pressionar, soltar: r.soltar }; }
+    if (!v.codigo) v.codigo = K.interpretar.tecla(await enviar(K.lerTecla(0, t.k))).codigo;
+  }
+  return novo;
+}
+/** Camada Fn ou Fn1 inteira em páginas: { tecla: código } */
+async function lerCamadaEmPaginas(camada) {
+  const pgs = paginas(K.POR_PAGINA.tecla), out = {};
+  for (const [i, ks] of pgs.entries()) for (const x of K.interpretar.teclas(await enviar(K.lerTeclasPagina(camada, ks, i, pgs.length)))) out[x.tecla] = x.codigo;
+  return out;
+}
 async function lerTudo() {
   receberBateria(await enviar(K.lerBateria()));
   estado.luz = K.interpretar.luz(await enviar(K.lerLuz()));
   mostrarLuz();
-  const total = TECLAS.length * 3; let n = 0;
-  for (const t of TECLAS) {
-    const at = K.interpretar.atuacao(await enviar(K.lerAtuacao(t.k))); progresso(++n, total, 'Lendo teclas');
-    const rt = K.interpretar.rapid(await enviar(K.lerRapid(t.k))); progresso(++n, total, 'Lendo teclas');
-    const tc = K.interpretar.tecla(await enviar(K.lerTecla(0, t.k))); progresso(++n, total, 'Lendo teclas');
-    estado.teclas[t.k] = { atuacao: at.passos, rapid: { ligado: rt.ligado, pressionar: rt.pressionar, soltar: rt.soltar }, codigo: tc.codigo };
-  }
+  estado.teclas = await lerTeclasEmPaginas();
   const pz = paginas(7);
   for (const [i, ks] of pz.entries()) {
     for (const z of K.interpretar.zonasMortas(await enviar(K.lerZonasMortas(ks, i, pz.length))))

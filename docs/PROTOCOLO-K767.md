@@ -210,3 +210,15 @@ Lista completa em `capturas/mapa-teclas.json`. Exemplos: Esc `0x01`, F1–F12 `0
 - Dead Zone.
 - DKS com mais de uma ação, para entender o resto do registro.
 - Troca de perfil onboard.
+
+## Leitura em páginas (como o site ao conectar — captura-01)
+
+Os mesmos comandos de leitura de uma tecla aceitam várias teclas por página. As teclas vão na ordem do site (`paginas(n)`), com `nPag` e `pag` no cabeçalho. A resposta é a resposta de uma tecla, repetida para cada tecla da página.
+
+| Comando | Lê | Teclas por página | Bytes por tecla na resposta |
+|---|---|---|---|
+| `83 CAM` | função da tecla (camada 0, 1 ou 2) | 9 | 6: tecla(2) + código(4) |
+| `93 00` | acionamento | 11 | 5: tecla(2) + passos(2) + 00 |
+| `99 00` | Rapid Trigger | 7 | 8: tecla(2) + ligado + pressionar(2) + soltar(2) + 00 |
+
+**Resultado no K767 pelo receptor:** a leitura completa caiu de cerca de 25 s (3 pedidos por tecla) para **3,8 s**, com o resultado idêntico, conferido em 1.147 valores.
