@@ -156,7 +156,7 @@ async function abrirTeclado(dev) {
     // reconhecido, mas o app ainda não sabe configurar por este modo: não abre nem envia nada
     mostrarEstado(textoConectado(), true);
     $('#btn-ler').disabled = true; $('#btn-conectar').textContent = 'Reconectar';
-    $('#bateria').textContent = `Configuração via ${estado.conexao.nome} ainda não disponível · use o receptor 2.4G`;
+    $('#bateria').textContent = 'Sem configuração por aqui';
     S.bandejaStatus(`${estado.conexao.nome} · sem configuração`);
     registrar(`CONEXAO ${estado.conexao.modo} ${dev.vendorId.toString(16)}:${dev.productId.toString(16)} (só reconhecido)`, new Uint8Array(0));
     return;
@@ -177,8 +177,14 @@ async function abrirTeclado(dev) {
 /** Pergunta o modelo ao teclado (82 01, como o site) e troca layout, ordem de página e padrões. */
 async function reconhecerModelo() {
   let uuid = null;
-  try { uuid = K.interpretar.modelo(await enviar(K.lerModelo())); } catch (e) { registrar('MODELO ' + e.message, new Uint8Array(0)); }
-  const m = uuid ? resolverModelo(uuid) : null;
+  try { uuid = K.interpretar.modelo(await enviar(K.lerModelo())); }
+  catch (e) {
+    // sem resposta (teclado desligado, dormindo ou no Bluetooth): mantém o modelo atual e tenta de novo quando responder
+    registrar('MODELO sem resposta: ' + e.message, new Uint8Array(0));
+    estado.modeloPendente = e.message !== 'Envio cancelado.'; return;   // cancelou a confirmação: não pergunta de novo
+  }
+  estado.modeloPendente = false;
+  const m = resolverModelo(uuid);
   const antes = estado.modelo?.uuid;
   if (m) {
     const originais = (await S.dados.ler('originais'))?.[uuid] ?? null;
@@ -259,6 +265,7 @@ function mostrarBateria(texto) {
 function receberBateria(resp) {
   if (estado.conexao) { mostrarEstado(textoConectado(), true); $('#btn-ler').disabled = false; }   // respondeu: este é o modo ativo
   bateria.falhas = 0; bateria.trocou = false; bateria.respondeu = true; bt.presente = false;
+  if (estado.modeloPendente) tarefa(reconhecerModelo);   // o teclado acordou: agora dá para saber o modelo
   const carregando = K.interpretar.carregando(resp);
   mostrarBateria(`Bateria: ${K.interpretar.bateria(resp)}%` + (carregando ? ' ⚡ carregando' : ''));
 }
@@ -778,6 +785,7 @@ $('#mural-limpar').onclick = () => { for (const t of TECLAS) mural.cores[t.k] = 
 // Coluna/fileira de cada tecla pelo layout do modelo (o Mural e o modo música valem para qualquer tamanho)
 let TECLAS_MUSICA = posicoesMural();
 const colunaDe = (k) => TECLAS_MUSICA.find((t) => t.k === k)?.coluna ?? 0;
+function hsvRgb(h, s, v) { const f = (n) => { const k = (n + h * 6) % 6; return Math.round(255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1)))); }; return [f(5), f(3), f(1)]; }
 const audio = { stream: null, ctx: null, an: null, buf: null, ganho: new GanhoAutomatico() };
 async function iniciarAudio() {
   if (audio.an) return;
@@ -1376,8 +1384,7 @@ async function atualizarLuzMic(restaurar = false) {
 async function alternarMic() {
   if (!hs.mic) await atualizarHeadset().catch(() => {});
   if (!hs.mic) throw new Error('Microfone não encontrado.');
-  const mudo = !hs.mic.Mudo;
-  await S.audio.definir(hs.mic.Id, null, mudo);
+  const mudo = await S.audio.alternarMudo(hs.mic.Id);   // o Windows lê e inverte: não erra se mudaram o mudo por fora
   hs.mic.Mudo = mudo; $('#hs-mudo-mic').checked = mudo;
   await atualizarLuzMic();
 }

@@ -81,6 +81,12 @@ namespace HeControlAudio {
       if (volume >= 0) v.SetMasterVolumeLevelScalar(Math.Min(100, volume) / 100f, ref g);
       if (mudo >= 0) v.SetMute(mudo == 1, ref g);
     }
+    /// Inverte o mudo lendo o estado do próprio Windows (não o que o app achava) e devolve o novo estado.
+    public static bool Alternar(string id) {
+      IMMDevice d; Marshal.ThrowExceptionForHR(En().GetDevice(id, out d));
+      var v = Vol(d); Guid g = Guid.Empty; bool m; v.GetMute(out m);
+      v.SetMute(!m, ref g); return !m;
+    }
   }
 }
 '@
@@ -93,5 +99,6 @@ switch ($acao) {
     $m = if ($mudo -eq 'nada') { -1 } else { [int]$mudo }
     [HeControlAudio.Audio]::Definir($id, $v, $m); 'ok'
   }
+  'alternar' { if ([HeControlAudio.Audio]::Alternar($id)) { 'mudo' } else { 'ativo' } }
   default { throw "ação desconhecida: $acao" }
 }

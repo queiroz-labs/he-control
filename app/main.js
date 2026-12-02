@@ -54,6 +54,10 @@ function registrarIPC() {
         try { ok(e ? { presente: false } : JSON.parse(out.trim())); } catch { ok({ presente: false }); }
       });
   }));
+  ipcMain.handle('audio:alternarMudo', async (_e, id) => {
+    if (!/^\{[\d.]+\}\.\{[0-9a-fA-F-]{36}\}$/.test(id)) throw new Error('id de dispositivo inválido');
+    return (await ps(['alternar', id])) === 'mudo';
+  });
   ipcMain.handle('audio:definir', async (_e, id, volume, mudo) => {
     if (!/^\{[\d.]+\}\.\{[0-9a-fA-F-]{36}\}$/.test(id)) throw new Error('id de dispositivo inválido');
     return ps(['definir', id, volume == null ? 'nada' : String(Math.max(0, Math.min(100, Math.round(volume)))), mudo == null ? 'nada' : (mudo ? '1' : '0')]);

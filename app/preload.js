@@ -14,6 +14,7 @@ contextBridge.exposeInMainWorld('sistema', {
   audio: {
     listar: () => ipcRenderer.invoke('audio:listar'),
     definir: (id, volume, mudo) => ipcRenderer.invoke('audio:definir', id, volume, mudo),
+    alternarMudo: (id) => ipcRenderer.invoke('audio:alternarMudo', id),   // devolve true se ficou mudo
   },
   apo: {
     estado: () => ipcRenderer.invoke('apo:estado'),
