@@ -63,22 +63,26 @@ function registrarIPC() {
     for (const p of [path.join(process.env.ProgramFiles || 'C:\\Program Files', 'EqualizerAPO')]) if (fs.existsSync(path.join(p, 'config'))) return p;
     return null;
   };
+  // Um só nome para o arquivo do app: antes o teste procurava "redragon-controle.txt" mas gravava "he-control.txt",
+  // e cada gravação acrescentava outro "Include:" no config.txt.
+  const ARQ_APO = 'he-control.txt';
+  const temInclude = (txt) => new RegExp(`^\\s*Include:\\s*${ARQ_APO.replace('.', '\\.')}\\s*$`, 'mi').test(txt);
   ipcMain.handle('apo:estado', () => {
     const p = pastaApo(); if (!p) return { instalado: false };
     const cfg = path.join(p, 'config', 'config.txt');
     const txt = fs.existsSync(cfg) ? fs.readFileSync(cfg, 'utf8') : '';
-    return { instalado: true, pasta: p, incluido: /^\s*Include:\s*redragon-controle\.txt\s*$/mi.test(txt) };
+    return { instalado: true, pasta: p, incluido: temInclude(txt) };
   });
   ipcMain.handle('apo:gravar', (_e, texto) => {
     const p = pastaApo(); if (!p) throw new Error('Equalizer APO não está instalado.');
     if (typeof texto !== 'string' || texto.length > 4000 || !texto.startsWith('# Gerado pelo HE Control')) throw new Error('configuração inválida');
     const dir = path.join(p, 'config');
-    fs.writeFileSync(path.join(dir, 'he-control.txt'), texto, 'utf8');
+    fs.writeFileSync(path.join(dir, ARQ_APO), texto, 'utf8');
     const cfg = path.join(dir, 'config.txt');
     const atual = fs.existsSync(cfg) ? fs.readFileSync(cfg, 'utf8') : '';
-    if (!/^\s*Include:\s*redragon-controle\.txt\s*$/mi.test(atual)) {
+    if (!temInclude(atual)) {
       if (atual && !fs.existsSync(cfg + '.antes-redragon')) fs.writeFileSync(cfg + '.antes-redragon', atual, 'utf8');   // backup único
-      fs.appendFileSync(cfg, `${atual && !atual.endsWith('\n') ? '\r\n' : ''}Include: he-control.txt\r\n`, 'utf8');
+      fs.appendFileSync(cfg, `${atual && !atual.endsWith('\n') ? '\r\n' : ''}Include: ${ARQ_APO}\r\n`, 'utf8');
     }
     return true;
   });
@@ -102,7 +106,17 @@ function registrarIPC() {
     for (let i = 0; i < 3; i++) if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0);
     return false;
   };
-  ipcMain.handle('bandeja:status', (_e, texto) => bandeja?.setToolTip(texto ? `HE Control\n${String(texto).slice(0, 80)}` : 'HE Control'));
+  const nomeModo = () => modos.lista.find((m) => m.id === modos.ativo)?.nome;
+  let textoBandeja = '';
+  const dicaBandeja = () => bandeja?.setToolTip(['HE Control' + (nomeModo() ? ` · Modo ${nomeModo()}` : ''), textoBandeja].filter(Boolean).join('\n').slice(0, 120));
+  ipcMain.handle('bandeja:status', (_e, texto) => { textoBandeja = String(texto ?? '').slice(0, 80); dicaBandeja(); });
+  ipcMain.handle('modos:registrar', (_e, lista) => {
+    modos.lista = (Array.isArray(lista) ? lista : []).slice(0, 12)
+      .filter((m) => /^[a-z0-9-]{1,20}$/.test(m?.id)).map((m) => ({ id: m.id, nome: String(m.nome).slice(0, 40) }));
+    menuBandeja();
+  });
+  ipcMain.handle('modos:ativo', (_e, id) => { modos.ativo = modos.lista.some((m) => m.id === id) ? id : null; menuBandeja(); dicaBandeja(); });
+  ipcMain.handle('janela:mostrar', () => mostrarJanela());
   ipcMain.handle('app:versao', () => app.getVersion());
   ipcMain.handle('atualizacao:verificar', () => new Promise((ok, erro) => {
     const req = https.get({
@@ -148,15 +162,26 @@ function mostrarJanela() {
   if (janela.isMinimized()) janela.restore();
   janela.show(); janela.focus();
 }
+// Modos prontos no menu da bandeja: a página registra a lista e diz qual está ativo.
+const modos = { lista: [], ativo: null };
+function menuBandeja() {
+  if (!bandeja) return;
+  const itens = modos.lista.map((m) => ({
+    label: m.nome, type: 'radio', checked: m.id === modos.ativo,
+    click: () => janela?.webContents.send('modo:aplicar', m.id),
+  }));
+  bandeja.setContextMenu(Menu.buildFromTemplate([
+    { label: 'Abrir HE Control', click: mostrarJanela },
+    ...(itens.length ? [{ type: 'separator' }, { label: 'Modo', submenu: itens }] : []),
+    { type: 'separator' },
+    { label: 'Sair', click: () => app.quit() },
+  ]));
+}
 function criarBandeja() {
   const icone = nativeImage.createFromPath(path.join(PASTA_SRC, 'icone.png')).resize({ width: 32, height: 32, quality: 'best' });
   bandeja = new Tray(icone);
   bandeja.setToolTip('HE Control');
-  bandeja.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Abrir HE Control', click: mostrarJanela },
-    { type: 'separator' },
-    { label: 'Sair', click: () => app.quit() },
-  ]));
+  menuBandeja();
   bandeja.on('click', mostrarJanela);
 }
 

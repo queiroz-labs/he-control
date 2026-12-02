@@ -57,6 +57,8 @@ test('gravação só onde foi conferida; leitura em so-leitura', () => {
 
 // ---------- Transporte pelo cabo (modo "Wired" do site) ----------
 import { TransporteCabo, mensagemValida } from '../src/protocolo/transporte.mjs';
+import { TECLAS } from '../src/teclado/teclas.mjs';
+const TECLAS_TODAS = TECLAS.map((t) => t.k);
 
 /** Teclado simulado no cabo: `responder(msg63)` devolve os relatórios (63 bytes, sem o 0x09) a mandar de volta. */
 function tecladoCabo(responder) {
@@ -102,5 +104,66 @@ test('cabo: sem resposta → erro de tempo; soma errada é descartada', async ()
   const { dev } = tecladoCabo(() => { const r = respostaBateria(50, 0); r[62] ^= 1; return [r]; });
   const t = new TransporteCabo(dev, { tempoLimiteMs: 50 });
   await assert.rejects(t.trocar(K.lerBateria().msg), /não respondeu/);
-  await assert.rejects(t.enviarSemConfirmacao([]), /Mural/);
+});
+
+// ---------- Fila presa no cabo (visto no teclado em 01/12, depois de reiniciar o PC) ----------
+/** Teclado com fila: cada envio devolve primeiro a resposta antiga pendente e depois a nova (eco). */
+function tecladoComFila({ atrasaUm = false } = {}) {
+  const ouvintes = [], enviados = []; let pendente = Uint8Array.from(K.gravarAtuacao(0x1e, 100).msg.subarray(1)); // eco antigo de outra gravação
+  const dev = {
+    addEventListener: (_, f) => ouvintes.push(f), removeEventListener() {},
+    async sendReport(id, u8) {
+      enviados.push(Uint8Array.from(u8));
+      const eco = Uint8Array.from(u8);   // nas gravações o teclado devolve o que recebeu
+      const sair = atrasaUm ? [pendente] : [pendente, eco];
+      pendente = atrasaUm ? eco : null;
+      for (const r of sair.filter(Boolean)) setTimeout(() => ouvintes.forEach((f) => f({ reportId: id, data: new DataView(r.buffer) })), 0);
+      if (!atrasaUm) pendente = null;
+    },
+  };
+  return { dev, enviados };
+}
+
+test('cabo: eco antigo de outra gravação não confirma a gravação atual', async () => {
+  const { dev } = tecladoComFila();
+  const cmd = K.gravarAtuacao(0x2b, 60).msg;   // A em 0,3 mm; chega antes o eco antigo do W
+  const resp = await new TransporteCabo(dev).trocar(cmd);
+  assert.deepEqual([...resp], [...cmd]);
+});
+
+test('cabo: resposta que só sai no envio seguinte chega com o empurrão (leitura de bateria)', async () => {
+  const { dev, enviados } = tecladoComFila({ atrasaUm: true });
+  const cmd = K.gravarAtuacao(0x2c, 60).msg;
+  const resp = await new TransporteCabo(dev, { tempoLimiteMs: 800 }).trocar(cmd);
+  assert.deepEqual([...resp], [...cmd]);
+  assert.equal(enviados[1][0], 0x87);          // o 2º envio foi o empurrão (só leitura)
+});
+
+// ---------- Mural pelo cabo (formato do site: updateRGB → encode(8, 1, grupos)) ----------
+test('Mural pelo cabo: mensagem 08 01 com os grupos, em páginas de 56 bytes', () => {
+  const grupos = [{ cor: [255, 0, 0], teclas: [0x1e, 0x2b, 0x2c, 0x2d] }, { cor: [255, 110, 0], teclas: [0x0f, 0x10] }];
+  const [m, ...resto] = K.mensagensMuralCabo(grupos);
+  assert.equal(resto.length, 0);
+  assert.deepEqual([...m.subarray(0, 7)], [0x09, 0x08, 0x01, 0x00, 1, 0, 14]);
+  assert.deepEqual([...m.subarray(7, 21)], [255, 0, 0, 4, 0x1e, 0x2b, 0x2c, 0x2d, 255, 110, 0, 2, 0x0f, 0x10]);
+  assert.ok(mensagemValida(m));
+  // teclado inteiro de uma cor: 4 + 81 = 85 bytes → 2 páginas (56 + 29)
+  const todas = K.mensagensMuralCabo([{ cor: [1, 2, 3], teclas: TECLAS_TODAS }]);
+  assert.deepEqual(todas.map((x) => [x[4], x[5], x[6]]), [[2, 0, 56], [2, 1, 29]]);
+});
+
+test('Mural pelo cabo: cores demais são agrupadas até caber em 255 bytes', () => {
+  const arcoIris = Object.fromEntries(TECLAS_TODAS.map((k, i) => [k, [(i * 37) % 256, (i * 91) % 256, (i * 13) % 256]]));
+  assert.throws(() => K.mensagensMuralCabo(K.gruposPorCor(arcoIris)), /máx\. 255/);
+  const ok = K.mensagensMuralCabo(K.gruposPorCor(K.reduzirCoresMural(arcoIris)));
+  assert.ok(ok.length >= 1 && ok.length <= 5);
+  assert.ok(ok.every(mensagemValida));
+});
+
+test('Mural pelo cabo: transporte manda cada mensagem (63 bytes, report 0x09) sem esperar resposta', async () => {
+  const { dev, enviados } = tecladoCabo(() => []);
+  const msgs = K.mensagensMuralCabo([{ cor: [9, 9, 9], teclas: TECLAS_TODAS }]);
+  await new TransporteCabo(dev).enviarSemConfirmacao(msgs);
+  assert.equal(enviados.length, 2);
+  assert.ok(enviados.every((e) => e.id === 0x09 && e.u8.length === 63 && e.u8[0] === 0x08));
 });

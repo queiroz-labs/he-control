@@ -142,3 +142,20 @@ Serviços GATT que o teclado anuncia (`BTHLEDEVICE\{…}_C3D4364BC60B`):
 - O site oficial também não fala com o teclado por Bluetooth: não usa `navigator.bluetooth`. A palavra "bluetooth" só aparece numa função que escolhe o ícone a partir do nome da conexão.
 - Conclusão: pelo Bluetooth, o app só reconhece o modo e mostra a bateria. A configuração precisa passar pelo cabo ou pelo receptor.
 - As configurações gravadas ficam na memória do teclado e continuam valendo quando ele é usado pelo Bluetooth.
+
+## Cabo: o que apareceu ao aplicar os modos (01/12/2026, depois de reiniciar o PC)
+
+- **Respostas presas numa fila.** Depois de reiniciar o PC, o primeiro pedido ficou sem resposta. Daí em diante, cada envio passou a receber primeiro uma resposta antiga, e às vezes a nova só saía no envio seguinte.
+  - Correção no `TransporteCabo`:
+    - numa gravação, só vale o eco idêntico ao enviado;
+    - sem resposta certa em cerca de 100 ms, o app manda uma leitura de bateria (`87`) para "empurrar" a fila;
+    - depois de ver o atraso uma vez, o app empurra logo em 8 ms.
+  - Resultado: a leitura completa pelo cabo levou 4,3 s, mesmo com a fila presa.
+- **Taxa de retorno (`04 17`) faz o teclado se reconectar no USB.** O cabo some por cerca de 1 s e volta. Por isso os modos gravam a taxa por último e param se a conexão mudar no meio.
+- **Cores por tecla (`06`) pelo cabo:** o site manda o **teclado inteiro numa mensagem de 8 páginas** (`setCustomMainLight`, 11 teclas por página, `nPag=8`).
+  - Mandando páginas soltas (`nPag=1`, como o site faz ao pintar pelo receptor), o teclado devolve o eco, mas **não aplica** as cores.
+  - Com as 8 páginas, as cores aparecem (WASD vermelho e números laranja, conferido no teclado).
+- **Mural pelo cabo:** o site usa `updateRGB`, que é `encode(8, 1, grupos)` com `sendCommand`, sem esperar resposta.
+  - É uma mensagem `08 01` normal, com os mesmos grupos `[r,g,b,n,teclas…]` do receptor, em páginas de 56 bytes. O site limita a 255 bytes por quadro.
+  - O app junta cores parecidas quando passa disso.
+  - O modo Música no cabo foi conferido: as cores acompanham a música.

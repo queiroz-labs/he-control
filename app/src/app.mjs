@@ -4,6 +4,7 @@ import { LINHAS, TECLAS, porIndice } from './teclado/teclas.mjs';
 import { paginas } from './teclado/camadas.mjs';
 import { bandas, GanhoAutomatico, quadroMusica } from './mural/musica.mjs';
 import { FAIXAS_HZ, PREDEFINICOES, LIMITE_DB, gerarConfig, guidDoId } from './headset/eq.mjs';
+import * as Modos from './modos/modos.mjs';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -61,7 +62,7 @@ const DESCRICOES = {
   'ler-cores': 'Ler as cores por tecla do Modo personalizado.',
   'gravar-avancada': 'Gravar uma tecla avançada (MPT, MT, TGL, FIM ou DKS).', 'gravar-zona-morta': 'Gravar a zona morta de uma tecla.',
   'gravar-cores': 'Gravar cores por tecla do Modo personalizado.', 'gravar-perfil': 'Trocar o perfil ativo do teclado (1, 2 ou 3).',
-  'gravar-polling': 'Mudar a taxa de retorno (1000 ou 2000 Hz).',
+  'gravar-polling': 'Mudar a taxa de retorno (125 a 8000 Hz). O teclado se reconecta no USB ao mudar.',
 };
 
 // Durante o monitoramento chegam ~20 mensagens/s: o registro guarda só um resumo delas.
@@ -83,6 +84,7 @@ function perguntarConfirmacao(cmd) {
     $('#conf-sim').onclick = () => fim(true); $('#conf-nao').onclick = () => fim(false);
     d.oncancel = () => fim(false);
     d.showModal();
+    S.mostrarJanela?.();   // ex.: modo trocado pela bandeja com a janela escondida — a pergunta precisa aparecer
   });
 }
 
@@ -763,10 +765,17 @@ function quadroAtual() {
   }
   return out;
 }
+/** Pacotes de um quadro do Mural no formato da conexão: cabo = mensagens 08 01 (como o site no modo Wired); receptor = pacotes de 19 bytes. */
+function pacotesMuralDaConexao(cores) {
+  return estado.conexao?.modo === 'cabo'
+    ? K.mensagensMuralCabo(K.gruposPorCor(K.reduzirCoresMural(cores)))
+    : K.pacotesMural(K.gruposPorCor(cores));
+}
 async function enviarQuadroMural(cores) {
-  const pacotes = K.pacotesMural(K.gruposPorCor(cores));
+  const pacotes = pacotesMuralDaConexao(cores);
   exigirModo([0, 0]);   // o Mural muda as cores: conta como gravação
-  await confirmarPrimeiroEnvio({ tipo: 'mural', mostrar: hex(pacotes[0]) + `\n(${pacotes.length} pacotes por quadro, sem confirmação do teclado, ~8 quadros/s)` });
+  const ex = estado.conexao?.modo === 'cabo' ? hex(pacotes[0].subarray(0, 7 + pacotes[0][6])) : hex(pacotes[0]);
+  await confirmarPrimeiroEnvio({ tipo: 'mural', mostrar: ex + `\n(${pacotes.length} pacotes por quadro, sem confirmação do teclado, ~8 quadros/s)` });
   await estado.tr.enviarSemConfirmacao(pacotes);
 }
 async function transmitirMural() {
@@ -793,7 +802,7 @@ async function pararMural(mandarPreto = true) {
   const estava = mural.transmitindo; mural.transmitindo = false;
   $('#mural-transmitir').textContent = 'Transmitir ao vivo';
   if (estava) registrar(`MURAL PARADO (${mural.quadros} quadros enviados; pacotes omitidos do registro)`, new Uint8Array(0));
-  if (mandarPreto && estado.tr) await estado.tr.enviarSemConfirmacao(K.pacotesMural(K.gruposPorCor(Object.fromEntries(TECLAS.map((t) => [t.k, [0, 0, 0]])))));
+  if (mandarPreto && estado.tr) await estado.tr.enviarSemConfirmacao(pacotesMuralDaConexao(Object.fromEntries(TECLAS.map((t) => [t.k, [0, 0, 0]]))));
   if (subAtiva === 'mural') desenharTeclado();
 }
 $('#mural-transmitir').onclick = () => tarefa(() => (mural.transmitindo ? pararMural() : transmitirMural()));
@@ -1051,6 +1060,88 @@ $('#perfil-aplicar').onclick = () => tarefa(async () => {
   if (p.cores) await gravarCoresDe(Object.fromEntries(TECLAS.map((t) => [t.k, p.cores[t.k] || [0, 0, 0]])));
   mostrarLuz(); desenharTeclado(); avisar(`Perfil "${n}" aplicado.`);
 });
+
+// ---------------- Modos prontos (teclado + fone) ----------------
+// Definições e plano de comandos em modos/modos.mjs; aqui só a execução, pelo mesmo enviar() de sempre
+// (bloqueio por modo de conexão, confirmação do 1º envio e conferência do eco da gravação).
+let aplicandoModo = false;
+function marcarModo(id, aplicando = false) {
+  for (const b of $$('#modos-botoes button')) {
+    b.classList.toggle('ativo', b.dataset.modo === id && !aplicando);
+    b.classList.toggle('aplicando', b.dataset.modo === id && aplicando);
+  }
+}
+function dicaEspacial(m) {
+  const d = $('#modo-dica');
+  if (m.fone.espacial == null) { d.hidden = true; return; }
+  d.innerHTML = '';
+  d.append(`Som espacial (Windows Sonic): ${m.fone.espacial ? 'ligue' : 'desligue'} para o modo ${m.nome}. `);
+  const b = document.createElement('button'); b.className = 'link'; b.textContent = 'Abrir configuração';
+  b.onclick = () => S.abrir('som-espacial');
+  d.append(b); d.hidden = false;
+}
+async function aplicarModo(id) {
+  const m = Modos.porId[id];
+  if (!m) throw new Error('Modo desconhecido.');
+  if (aplicandoModo) throw new Error('Já existe um modo sendo aplicado.');
+  aplicandoModo = true; marcarModo(id, true);
+  const avisos = [];
+  try {
+    // o EQ de antes do primeiro modo vai para o perfil de segurança "antes-dos-modos"
+    if (!localStorage.getItem('eqAntesDosModos')) localStorage.setItem('eqAntesDosModos', JSON.stringify(eq));
+
+    // ---- Teclado ----
+    if (estado.tr && estado.conexao?.config === 'confirmado') {
+      if (mural.transmitindo && !m.mural) await pararMural();
+      if (!estado.lido) await lerTudo();
+      if (!localStorage.getItem('backupModos')) {
+        const p = perfilAtual(); p.headset.eq = JSON.parse(localStorage.getItem('eqAntesDosModos'));
+        await S.perfis.salvar('antes-dos-modos', p); localStorage.setItem('backupModos', new Date().toISOString());
+        await listarPerfis();
+      }
+      const passos = Modos.planejarTeclado(m, estado);
+      const dev = estado.dev;   // se a conexão mudar no meio (ex.: tirou o cabo), para em vez de seguir por outra
+      let i = 0;
+      for (const p of passos) {
+        if (estado.dev !== dev) throw new Error(`A conexão com o teclado mudou no meio do modo ${m.nome}. Clique no modo de novo: ele continua de onde parou.`);
+        await enviar(p.cmd); p.depois(estado); progresso(++i, passos.length, `Modo ${m.nome}`);
+      }
+      if (m.mural) {
+        $('#mural-modo').value = m.mural;   // pelo cabo ou pelo receptor, cada um no seu formato
+        if (!mural.transmitindo) await transmitirMural().catch((e) => avisos.push('luz no ritmo da música não iniciou: ' + e.message));
+      }
+      mostrarLuz(); mostrarFuncoes(); desenharTeclado();
+    } else {
+      avisos.push(bt.presente ? 'teclado no Bluetooth: ligue o cabo ou use o receptor para ajustar o teclado'
+        : 'teclado não conectado: só o fone foi ajustado');
+    }
+
+    // ---- Fone ----
+    await atualizarHeadset().catch((e) => console.error(e));
+    if (!hs.saida) avisos.push('fone não encontrado');
+    else if (!hs.apo.instalado) avisos.push('EQ não aplicado: instale o Equalizer APO');
+    else {
+      eq.ligado = true; eq.ganhos = [...PREDEFINICOES[m.fone.eq]]; montarFaixas(); $('#eq-predef').value = m.fone.eq;
+      await aplicarEq().catch((e) => avisos.push('EQ não aplicado: ' + e.message));
+    }
+    if (hs.mic) { await S.audio.definir(hs.mic.Id, null, m.fone.micMudo); await atualizarHeadset().catch(() => {}); }
+
+    localStorage.setItem('modoAtivo', id); S.modos.ativo(id);
+    dicaEspacial(m);
+    avisar(`Modo ${m.nome} aplicado.` + (avisos.length ? ` (${avisos.join('; ')})` : ''), false);
+  } finally {
+    aplicandoModo = false; marcarModo(localStorage.getItem('modoAtivo'));
+  }
+}
+for (const m of Modos.MODOS) {
+  const b = document.createElement('button');
+  b.dataset.modo = m.id; b.textContent = `${m.icone} ${m.nome}`; b.title = m.resumo;
+  b.onclick = () => tarefa(() => aplicarModo(m.id));
+  $('#modos-botoes').append(b);
+}
+S.modos.registrar(Modos.MODOS.map(({ id, nome }) => ({ id, nome })));
+S.modos.aoPedir((id) => tarefa(() => aplicarModo(id)));   // menu "Modo" da bandeja
+if (localStorage.getItem('modoAtivo')) { marcarModo(localStorage.getItem('modoAtivo')); S.modos.ativo(localStorage.getItem('modoAtivo')); }
 
 // ---------------- Abas ----------------
 $$('#abas button').forEach((b) => b.addEventListener('click', () => {

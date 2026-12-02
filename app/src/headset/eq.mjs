@@ -1,10 +1,10 @@
 // Gera a configuração do Equalizer APO (formato texto documentado do projeto Equalizer APO).
-// O app escreve só o próprio arquivo (redragon-controle.txt) e um "Include:" no config.txt.
+// O app escreve só o próprio arquivo (he-control.txt, ver apo:gravar em main.js) e um "Include:" no config.txt.
 
 export const FAIXAS_HZ = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
 export const Q_PADRAO = 1.41;            // ~1 oitava por faixa
 export const LIMITE_DB = 12;
-export const ARQUIVO = 'redragon-controle.txt';
+export const ARQUIVO = 'he-control.txt';
 
 export const PREDEFINICOES = {
   'Plano':            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -13,6 +13,10 @@ export const PREDEFINICOES = {
   'Graves fortes':    [7, 6, 4, 1, 0, 0, 0, 0, 0, 0],
   'Voz / reuniões':   [-4, -3, -1, 1, 3, 4, 3, 2, 0, -2],
   'Filmes':           [3, 2, 1, 0, 0, 1, 2, 2, 1, 0],
+  // CS2: corta o grave (explosões e o "ronco" do mapa mascaram os passos) e realça 2–8 kHz (passos, recarga, troca de arma)
+  'CS2 (passos)':     [-6, -5, -3, -1, 0, 1, 3, 5, 4, 1],
+  // Imersivo (história, Cyberpunk): em V, como cinema — grave encorpado e agudo com brilho, médio limpo para os diálogos
+  'Imersivo':         [5, 4, 2, 0, -1, 0, 1, 3, 4, 3],
 };
 
 const num = (v) => (Math.round(v * 10) / 10).toFixed(1);

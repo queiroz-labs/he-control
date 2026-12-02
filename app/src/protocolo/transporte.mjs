@@ -195,14 +195,36 @@ export class Transporte {
  * a mesma mensagem lógica, mas sem os quadros 0x66 e sem ACKs. Vai inteira num único
  * sendReport(0x09, msg[1..63]) e cada relatório recebido é a resposta inteira (63 bytes, sem o 0x09).
  * Ver capturas/01-ids-por-conexao.md.
+ *
+ * Fila presa (visto em 01/12, depois de reiniciar o PC): o teclado passou a entregar uma resposta ANTIGA
+ * antes da nova, e às vezes a nova só saía no envio seguinte. Por isso:
+ *  - numa gravação, só vale o eco idêntico ao enviado (eco antigo de outra tecla é ignorado);
+ *  - sem resposta certa em ~100 ms, manda uma leitura de bateria (não muda nada) para "empurrar" a fila.
  */
+const ESPERA_EMPURRAO_MS = 100;   // normal: a resposta chega em ~4 ms
+const ESPERA_ATRASADO_MS = 8;     // depois de ver o atraso, empurra quase na hora
+function leituraBateria() {
+  const m = new Uint8Array(TAM_MSG); m[0] = REPORT_ID; m[1] = 0x87; m[4] = 1;
+  m[63] = (0xff - soma(m, 0, 63)) & 0xff;
+  return m;
+}
+const EMPURRAO = leituraBateria();
+
 export class TransporteCabo extends Transporte {
   constructor(dev, opcoes = {}) {
     super(dev, { tempoLimiteMs: 1000, ...opcoes });   // o site espera 1 s pelo cabo
+    this.pedido = null;
+    this.atrasado = false;   // a última resposta só chegou depois do empurrão
   }
 
-  enviarSemConfirmacao() {
-    return Promise.reject(new Error('O Mural ainda não foi conferido pelo cabo.'));
+  /** Mural pelo cabo: mensagens lógicas de 64 bytes (08 01), enviadas sem esperar resposta, como o sendCommand do site. */
+  enviarSemConfirmacao(mensagens) {
+    let ultimo = Promise.resolve();
+    for (const m of mensagens) {
+      if (m.length !== TAM_MSG || !mensagemValida(m)) return Promise.reject(new Error('mensagem do mural inválida'));
+      ultimo = this._enviarBruto(m.slice(1), 'MURAL');
+    }
+    return ultimo;
   }
 
   _receber(ev) {
@@ -212,6 +234,11 @@ export class TransporteCabo extends Transporte {
     msg.set(dados.subarray(0, TAM_MSG - 1), 1);
     this._log('RECEBIDO', msg);
     if (!mensagemValida(msg)) { this._log('MENSAGEM COM SOMA INVÁLIDA', msg); return; }
+    // Gravação esperando confirmação: o mesmo comando com outros bytes é eco antigo (outra tecla/valor).
+    const p = this.pedido;
+    if (p && this.esperaResposta && !(p[1] & 0x80) && msg[1] === p[1] && msg[2] === p[2] && !msg.every((b, i) => b === p[i])) {
+      this._log('RESPOSTA ANTIGA (ignorada)', new Uint8Array(0)); return;
+    }
     // Uma resposta igual ao pedido é válida: ex. 92 (teclas avançadas) com a lista vazia (visto no teclado em 01/12).
     this._entregar(msg);
   }
@@ -220,14 +247,24 @@ export class TransporteCabo extends Transporte {
     if (msg.length !== TAM_MSG || !mensagemValida(msg)) throw new Error('mensagem inválida');
     let recebida = null, avisar = null;
     const obj = this._prepararResposta(msg, (v) => { recebida = v; if (avisar) avisar(v); });
+    const chegou = (ms) => new Promise((ok) => {
+      if (recebida) return ok(true);
+      const t = setTimeout(() => { avisar = null; ok(false); }, ms);
+      avisar = () => { clearTimeout(t); ok(true); };
+    });
     try {
+      this.pedido = msg;
       await this._enviarBruto(msg.slice(1));   // 63 bytes: o 0x09 vira o número do relatório
-      if (recebida) return recebida;
-      return await new Promise((ok, erro) => {
-        const t = setTimeout(() => erro(new Error('O teclado não respondeu a tempo.')), this.tempoLimiteMs);
-        avisar = (v) => { clearTimeout(t); ok(v); };
-      });
+      const fim = performance.now() + this.tempoLimiteMs;
+      let empurroes = 0;
+      while (!(await chegou(Math.max(0, Math.min(this.atrasado ? ESPERA_ATRASADO_MS : ESPERA_EMPURRAO_MS, fim - performance.now()))))) {
+        if (performance.now() >= fim) throw new Error('O teclado não respondeu a tempo.');
+        await this._enviarBruto(EMPURRAO.slice(1), 'EMPURRÃO'); empurroes++;
+      }
+      this.atrasado = empurroes > 0;
+      return recebida;
     } finally {
+      this.pedido = null;
       if (this.esperaResposta === obj) this.esperaResposta = null;
     }
   }

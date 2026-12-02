@@ -24,6 +24,12 @@ contextBridge.exposeInMainWorld('sistema', {
     definir: (ligado) => ipcRenderer.invoke('inicio:definir', ligado),
   },
   tecladoBluetooth: () => ipcRenderer.invoke('teclado:bluetooth'),
+  modos: {
+    registrar: (lista) => ipcRenderer.invoke('modos:registrar', lista),      // [{id, nome}] para o menu da bandeja
+    ativo: (id) => ipcRenderer.invoke('modos:ativo', id),                   // marca ✓ na bandeja
+    aoPedir: (cb) => ipcRenderer.on('modo:aplicar', (_e, id) => cb(String(id))),
+  },
+  mostrarJanela: () => ipcRenderer.invoke('janela:mostrar'),
   bandejaStatus: (texto) => ipcRenderer.invoke('bandeja:status', texto),
   versao: () => ipcRenderer.invoke('app:versao'),
   atualizacao: {

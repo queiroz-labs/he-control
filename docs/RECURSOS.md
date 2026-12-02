@@ -57,6 +57,7 @@ Legenda: ✅ no app e testado no teclado · 🟡 no app, falta testar no teclado
 | Restaurar padrão de fábrica | ⛔ só com confirmação explícita e captura dedicada |
 
 ## Recursos próprios do app
+- ✅ **Modos prontos** (CS2, Imersivo, Padrão, Filmes, Música) que ajustam teclado e fone com um clique, pela barra ou pela bandeja — ver [MODOS.md](MODOS.md)
 - Perfis que trocam sozinhos quando um jogo abre
 - Histórico/gráfico de pressionamento por tecla e estatísticas de uso
 - Exportar e importar tudo num arquivo só (teclado + headset)

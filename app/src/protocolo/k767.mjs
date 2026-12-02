@@ -194,6 +194,35 @@ export function pacotesMural(grupos) {
   return pacotes;
 }
 
+// ---------- Mural pelo CABO (lido do site: updateRGB → encode(8, 1, grupos) + sendCommand, sem resposta) ----------
+// Mesmos grupos [r,g,b,n,teclas…] do receptor, mas numa mensagem lógica 08 01 normal, em páginas de 56 bytes
+// (63 − 6 de cabeçalho − 1 de soma). O site recusa quadros com mais de 255 bytes de dados.
+export const MURAL_CABO_MAX_BYTES = 255;
+const MURAL_CABO_POR_PAGINA = 56;
+export function mensagensMuralCabo(grupos) {
+  const dados = [];
+  for (const { cor, teclas } of grupos) {
+    exigir(cor.length === 3 && cor.every((c) => inteiro(c, 0, 255)), 'cor do mural');
+    exigir(teclas.length >= 1 && teclas.length <= 81 && teclas.every((k) => inteiro(k, 0x01, 0x7f)), 'teclas do mural');
+    dados.push(...cor, teclas.length, ...teclas);
+  }
+  exigir(dados.length >= 1 && dados.length <= MURAL_CABO_MAX_BYTES, `quadro do mural com ${dados.length} bytes (máx. ${MURAL_CABO_MAX_BYTES})`);
+  const nPag = Math.ceil(dados.length / MURAL_CABO_POR_PAGINA);
+  return Array.from({ length: nPag }, (_, pag) =>
+    mensagem(0x08, 0x01, 0x00, dados.slice(pag * MURAL_CABO_POR_PAGINA, (pag + 1) * MURAL_CABO_POR_PAGINA), { nPag, pag }));
+}
+/** Junta cores parecidas (arredondando cada canal) até o quadro caber no limite do cabo. */
+export function reduzirCoresMural(mapa) {
+  const bytes = (m) => gruposPorCor(m).reduce((s, g) => s + 4 + g.teclas.length, 0);
+  if (bytes(mapa) <= MURAL_CABO_MAX_BYTES) return mapa;
+  for (const passo of [16, 32, 48, 64, 96, 128, 256]) {
+    const q = (c) => Math.min(255, Math.round(c / passo) * passo);
+    const m = Object.fromEntries(Object.entries(mapa).map(([k, c]) => [k, c.map(q)]));
+    if (bytes(m) <= MURAL_CABO_MAX_BYTES) return m;
+  }
+  return Object.fromEntries(Object.keys(mapa).map((k) => [k, [0, 0, 0]]));
+}
+
 /** Agrupa um mapa { tecla: [r,g,b] } por cor (ordem: cores na ordem em que aparecem, teclas em ordem crescente). */
 export function gruposPorCor(mapa) {
   const porCor = new Map();

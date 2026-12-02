@@ -96,3 +96,13 @@ fieldset.combo { width: 100%; }
 #config section { border-top: 1px solid var(--borda); padding: 10px 0; }
 #config h4 { margin: 0 0 8px; font-size: 13px; opacity: .8; }
 #config .botoes-esq { display: flex; gap: 8px; }
+
+/* Modos prontos (barra abaixo do cabeçalho) */
+.modos { display: flex; align-items: center; gap: 10px; padding: 8px 20px; border-bottom: 1px solid var(--borda); background: #131418; flex-wrap: wrap; }
+.modos-titulo { color: var(--suave); font-size: 12px; text-transform: uppercase; letter-spacing: .8px; }
+.modos-botoes { display: flex; gap: 6px; flex-wrap: wrap; }
+.modos-botoes button { background: var(--tecla); border: 1px solid var(--borda); padding: 6px 12px; }
+.modos-botoes button:hover { background: #30343c; }
+.modos-botoes button.ativo { background: var(--acento); border-color: var(--acento2); }
+.modos-botoes button.aplicando { opacity: .7; cursor: progress; }
+.modo-dica { color: var(--suave); font-size: 12px; margin-left: auto; }
