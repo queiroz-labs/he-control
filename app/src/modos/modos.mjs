@@ -68,7 +68,7 @@ export const MODOS = [
     },
     polling: 1000, funcoes: { bloqueioWin: 1, baixoConsumo: 0 },
     luz: { tipo: 'cores', brilho: 14, cores: { movimento: CIANO, acao: AMARELO_CYBER, armas: AMARELO_CYBER, resto: AMARELO_CYBER } },
-    fone: { eq: 'Imersivo', micMudo: true, espacial: true },
+    fone: { eq: 'Imersivo', micMudo: false, espacial: true },
   },
   {
     id: 'padrao', nome: 'Padrão', icone: '⌨️',
@@ -80,20 +80,20 @@ export const MODOS = [
   },
   {
     id: 'filmes', nome: 'Filmes', icone: '🎬',
-    resumo: 'Luz âmbar bem fraca (não incomoda no escuro); teclas em 1,5 mm contra toques sem querer; economia de energia; EQ de filmes; som espacial ligado; mic mudo.',
+    resumo: 'Luz âmbar bem fraca (não incomoda no escuro); teclas em 1,5 mm contra toques sem querer; economia de energia; EQ de filmes; som espacial ligado.',
     grupos: tudo({ atuacao: 1.5, rapid: null, zona: null }),
     polling: 1000, funcoes: { bloqueioWin: 0, baixoConsumo: 1 },
     luz: { tipo: 'cores', brilho: 3, cores: umaCor(AMBAR) }, micNaLuz: false,   // Home sem a cor do mic (luz discreta)
-    fone: { eq: 'Filmes', micMudo: true, espacial: true },
+    fone: { eq: 'Filmes', micMudo: false, espacial: true },
   },
   {
     id: 'musica', nome: 'Música', icone: '🎵',
-    resumo: 'Luz reagindo ao som (Mural "espectro", pelo cabo ou pelo receptor, com o app aberto); EQ de música; mic mudo.',
+    resumo: 'Luz reagindo ao som (Mural "espectro", pelo cabo ou pelo receptor, com o app aberto); EQ de música.',
     grupos: tudo({ atuacao: 1.2, rapid: null, zona: null }),
     polling: 1000, funcoes: { bloqueioWin: 0, baixoConsumo: 0 },
     luz: { tipo: 'efeito', efeito: 0x0d, aleatoria: true, cor: [255, 255, 255], brilho: 14, velocidade: 2 },
     mural: 'musica-espectro', micNaLuz: false,   // Home segue a música, sem a cor do mic
-    fone: { eq: 'Música', micMudo: true, espacial: false },
+    fone: { eq: 'Música', micMudo: false, espacial: false },
   },
 ];
 export const IDS_PRONTOS = new Set(MODOS.map((m) => m.id));

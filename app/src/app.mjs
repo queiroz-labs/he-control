@@ -1194,7 +1194,12 @@ async function aplicarModo(id, { automatico = null } = {}) {
 
     // ---- Microfone primeiro: a cor da Home (se ligada) já sai certa junto com as cores do modo ----
     await atualizarHeadset().catch((e) => console.error(e));
-    if (hs.mic) { await S.audio.definir(hs.mic.Id, null, m.fone.micMudo); hs.mic.Mudo = m.fone.micMudo; $('#hs-mudo-mic').checked = m.fone.micMudo; }
+    // só muta se o modo pede; só desmuta se foi um modo que mutou (não mexe no mudo de quem usa Discord etc.)
+    const mutar = m.fone.micMudo === true, mutadoPorModo = localStorage.getItem('micMudoPorModo') === '1';
+    if (hs.mic && (mutar || mutadoPorModo)) {
+      await S.audio.definir(hs.mic.Id, null, mutar); hs.mic.Mudo = mutar; $('#hs-mudo-mic').checked = mutar;
+      if (mutar) localStorage.setItem('micMudoPorModo', '1'); else localStorage.removeItem('micMudoPorModo');
+    }
 
     // ---- Teclado ----
     if (tecladoConfiguravel()) {
@@ -1416,6 +1421,7 @@ async function alternarMic() {
   if (!hs.mic) await atualizarHeadset().catch(() => {});
   if (!hs.mic) throw new Error('Microfone não encontrado.');
   const mudo = await S.audio.alternarMudo(hs.mic.Id);   // o Windows lê e inverte: não erra se mudaram o mudo por fora
+  localStorage.removeItem('micMudoPorModo');
   hs.mic.Mudo = mudo; $('#hs-mudo-mic').checked = mudo;
   await atualizarLuzMic();
 }
@@ -1439,7 +1445,7 @@ async function ligarMicNaHome(ligar) {
 $('#hs-home-mic').onchange = (ev) => tarefa(async () => {
   try { await ligarMicNaHome(ev.target.checked); } finally { ev.target.checked = micNaHome(); }
 });
-$('#hs-mudo-mic').addEventListener('change', () => { if (hs.mic) hs.mic.Mudo = $('#hs-mudo-mic').checked; tarefa(() => atualizarLuzMic()); });
+$('#hs-mudo-mic').addEventListener('change', () => { localStorage.removeItem('micMudoPorModo'); if (hs.mic) hs.mic.Mudo = $('#hs-mudo-mic').checked; tarefa(() => atualizarLuzMic()); });
 S.mic.aoAlternar(() => tarefa(alternarMic));
 setInterval(async () => {   // mudo trocado por fora (configurações do Windows): corrige a cor
   if (!micNaHome() || aplicandoModo) return;

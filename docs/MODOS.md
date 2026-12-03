@@ -23,7 +23,7 @@ Um clique na barra **Modo**, ou no menu **Modo** do ícone da bandeja, ajusta o 
 | Economia de energia | não | não | não | sim | não |
 | Luz | WASD, Espaço, Ctrl e Shift vermelhos; 1–5 e utilitários laranja; resto branco fraco | amarelo com WASD ciano | roxo fixo | âmbar bem fraco | luz no ritmo da música (Mural "espectro"), pelo cabo ou pelo receptor |
 | EQ do fone | CS2 (passos) | Imersivo | Plano | Filmes | Música |
-| Microfone | ligado | mudo | ligado | mudo | mudo |
+| Microfone | não mexe | não mexe | não mexe | não mexe | não mexe |
 | Som espacial (Windows Sonic) | **desligar** | ligar | tanto faz | ligar | desligar |
 
 ## Por quê
@@ -44,7 +44,6 @@ Um clique na barra **Modo**, ou no menu **Modo** do ícone da bandeja, ajusta o 
 - **Resto do teclado:** confortável.
 - **EQ "Imersivo":** curva em V, como cinema.
 - **Som espacial:** ligado, para o ambiente 3D.
-- **Microfone:** mudo, porque é jogo de um jogador só.
 
 ### Padrão
 Uso do dia a dia. É a configuração lida no seu teclado em 01/12/2026: 1,2 mm, roxo fixo e EQ plano.
@@ -74,7 +73,7 @@ Para ligar: aba **Headset** → **"Usar a tecla Home do teclado para mutar o mic
 - **A luz:** a Home fica **verde** com o mic ativo e **vermelha** com o mic mudo, em todos os modos. No Música, a cor da Home é desenhada em cada quadro do Mural.
   - Por isso, o Padrão e o Filmes passaram a usar cores por tecla (com a mesma aparência de antes).
   - A cada troca, o teclado inteiro é regravado em 8 páginas, que é o formato aceito pelo cabo.
-- **Modos:** cada modo ainda define o mic ao ser aplicado (o Imersivo muta, o CS2 ativa). Depois disso, a Home troca quando você quiser.
+- **Modos:** os prontos não mexem no mic. Um modo seu só muta se você marcar, e o mic volta quando sair dele.
 - **Mudo mudado por fora:** se você mutar pelas configurações do Windows, a cor se corrige em até 15 s.
 - **Pelo Bluetooth:** a Home continua mutando, mas a cor só muda pelo cabo ou pelo receptor.
 - **Desligar:** desmarcar a caixa devolve a Home ao normal.
