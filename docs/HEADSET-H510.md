@@ -26,6 +26,13 @@ Na configuração de efeitos do Windows de cada saída de áudio (registro `MMDe
 - Alto-falantes (USB Audio Device): 46 valores
 - Microfone: 41 valores
 
+## Equalizer APO: desmarcar "Use original APO"
+Visto em 02/12/2026: com o Equalizer APO no padrão, filmes com som 5.1 (Stremio) saíam de um lado só e com chiado. Na TV e no YouTube estava normal.
+- **Causa:** o Equalizer APO chama junto o APO original da C-Media (`CMEFFECTAPO.dll`), que estraga o som de 6 canais. Isso acontece mesmo com "Disable all effects" marcado.
+- **Correção:** no Configurator, marque **Troubleshooting options** e desmarque **Use original APO** (Pre-mix e Post-mix). Depois reinicie o PC.
+- **Configurator:** sem `QT_PLUGIN_PATH` apontando para a pasta `qt`, ele não abre ("no Qt platform plugin"). O botão **Configurar** do app já faz isso.
+- **config.txt:** o app tira o exemplo do instalador (−6 dB e `example.txt`). O original fica em `config.txt.antes-redragon`.
+
 ## Segurança
 - O report de saída HID de 4 bytes, nos chips CM108, controla pinos internos e pode **gravar na memória EEPROM** do chip. **Proibido mexer.** O painel oficial não usa esse report para os efeitos.
 

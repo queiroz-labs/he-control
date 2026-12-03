@@ -70,6 +70,7 @@ function registrarIPC() {
   // Um só nome para o arquivo do app: antes o teste procurava "redragon-controle.txt" mas gravava "he-control.txt",
   // e cada gravação acrescentava outro "Include:" no config.txt.
   const ARQ_APO = 'he-control.txt';
+  const { tirarExemplo } = require('./src/headset/apo-config.cjs');
   const temInclude = (txt) => new RegExp(`^\\s*Include:\\s*${ARQ_APO.replace('.', '\\.')}\\s*$`, 'mi').test(txt);
   ipcMain.handle('apo:estado', () => {
     const p = pastaApo(); if (!p) return { instalado: false };
@@ -84,9 +85,11 @@ function registrarIPC() {
     fs.writeFileSync(path.join(dir, ARQ_APO), texto, 'utf8');
     const cfg = path.join(dir, 'config.txt');
     const atual = fs.existsSync(cfg) ? fs.readFileSync(cfg, 'utf8') : '';
-    if (!temInclude(atual)) {
+    let novo = tirarExemplo(atual).replace(/^(\r?\n)+/, '');
+    if (!temInclude(novo)) novo += `${novo && !novo.endsWith('\n') ? '\r\n' : ''}Include: ${ARQ_APO}\r\n`;
+    if (novo !== atual) {
       if (atual && !fs.existsSync(cfg + '.antes-redragon')) fs.writeFileSync(cfg + '.antes-redragon', atual, 'utf8');   // backup único
-      fs.appendFileSync(cfg, `${atual && !atual.endsWith('\n') ? '\r\n' : ''}Include: ${ARQ_APO}\r\n`, 'utf8');
+      fs.writeFileSync(cfg, novo, 'utf8');
     }
     return true;
   });
@@ -198,7 +201,12 @@ function registrarIPC() {
     if (oque === 'som') return execFile('control.exe', ['mmsys.cpl', 'sounds']);
     if (oque === 'som-espacial') return shell.openExternal('ms-settings:sound');
     if (oque === 'apo-site') return shell.openExternal('https://sourceforge.net/projects/equalizerapo/');
-    if (oque === 'apo-configurador' && pastaApo()) return execFile(path.join(pastaApo(), 'DeviceSelector.exe'));
+    // O Configurator pede administrador (por isso Start-Process) e só acha o Qt com QT_PLUGIN_PATH apontando para a pasta "qt"
+    if (oque === 'apo-configurador' && pastaApo()) {
+      const p = pastaApo();
+      return execFile('powershell.exe', ['-NoProfile', '-Command', 'Start-Process -FilePath $env:HEC_EXE -WorkingDirectory $env:HEC_DIR'],
+        { windowsHide: true, env: { ...process.env, QT_PLUGIN_PATH: path.join(p, 'qt'), HEC_EXE: path.join(p, 'DeviceSelector.exe'), HEC_DIR: p } });
+    }
   });
 
   ipcMain.handle('log:anexar', (_e, linhas) => fs.appendFileSync(path.join(dados(), 'registro-comunicacao.txt'), linhas, 'utf8'));

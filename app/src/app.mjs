@@ -1063,9 +1063,15 @@ function mostrarApo() {
     a.innerHTML = '';
     a.append('Equalizer APO não instalado. ');
     const b = document.createElement('button'); b.className = 'link'; b.textContent = 'Baixar';
-    b.title = 'Na instalação, marque "USB Audio Device"';
+    b.title = 'Na instalação, marque "USB Audio Device" e, em "Troubleshooting options", desmarque "Use original APO"';
     b.onclick = () => S.abrir('apo-site'); a.append(b);
-  } else a.textContent = 'Equalizer APO ativo.';
+  } else {
+    // o "original APO" do driver C-Media chiava de um lado só com som 5.1 (filmes)
+    a.innerHTML = ''; a.append('Equalizer APO ativo. ');
+    const b = document.createElement('button'); b.className = 'link'; b.textContent = 'Configurar';
+    b.title = 'Filme com chiado? Marque "Troubleshooting options" e desmarque "Use original APO"';
+    b.onclick = () => S.abrir('apo-configurador'); a.append(b);
+  }
 }
 
 async function atualizarHeadset() {
