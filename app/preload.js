@@ -52,5 +52,6 @@ contextBridge.exposeInMainWorld('sistema', {
   },
   abrir: (oque) => ipcRenderer.invoke('abrir', oque),
   anexarLog: (texto) => ipcRenderer.invoke('log:anexar', texto),
+  bateria: { registrar: (linha) => ipcRenderer.invoke('bateria:registrar', linha) },   // bateria.csv
   pastaDados: () => ipcRenderer.invoke('pasta:dados'),
 });

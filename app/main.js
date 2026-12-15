@@ -1,5 +1,5 @@
 // Processo principal: janela, acesso só ao teclado K767; internet só na verificação de atualizações pedida pela pessoa.
-const { app, BrowserWindow, session, protocol, net, ipcMain, desktopCapturer, Tray, Menu, nativeImage, globalShortcut } = require('electron');
+const { app, BrowserWindow, session, protocol, net, ipcMain, desktopCapturer, Tray, Menu, nativeImage, globalShortcut, powerMonitor } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
@@ -211,6 +211,16 @@ function registrarIPC() {
 
   ipcMain.handle('log:anexar', (_e, linhas) => fs.appendFileSync(path.join(dados(), 'registro-comunicacao.txt'), linhas, 'utf8'));
   ipcMain.handle('pasta:dados', () => dados());
+
+  // Histórico da bateria com o contexto de cada leitura (ociosoS: segundos sem teclado/mouse no Windows)
+  const COLUNAS_BATERIA = ['data', 'pct', 'carregando', 'conexao', 'modo', 'pollingHz', 'efeito', 'brilho', 'economia', 'hibernacaoS', 'mural', 'programa', 'ociosoS'];
+  ipcMain.handle('bateria:registrar', (_e, l) => {
+    const arq = path.join(dados(), 'bateria.csv');
+    const v = { ...l, data: new Date().toISOString(), ociosoS: powerMonitor.getSystemIdleTime() };
+    const linha = COLUNAS_BATERIA.map((c) => String(v[c] ?? '').replace(/[,\r\n]/g, ' ')).join(',') + '\n';
+    if (!fs.existsSync(arq)) fs.writeFileSync(arq, COLUNAS_BATERIA.join(',') + '\n', 'utf8');
+    fs.appendFileSync(arq, linha, 'utf8');
+  });
 }
 
 // Bandeja do sistema: fechar a janela só a esconde; o app continua ativo até "Sair".

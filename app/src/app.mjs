@@ -240,6 +240,7 @@ async function verificarBluetooth() {
       bt.presente = true;
       mostrarEstado(`K767 conectado · ${BT.nome} (sem configuração)`, true);
       $('#btn-ler').disabled = true;
+      registrarBateria(Number.isInteger(r.bateria) ? r.bateria : null, false, 'bt');
       const b = Number.isInteger(r.bateria) ? `Bateria: ${r.bateria}% · ` : '';
       $('#bateria').textContent = `${b}para configurar, use o cabo ou o receptor 2.4G`;
       S.bandejaStatus(`${BT.nome}` + (b ? ` · ${b.slice(0, -3)}` : ''));
@@ -262,6 +263,16 @@ navigator.hid?.addEventListener('connect', () => tarefa(conectarSozinho));
 const BATERIA_INTERVALO_MS = 30000;
 // trocou: já tentou outro modo por falta de resposta; respondeu: a última leitura deu certo
 const bateria = { timer: null, lendo: false, falhas: 0, trocou: false, respondeu: false };
+/** Uma linha em bateria.csv (pasta de dados) a cada leitura, com o que estava ligado: para ver o que gasta mais. */
+function registrarBateria(pct, carregando, conexao = estado.conexao?.modo) {
+  const f = estado.funcoes ?? {}, l = estado.luz ?? {};
+  S.bateria.registrar({
+    pct, carregando: carregando ? 1 : 0, conexao: conexao ?? '', modo: modoAtivo() ?? '',
+    pollingHz: estado.polling != null ? parseInt(K.POLLING[estado.polling], 10) || '' : '',
+    efeito: l.efeito ?? '', brilho: l.brilho ?? '', economia: f.baixoConsumo ?? '', hibernacaoS: f.hibernacao ?? '',
+    mural: mural.transmitindo ? 1 : 0, programa: autoEstado?.exe ?? '',
+  }).catch((e) => console.error(e));
+}
 function mostrarBateria(texto) {
   $('#bateria').textContent = texto;
   S.bandejaStatus(texto && estado.conexao ? `${estado.conexao.nome} · ${texto}` : texto);
@@ -270,7 +281,12 @@ function receberBateria(resp) {
   if (estado.conexao) { mostrarEstado(textoConectado(), true); $('#btn-ler').disabled = false; }   // respondeu: este é o modo ativo
   bateria.falhas = 0; bateria.trocou = false; bateria.respondeu = true; bt.presente = false;
   if (estado.modeloPendente) tarefa(reconhecerModelo);   // o teclado acordou: agora dá para saber o modelo
+  else if (modoParaTeclado && !aplicandoModo && tecladoConfiguravel()) {   // ex.: fechou o CS2 com o teclado dormindo
+    const id = modoParaTeclado; modoParaTeclado = null;
+    tarefa(() => aplicarModo(id, { automatico: 'teclado voltou' }));
+  }
   const carregando = K.interpretar.carregando(resp);
+  registrarBateria(K.interpretar.bateria(resp), carregando);
   mostrarBateria(`Bateria: ${K.interpretar.bateria(resp)}%` + (carregando ? ' ⚡ carregando' : ''));
 }
 async function lerBateriaAgora() {
@@ -296,6 +312,7 @@ async function semResposta() {
     bateria.trocou = true;   // só uma troca por vez: se o outro modo também não responder, fica nele e avisa
     await abrirTeclado(outro).catch((e) => console.error(e)); return;
   }
+  registrarBateria(null, false);   // sem resposta: dormindo ou desligado
   if (estado.conexao?.modo === '2.4G') mostrarEstado('Receptor conectado · teclado desligado ou dormindo', false);
   mostrarBateria('Bateria: sem resposta do teclado');
 }
@@ -1162,6 +1179,7 @@ $('#perfil-aplicar').onclick = () => tarefa(async () => {
 // Definições e plano de comandos em modos/modos.mjs; aqui só a execução, pelo mesmo enviar() de sempre
 // (bloqueio por modo de conexão, confirmação do 1º envio e conferência do eco da gravação).
 let aplicandoModo = false;
+let modoParaTeclado = null;   // modo aplicado sem o teclado responder (dormindo, desligado): vai quando ele responder
 let meusModos = [];
 const todosModos = () => [...Modos.MODOS, ...meusModos];
 const modoPorId = (id) => todosModos().find((m) => m.id === id) ?? null;
@@ -1207,8 +1225,9 @@ async function aplicarModo(id, { automatico = null } = {}) {
       if (mutar) localStorage.setItem('micMudoPorModo', '1'); else localStorage.removeItem('micMudoPorModo');
     }
 
-    // ---- Teclado ----
-    if (tecladoConfiguravel()) {
+    // ---- Teclado ---- (sem resposta agora: fica pendente e vai quando o teclado responder)
+    modoParaTeclado = tecladoConfiguravel() ? null : id;
+    if (tecladoConfiguravel()) { try {
       if (mural.transmitindo && !m.mural) await pararMural();
       if (!estado.lido) await lerTudo();
       if (!localStorage.getItem('backupModos')) {
@@ -1228,7 +1247,10 @@ async function aplicarModo(id, { automatico = null } = {}) {
         if (!mural.transmitindo) await transmitirMural().catch((e) => avisos.push('luz da música não iniciou'));
       }
       mostrarLuz(); mostrarFuncoes(); desenharTeclado();
-    } else {
+    } catch (e) {
+      if (e.message !== 'Envio cancelado.') modoParaTeclado = id;
+      throw e;
+    } } else {
       avisos.push(bt.presente ? 'teclado no Bluetooth' : 'teclado desconectado');
     }
 

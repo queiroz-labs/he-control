@@ -12,7 +12,7 @@ function tecladoLido() {
   for (const t of TECLAS) teclas[t.k] = { atuacao: 240, rapid: { ligado: false, pressionar: 10, soltar: 10 }, zona: { superior: 0, inferior: 0, ligado: false } };
   return {
     teclas, cores: {}, polling: 0x00,
-    funcoes: { modoMac: 0, bloqueioWin: 0, calibAdaptativa: 1, otimCombo: 1, baixoConsumo: 0, hibernacao: 3600 },
+    funcoes: { modoMac: 0, bloqueioWin: 0, calibAdaptativa: 1, otimCombo: 1, baixoConsumo: 0, hibernacao: 600 },
     luz: { efeito: 0x01, modoCor: 0, r: 128, g: 0, b: 255, brilho: 12, velocidade: 1 },
   };
 }
@@ -39,6 +39,13 @@ test('trocar de modo em sequência sempre converge', () => {
   for (const id of ['cs2', 'imersivo', 'filmes', 'cs2', 'musica', 'padrao']) {
     aplicar(M.porId[id], e);
     assert.equal(M.planejarTeclado(M.porId[id], e).length, 0, id);
+  }
+});
+
+test('todo modo deixa a hibernação em 10 min', () => {
+  for (const modo of M.MODOS) {
+    const e = tecladoLido(); e.funcoes.hibernacao = 1800;
+    assert.equal(aplicar(modo, e).funcoes.hibernacao, 600, modo.id);
   }
 });
 

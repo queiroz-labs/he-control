@@ -7,7 +7,8 @@ export const REGRAS_SUGERIDAS = [
   { exe: 'Spotify.exe', modo: 'musica', quando: 'em-foco' },
 ];
 
-const norm = (s) => String(s ?? '').trim().toLowerCase();
+export const MODO_NORMAL = 'padrao';
+const norm =(s) => String(s ?? '').trim().toLowerCase();
 
 /** Confere e limpa a lista de regras (vinda do arquivo ou da tela). */
 export function limparRegras(regras, idsValidos) {
@@ -40,7 +41,9 @@ export function decidirModo({ regras, abertos, foco, atual, auto }) {
   const r = regraAtiva(regras, abertos, foco);
   if (r) {
     if (norm(r.exe) === norm(a.exe)) return { aplicar: null, auto: a };
-    const antes = a.exe ? a.antes : atual;
+    let antes = a.exe ? a.antes : atual;
+    // sem modo de antes, ou já estava no modo do programa (ex.: o app abriu com o jogo aberto): volta ao Padrão
+    if (!antes || antes === r.modo) antes = MODO_NORMAL;
     return { aplicar: r.modo !== atual ? r.modo : null, auto: { exe: r.exe, antes } };
   }
   if (a.exe) return { aplicar: a.antes && a.antes !== atual ? a.antes : null, auto: { exe: null, antes: null } };

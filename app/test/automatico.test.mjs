@@ -40,6 +40,11 @@ test('troca à mão é respeitada até a situação mudar', () => {
     ['cs2', 'imersivo', 'imersivo', 'padrao']);
 });
 
+test('app aberto com o CS2 já no modo CS2: ao fechar o jogo volta ao Padrão', () => {
+  assert.deepEqual(rodar('cs2', [{ abertos: ['cs2.exe'] }, { abertos: [] }]), ['cs2', 'padrao']);
+  assert.deepEqual(rodar(null, [{ abertos: ['cs2.exe'] }, { abertos: [] }]), ['cs2', 'padrao']);
+});
+
 test('sem regras ativas nada acontece', () => {
   assert.deepEqual(rodar('padrao', [{ abertos: ['notepad.exe'] }, { abertos: [] }]), ['padrao', 'padrao']);
   assert.equal(regraAtiva(regras, [], null), null);

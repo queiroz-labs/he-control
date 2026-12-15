@@ -26,6 +26,7 @@ export const TECLA_MIC = 0x64;
 export const CORES_MIC = { ativo: [0, 255, 0], mudo: [255, 0, 0] };
 
 export const POLLING_HZ = { 1000: 0x00, 2000: 0x06, 4000: 0x05, 8000: 0x04 };
+export const HIBERNACAO_S = 600;   // todos os modos: dorme após 10 min parado
 
 const VERMELHO = [255, 0, 0], LARANJA = [255, 110, 0], BRANCO_FRACO = [60, 60, 60];
 const AMARELO_CYBER = [252, 238, 10], CIANO = [0, 240, 255], ROXO = [128, 0, 255], AMBAR = [255, 120, 0];
@@ -177,7 +178,7 @@ export function planejarTeclado(modo, estado, { indicador = null } = {}) {
   }
 
   // 2) Funções básicas
-  for (const [f, v] of Object.entries(modo.funcoes)) {
+  for (const [f, v] of Object.entries({ ...modo.funcoes, hibernacao: HIBERNACAO_S })) {
     if (estado.funcoes?.[f] !== v) add('funcoes', K.gravarFuncao(f, v), (e) => { e.funcoes[f] = v; });
   }
 
